@@ -1,788 +1,438 @@
-dataset	score	front_method	contrasts	method	pAUC_5
-CPTAC_MaxQuant	log_fc	prolfqua_rlm	1384	prolfqua_rlm	90.0985
-CPTAC_MaxQuant	log_fc	prolfqua_rlm	1384	prolfqua_lm	86.625
-CPTAC_MaxQuant	log_fc	prolfqua_rlm	1384	prolfqua_lm_impute	82.855
-CPTAC_MaxQuant	log_fc	prolfqua_rlm	1384	prolfqua_limma	86.625
-CPTAC_MaxQuant	log_fc	prolfqua_rlm	1384	prolfqua_deqms	86.625
-CPTAC_MaxQuant	log_fc	prolfqua_rlm	1384	prolfqua_deqms_voom	89.0819
-CPTAC_MaxQuant	log_fc	prolfqua_rlm	1384	prolfqua_limpa	91.4963
-CPTAC_MaxQuant	log_fc	prolfqua_rlm	1384	prolfqua_limpa_nested	87.7687
-CPTAC_MaxQuant	log_fc	prolfqua_rlm	1384	prolfqua_hurdle_nested	82.855
-CPTAC_MaxQuant	log_fc	prolfqua_rlm	1384	msqrob2	73.0276
-CPTAC_MaxQuant	log_fc	prolfqua_rlm	1384	msqrob2_hurdle	73.0276
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	prolfqua_ropecaV2_nested	90.1367
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	prolfqua_lm	89.6484
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	prolfqua_rlm	93.4082
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	prolfqua_lm_impute	89.7949
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	prolfqua_limma	89.6484
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	prolfqua_deqms	89.6484
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	prolfqua_deqms_voom	92.5781
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	prolfqua_limpa	93.3105
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	prolfqua_ropeca_nested	89.9902
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	prolfqua_limpa_nested	89.209
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	prolfqua_hurdle_nested	89.7949
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	msqrob2	75.3418
-CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1312	msqrob2_hurdle	75.3418
-CPTAC_MaxQuant	log_fc	prolfqua_limpa_nested	1460	prolfqua_limpa_nested	80.1664
-CPTAC_MaxQuant	log_fc	prolfqua_limpa_nested	1460	prolfqua_lm_impute	69.3721
-CPTAC_MaxQuant	log_fc	prolfqua_limpa_nested	1460	prolfqua_limpa	77.6569
-CPTAC_MaxQuant	log_fc	prolfqua_limpa_nested	1460	prolfqua_hurdle_nested	69.3721
-CPTAC_MaxQuant	log_fc	prolfqua_limpa_nested	1460	msqrob2	41.3895
-CPTAC_MaxQuant	log_fc	prolfqua_limpa_nested	1460	msqrob2_hurdle	41.3895
-CPTAC_MaxQuant	t_statistic	prolfqua_limma	1383	prolfqua_limma	82.2806
-CPTAC_MaxQuant	t_statistic	prolfqua_limma	1383	prolfqua_lm_impute	76.8122
-CPTAC_MaxQuant	t_statistic	prolfqua_limma	1383	prolfqua_limpa	77.7024
-CPTAC_MaxQuant	t_statistic	prolfqua_limma	1383	prolfqua_limpa_nested	86.3501
-CPTAC_MaxQuant	t_statistic	prolfqua_limma	1383	prolfqua_hurdle_nested	76.8122
-CPTAC_MaxQuant	t_statistic	prolfqua_limma	1383	msqrob2	68.9275
-CPTAC_MaxQuant	t_statistic	prolfqua_limma	1383	msqrob2_hurdle	68.9275
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	prolfqua_ropecaV2_nested	85.5957
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	prolfqua_lm	83.2031
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	prolfqua_rlm	81.7871
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	prolfqua_lm_impute	83.0566
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	prolfqua_limma	83.2031
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	prolfqua_deqms	83.0078
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	prolfqua_deqms_voom	74.2676
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	prolfqua_limpa	80.3223
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	prolfqua_ropeca_nested	70.459
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	prolfqua_limpa_nested	87.793
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	prolfqua_hurdle_nested	83.0566
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	msqrob2	74.5117
-CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1312	msqrob2_hurdle	74.5117
-CPTAC_MaxQuant	t_statistic	prolfqua_limpa_nested	1460	prolfqua_limpa_nested	78.6194
-CPTAC_MaxQuant	t_statistic	prolfqua_limpa_nested	1460	prolfqua_lm_impute	64.25
-CPTAC_MaxQuant	t_statistic	prolfqua_limpa_nested	1460	prolfqua_hurdle_nested	64.25
-CPTAC_MaxQuant	t_statistic	prolfqua_limpa_nested	1460	msqrob2	59.8842
-CPTAC_MaxQuant	t_statistic	prolfqua_limpa_nested	1460	msqrob2_hurdle	59.8842
-CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1383	prolfqua_limma	82.4078
-CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1383	prolfqua_lm_impute	77.1089
-CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1383	prolfqua_limpa	77.7024
-CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1383	prolfqua_limpa_nested	86.3501
-CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1383	prolfqua_hurdle_nested	76.897
-CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1383	msqrob2	69.6905
-CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1383	msqrob2_hurdle	75.159
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	prolfqua_ropecaV2_nested	85.5957
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	prolfqua_lm	83.2031
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	prolfqua_rlm	81.7871
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	prolfqua_lm_impute	83.3984
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	prolfqua_limma	83.2031
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	prolfqua_deqms	82.8613
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	prolfqua_deqms_voom	74.0723
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	prolfqua_limpa	80.3223
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	prolfqua_ropeca_nested	73.0957
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	prolfqua_limpa_nested	87.793
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	prolfqua_hurdle_nested	83.1543
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	msqrob2	75.3418
-CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1312	msqrob2_hurdle	81.1035
-CPTAC_MaxQuant	scaled.p_value	prolfqua_limpa_nested	1460	prolfqua_limpa_nested	78.4819
-CPTAC_MaxQuant	scaled.p_value	prolfqua_limpa_nested	1460	prolfqua_lm_impute	64.8344
-CPTAC_MaxQuant	scaled.p_value	prolfqua_limpa_nested	1460	prolfqua_hurdle_nested	66.5188
-CPTAC_MaxQuant	scaled.p_value	prolfqua_limpa_nested	1460	msqrob2	62.2218
-CPTAC_MaxQuant	scaled.p_value	prolfqua_limpa_nested	1460	msqrob2_hurdle	69.5096
-IonStar_FragPipe_MSstats	log_fc	prolfqua_limpa	20468	prolfqua_limpa	45.9593
-IonStar_FragPipe_MSstats	log_fc	prolfqua_limpa	20468	prolfqua_lm_impute	35.1715
-IonStar_FragPipe_MSstats	log_fc	prolfqua_limpa	20468	prolfqua_limpa_nested	38.7762
-IonStar_FragPipe_MSstats	log_fc	prolfqua_limpa	20468	prolfqua_hurdle_nested	35.1715
-IonStar_FragPipe_MSstats	log_fc	prolfqua_limpa	20468	msqrob2	21.0197
-IonStar_FragPipe_MSstats	log_fc	prolfqua_limpa	20468	msqrob2_hurdle	21.0197
-IonStar_FragPipe_MSstats	log_fc	prolfqua_lmer_nested	15296	prolfqua_lmer_nested	57.2277
-IonStar_FragPipe_MSstats	log_fc	prolfqua_lmer_nested	15296	prolfqua_lm	62.7519
-IonStar_FragPipe_MSstats	log_fc	prolfqua_lmer_nested	15296	prolfqua_rlm	66.8159
-IonStar_FragPipe_MSstats	log_fc	prolfqua_lmer_nested	15296	prolfqua_lm_impute	62.6914
-IonStar_FragPipe_MSstats	log_fc	prolfqua_lmer_nested	15296	prolfqua_limma	62.7519
-IonStar_FragPipe_MSstats	log_fc	prolfqua_lmer_nested	15296	prolfqua_deqms	62.7519
-IonStar_FragPipe_MSstats	log_fc	prolfqua_lmer_nested	15296	prolfqua_deqms_voom	62.5455
-IonStar_FragPipe_MSstats	log_fc	prolfqua_lmer_nested	15296	prolfqua_limpa	66.3357
-IonStar_FragPipe_MSstats	log_fc	prolfqua_lmer_nested	15296	prolfqua_limpa_nested	65.871
-IonStar_FragPipe_MSstats	log_fc	prolfqua_lmer_nested	15296	prolfqua_hurdle_nested	62.6914
-IonStar_FragPipe_MSstats	log_fc	prolfqua_lmer_nested	15296	msqrob2	65.988
-IonStar_FragPipe_MSstats	log_fc	prolfqua_lmer_nested	15296	msqrob2_hurdle	65.988
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	19402	prolfqua_limma	73.7118
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	19402	prolfqua_lm_impute	73.9577
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	19402	prolfqua_limpa	73.0458
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	19402	prolfqua_limpa_nested	68.1616
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	19402	prolfqua_hurdle_nested	73.9577
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	19402	msqrob2	70.0773
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	19402	msqrob2_hurdle	70.0773
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	19330	prolfqua_deqms	74.4521
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	19330	prolfqua_lm	74.2082
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	19330	prolfqua_lm_impute	74.1909
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	19330	prolfqua_limma	74.2069
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	19330	prolfqua_deqms_voom	67.365
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	19330	prolfqua_limpa	73.2868
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	19330	prolfqua_limpa_nested	68.3761
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	19330	prolfqua_hurdle_nested	74.1909
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	19330	msqrob2	70.2986
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	19330	msqrob2_hurdle	70.2986
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limpa	20468	prolfqua_limpa	65.5873
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limpa	20468	prolfqua_lm_impute	65.2084
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limpa	20468	prolfqua_limpa_nested	61.122
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limpa	20468	prolfqua_hurdle_nested	65.2084
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limpa	20468	msqrob2	63.4865
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_limpa	20468	msqrob2_hurdle	63.4865
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	prolfqua_ropecaV2_nested	76.7791
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	prolfqua_lm	74.3797
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	prolfqua_lm_impute	74.3461
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	prolfqua_limma	74.3784
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	prolfqua_deqms	74.6259
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	prolfqua_deqms_voom	67.543
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	prolfqua_limpa	73.4598
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	prolfqua_ropeca_nested	72.9738
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	prolfqua_limpa_nested	68.5761
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	prolfqua_hurdle_nested	74.3461
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	MSstats	66.6813
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	msqrob2	70.4401
-IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	19233	msqrob2_hurdle	70.4401
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm	19330	prolfqua_lm	74.8003
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm	19330	prolfqua_lm_impute	74.7296
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm	19330	prolfqua_limma	74.8038
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm	19330	prolfqua_deqms	74.7252
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm	19330	prolfqua_deqms_voom	67.7064
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm	19330	prolfqua_limpa	73.1932
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm	19330	prolfqua_limpa_nested	68.304
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm	19330	prolfqua_hurdle_nested	73.0887
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm	19330	msqrob2	71.1352
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm	19330	msqrob2_hurdle	70.9024
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm_impute	20468	prolfqua_lm_impute	66.6304
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm_impute	20468	prolfqua_limpa	65.5059
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm_impute	20468	prolfqua_limpa_nested	61.0916
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm_impute	20468	prolfqua_hurdle_nested	65.2853
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm_impute	20468	msqrob2	64.3363
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm_impute	20468	msqrob2_hurdle	64.7863
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	19402	prolfqua_limma	74.4967
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	19402	prolfqua_lm_impute	74.4917
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	19402	prolfqua_limpa	72.954
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	19402	prolfqua_limpa_nested	68.0911
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	19402	prolfqua_hurdle_nested	72.8574
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	19402	msqrob2	70.9089
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	19402	msqrob2_hurdle	70.6764
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	19270	prolfqua_ropeca_nested	77.5065
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	19270	prolfqua_lm	74.906
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	19270	prolfqua_lm_impute	74.8262
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	19270	prolfqua_limma	74.9097
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	19270	prolfqua_deqms	74.8341
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	19270	prolfqua_deqms_voom	67.8182
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	19270	prolfqua_limpa	73.2991
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	19270	prolfqua_limpa_nested	68.4258
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	19270	prolfqua_hurdle_nested	73.2015
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	19270	MSstats	68.4703
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	19270	msqrob2	71.2201
-IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	19270	msqrob2_hurdle	70.9915
-IonStar_FragPipe_protein	log_fc	prolfqua_limpa	15616	prolfqua_limpa	66.8063
-IonStar_FragPipe_protein	log_fc	prolfqua_limpa	15616	prolfqua_lm_impute	53.4579
-IonStar_FragPipe_protein	log_fc	prolfqua_limpa	15616	proDA	34.5217
-IonStar_FragPipe_protein	log_fc	msqrob2_protein	13530	msqrob2_protein	73.7542
-IonStar_FragPipe_protein	log_fc	msqrob2_protein	13530	prolfqua_lm	71.839
-IonStar_FragPipe_protein	log_fc	msqrob2_protein	13530	prolfqua_rlm	73.5514
-IonStar_FragPipe_protein	log_fc	msqrob2_protein	13530	prolfqua_lm_impute	73.4576
-IonStar_FragPipe_protein	log_fc	msqrob2_protein	13530	prolfqua_limma	71.839
-IonStar_FragPipe_protein	log_fc	msqrob2_protein	13530	prolfqua_deqms	71.839
-IonStar_FragPipe_protein	log_fc	msqrob2_protein	13530	prolfqua_deqms_voom	71.839
-IonStar_FragPipe_protein	log_fc	msqrob2_protein	13530	prolfqua_limpa	80.758
-IonStar_FragPipe_protein	log_fc	msqrob2_protein	13530	proDA	71.1659
-IonStar_FragPipe_protein	t_statistic	prolfqua_limma	14488	prolfqua_limma	86.1221
-IonStar_FragPipe_protein	t_statistic	prolfqua_limma	14488	prolfqua_lm_impute	84.6546
-IonStar_FragPipe_protein	t_statistic	prolfqua_limma	14488	prolfqua_limpa	80.8826
-IonStar_FragPipe_protein	t_statistic	prolfqua_limma	14488	proDA	83.6772
-IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14354	prolfqua_deqms	87.4166
-IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14354	prolfqua_lm	87.3092
-IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14354	prolfqua_lm_impute	85.147
-IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14354	prolfqua_limma	87.3095
-IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14354	prolfqua_deqms_voom	84.2483
-IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14354	prolfqua_limpa	81.3071
-IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14354	proDA	84.1616
-IonStar_FragPipe_protein	t_statistic	proDA	15616	proDA	74.4678
-IonStar_FragPipe_protein	t_statistic	proDA	15616	prolfqua_lm_impute	72.9978
-IonStar_FragPipe_protein	t_statistic	proDA	15616	prolfqua_limpa	70.8456
-IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13530	msqrob2_protein	92.8061
-IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13530	prolfqua_lm	92.1263
-IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13530	prolfqua_rlm	90.9855
-IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13530	prolfqua_lm_impute	92.016
-IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13530	prolfqua_limma	92.1249
-IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13530	prolfqua_deqms	92.3242
-IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13530	prolfqua_deqms_voom	90.6379
-IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13530	prolfqua_limpa	88.1987
-IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13530	proDA	89.8628
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14354	prolfqua_lm	87.5833
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14354	prolfqua_lm_impute	85.5937
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14354	prolfqua_limma	87.5835
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14354	prolfqua_deqms	87.4056
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14354	prolfqua_deqms_voom	84.2384
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14354	prolfqua_limpa	81.1894
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14354	proDA	84.1616
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm_impute	15616	prolfqua_lm_impute	75.1252
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm_impute	15616	prolfqua_limpa	70.754
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm_impute	15616	proDA	74.4678
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_limma	14488	prolfqua_limma	87.0021
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_limma	14488	prolfqua_lm_impute	85.1505
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_limma	14488	prolfqua_limpa	80.7663
-IonStar_FragPipe_protein	scaled.p_value	prolfqua_limma	14488	proDA	83.6772
-IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13530	msqrob2_protein	93.3379
-IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13530	prolfqua_lm	92.4734
-IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13530	prolfqua_rlm	92.1037
-IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13530	prolfqua_lm_impute	92.4699
-IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13530	prolfqua_limma	92.4748
-IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13530	prolfqua_deqms	92.6307
-IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13530	prolfqua_deqms_voom	90.9264
-IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13530	prolfqua_limpa	88.2043
-IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13530	proDA	89.8628
-IonStar_MaxQuant	log_fc	prolfqua_limpa	19108	prolfqua_limpa	46.5637
-IonStar_MaxQuant	log_fc	prolfqua_limpa	19108	prolfqua_lm_impute	37.7085
-IonStar_MaxQuant	log_fc	prolfqua_limpa	19108	prolfqua_limpa_nested	31.7285
-IonStar_MaxQuant	log_fc	prolfqua_limpa	19108	prolfqua_hurdle_nested	37.7085
-IonStar_MaxQuant	log_fc	prolfqua_limpa	19108	msqrob2	28.6724
-IonStar_MaxQuant	log_fc	prolfqua_limpa	19108	msqrob2_hurdle	28.6724
-IonStar_MaxQuant	log_fc	prolfqua_lmer_nested	15920	prolfqua_lmer_nested	48.913
-IonStar_MaxQuant	log_fc	prolfqua_lmer_nested	15920	prolfqua_lm	54.017
-IonStar_MaxQuant	log_fc	prolfqua_lmer_nested	15920	prolfqua_lm_impute	54.539
-IonStar_MaxQuant	log_fc	prolfqua_lmer_nested	15920	prolfqua_limma	54.017
-IonStar_MaxQuant	log_fc	prolfqua_lmer_nested	15920	prolfqua_deqms	54.017
-IonStar_MaxQuant	log_fc	prolfqua_lmer_nested	15920	prolfqua_deqms_voom	53.8211
-IonStar_MaxQuant	log_fc	prolfqua_lmer_nested	15920	prolfqua_limpa	59.5055
-IonStar_MaxQuant	log_fc	prolfqua_lmer_nested	15920	prolfqua_limpa_nested	52.895
-IonStar_MaxQuant	log_fc	prolfqua_lmer_nested	15920	prolfqua_hurdle_nested	54.539
-IonStar_MaxQuant	log_fc	prolfqua_lmer_nested	15920	msqrob2	58.2311
-IonStar_MaxQuant	log_fc	prolfqua_lmer_nested	15920	msqrob2_hurdle	58.2311
-IonStar_MaxQuant	t_statistic	prolfqua_limma	18484	prolfqua_limma	63.3144
-IonStar_MaxQuant	t_statistic	prolfqua_limma	18484	prolfqua_lm_impute	63.8793
-IonStar_MaxQuant	t_statistic	prolfqua_limma	18484	prolfqua_limpa	63.5219
-IonStar_MaxQuant	t_statistic	prolfqua_limma	18484	prolfqua_limpa_nested	62.2846
-IonStar_MaxQuant	t_statistic	prolfqua_limma	18484	prolfqua_hurdle_nested	63.8793
-IonStar_MaxQuant	t_statistic	prolfqua_limma	18484	msqrob2	62.5375
-IonStar_MaxQuant	t_statistic	prolfqua_limma	18484	msqrob2_hurdle	62.5375
-IonStar_MaxQuant	t_statistic	prolfqua_deqms	18423	prolfqua_deqms	63.7876
-IonStar_MaxQuant	t_statistic	prolfqua_deqms	18423	prolfqua_lm	63.7595
-IonStar_MaxQuant	t_statistic	prolfqua_deqms	18423	prolfqua_lm_impute	64.1615
-IonStar_MaxQuant	t_statistic	prolfqua_deqms	18423	prolfqua_limma	63.7542
-IonStar_MaxQuant	t_statistic	prolfqua_deqms	18423	prolfqua_deqms_voom	60.2347
-IonStar_MaxQuant	t_statistic	prolfqua_deqms	18423	prolfqua_limpa	63.8355
-IonStar_MaxQuant	t_statistic	prolfqua_deqms	18423	prolfqua_limpa_nested	62.6442
-IonStar_MaxQuant	t_statistic	prolfqua_deqms	18423	prolfqua_hurdle_nested	64.1615
-IonStar_MaxQuant	t_statistic	prolfqua_deqms	18423	msqrob2	62.8152
-IonStar_MaxQuant	t_statistic	prolfqua_deqms	18423	msqrob2_hurdle	62.8152
-IonStar_MaxQuant	t_statistic	prolfqua_limpa	19108	prolfqua_limpa	59.8125
-IonStar_MaxQuant	t_statistic	prolfqua_limpa	19108	prolfqua_lm_impute	59.7258
-IonStar_MaxQuant	t_statistic	prolfqua_limpa	19108	prolfqua_limpa_nested	58.4511
-IonStar_MaxQuant	t_statistic	prolfqua_limpa	19108	prolfqua_hurdle_nested	59.7258
-IonStar_MaxQuant	t_statistic	prolfqua_limpa	19108	msqrob2	59.1246
-IonStar_MaxQuant	t_statistic	prolfqua_limpa	19108	msqrob2_hurdle	59.1246
-IonStar_MaxQuant	t_statistic	prolfqua_lmer_nested	15920	prolfqua_lmer_nested	66.8718
-IonStar_MaxQuant	t_statistic	prolfqua_lmer_nested	15920	prolfqua_lm	70.5607
-IonStar_MaxQuant	t_statistic	prolfqua_lmer_nested	15920	prolfqua_lm_impute	70.973
-IonStar_MaxQuant	t_statistic	prolfqua_lmer_nested	15920	prolfqua_limma	70.5523
-IonStar_MaxQuant	t_statistic	prolfqua_lmer_nested	15920	prolfqua_deqms	70.3511
-IonStar_MaxQuant	t_statistic	prolfqua_lmer_nested	15920	prolfqua_deqms_voom	66.3989
-IonStar_MaxQuant	t_statistic	prolfqua_lmer_nested	15920	prolfqua_limpa	70.2299
-IonStar_MaxQuant	t_statistic	prolfqua_lmer_nested	15920	prolfqua_limpa_nested	69.0319
-IonStar_MaxQuant	t_statistic	prolfqua_lmer_nested	15920	prolfqua_hurdle_nested	70.973
-IonStar_MaxQuant	t_statistic	prolfqua_lmer_nested	15920	msqrob2	70.1241
-IonStar_MaxQuant	t_statistic	prolfqua_lmer_nested	15920	msqrob2_hurdle	70.1241
-IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	18355	prolfqua_ropecaV2_nested	66.54
-IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	18355	prolfqua_lm	64.1897
-IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	18355	prolfqua_lm_impute	64.5361
-IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	18355	prolfqua_limma	64.1847
-IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	18355	prolfqua_deqms	64.1818
-IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	18355	prolfqua_deqms_voom	60.5794
-IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	18355	prolfqua_limpa	64.2092
-IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	18355	prolfqua_ropeca_nested	57.7144
-IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	18355	prolfqua_limpa_nested	62.915
-IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	18355	prolfqua_hurdle_nested	64.5361
-IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	18355	msqrob2	63.238
-IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	18355	msqrob2_hurdle	63.238
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm	18423	prolfqua_lm	64.04
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm	18423	prolfqua_lm_impute	64.3717
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm	18423	prolfqua_limma	64.0377
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm	18423	prolfqua_deqms	63.94
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm	18423	prolfqua_deqms_voom	60.3319
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm	18423	prolfqua_limpa	63.7946
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm	18423	prolfqua_limpa_nested	62.627
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm	18423	prolfqua_hurdle_nested	63.638
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm	18423	msqrob2	63.3527
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm	18423	msqrob2_hurdle	63.0571
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm_impute	19108	prolfqua_lm_impute	60.136
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm_impute	19108	prolfqua_limpa	59.7911
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm_impute	19108	prolfqua_limpa_nested	58.4911
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm_impute	19108	prolfqua_hurdle_nested	59.536
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm_impute	19108	msqrob2	59.7174
-IonStar_MaxQuant	scaled.p_value	prolfqua_lm_impute	19108	msqrob2_hurdle	59.5896
-IonStar_MaxQuant	scaled.p_value	prolfqua_limma	18484	prolfqua_limma	63.6761
-IonStar_MaxQuant	scaled.p_value	prolfqua_limma	18484	prolfqua_lm_impute	64.0877
-IonStar_MaxQuant	scaled.p_value	prolfqua_limma	18484	prolfqua_limpa	63.4846
-IonStar_MaxQuant	scaled.p_value	prolfqua_limma	18484	prolfqua_limpa_nested	62.2687
-IonStar_MaxQuant	scaled.p_value	prolfqua_limma	18484	prolfqua_hurdle_nested	63.356
-IonStar_MaxQuant	scaled.p_value	prolfqua_limma	18484	msqrob2	63.0717
-IonStar_MaxQuant	scaled.p_value	prolfqua_limma	18484	msqrob2_hurdle	62.7795
-IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	18355	prolfqua_ropecaV2_nested	66.5309
-IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	18355	prolfqua_lm	64.4376
-IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	18355	prolfqua_lm_impute	64.7198
-IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	18355	prolfqua_limma	64.435
-IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	18355	prolfqua_deqms	64.3104
-IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	18355	prolfqua_deqms_voom	60.6618
-IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	18355	prolfqua_limpa	64.1674
-IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	18355	prolfqua_ropeca_nested	63.8973
-IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	18355	prolfqua_limpa_nested	62.8975
-IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	18355	prolfqua_hurdle_nested	63.9667
-IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	18355	msqrob2	63.7208
-IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	18355	msqrob2_hurdle	63.4238
-IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13768	prolfqua_lm	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13768	prolfqua_lm_impute	71.5264
-IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13768	prolfqua_limma	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13768	prolfqua_deqms	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13768	prolfqua_deqms_voom	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13768	prolfqua_limpa	75.8685
-IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13768	proDA	68.784
-IonStar_MaxQuant_protein	log_fc	prolfqua_rlm	13764	prolfqua_rlm	69.3924
-IonStar_MaxQuant_protein	log_fc	prolfqua_rlm	13764	prolfqua_lm	69.1276
-IonStar_MaxQuant_protein	log_fc	prolfqua_rlm	13764	prolfqua_lm_impute	71.5507
-IonStar_MaxQuant_protein	log_fc	prolfqua_rlm	13764	prolfqua_limma	69.1276
-IonStar_MaxQuant_protein	log_fc	prolfqua_rlm	13764	prolfqua_deqms	69.1276
-IonStar_MaxQuant_protein	log_fc	prolfqua_rlm	13764	prolfqua_deqms_voom	69.1276
-IonStar_MaxQuant_protein	log_fc	prolfqua_rlm	13764	prolfqua_limpa	75.8943
-IonStar_MaxQuant_protein	log_fc	prolfqua_rlm	13764	proDA	68.8075
-IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13768	prolfqua_limma	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13768	prolfqua_lm	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13768	prolfqua_lm_impute	71.5264
-IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13768	prolfqua_deqms	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13768	prolfqua_deqms_voom	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13768	prolfqua_limpa	75.8685
-IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13768	proDA	68.784
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13768	prolfqua_deqms	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13768	prolfqua_lm	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13768	prolfqua_lm_impute	71.5264
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13768	prolfqua_limma	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13768	prolfqua_deqms_voom	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13768	prolfqua_limpa	75.8685
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13768	proDA	68.784
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13768	prolfqua_deqms_voom	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13768	prolfqua_lm	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13768	prolfqua_lm_impute	71.5264
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13768	prolfqua_limma	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13768	prolfqua_deqms	69.1041
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13768	prolfqua_limpa	75.8685
-IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13768	proDA	68.784
-IonStar_MaxQuant_protein	log_fc	prolfqua_limpa	19116	prolfqua_limpa	52.8598
-IonStar_MaxQuant_protein	log_fc	prolfqua_limpa	19116	prolfqua_lm_impute	45.8051
-IonStar_MaxQuant_protein	log_fc	prolfqua_limpa	19116	proDA	17.0715
-IonStar_MaxQuant_protein	log_fc	msqrob2_protein	13109	msqrob2_protein	77.3748
-IonStar_MaxQuant_protein	log_fc	msqrob2_protein	13109	prolfqua_lm	76.881
-IonStar_MaxQuant_protein	log_fc	msqrob2_protein	13109	prolfqua_rlm	77.1818
-IonStar_MaxQuant_protein	log_fc	msqrob2_protein	13109	prolfqua_lm_impute	76.9112
-IonStar_MaxQuant_protein	log_fc	msqrob2_protein	13109	prolfqua_limma	76.881
-IonStar_MaxQuant_protein	log_fc	msqrob2_protein	13109	prolfqua_deqms	76.881
-IonStar_MaxQuant_protein	log_fc	msqrob2_protein	13109	prolfqua_deqms_voom	76.881
-IonStar_MaxQuant_protein	log_fc	msqrob2_protein	13109	prolfqua_limpa	80.6201
-IonStar_MaxQuant_protein	log_fc	msqrob2_protein	13109	proDA	76.0446
-IonStar_MaxQuant_protein	t_statistic	prolfqua_limma	13768	prolfqua_limma	76.1467
-IonStar_MaxQuant_protein	t_statistic	prolfqua_limma	13768	prolfqua_lm_impute	77.1285
-IonStar_MaxQuant_protein	t_statistic	prolfqua_limma	13768	prolfqua_limpa	75.3543
-IonStar_MaxQuant_protein	t_statistic	prolfqua_limma	13768	proDA	76.727
-IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13661	prolfqua_deqms	77.6082
-IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13661	prolfqua_lm	77.0099
-IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13661	prolfqua_lm_impute	77.5084
-IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13661	prolfqua_limma	77.0095
-IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13661	prolfqua_deqms_voom	72.8898
-IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13661	prolfqua_limpa	75.5722
-IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13661	proDA	77.055
-IonStar_MaxQuant_protein	t_statistic	prolfqua_limpa	19116	prolfqua_limpa	51.7685
-IonStar_MaxQuant_protein	t_statistic	prolfqua_limpa	19116	prolfqua_lm_impute	51.696
-IonStar_MaxQuant_protein	t_statistic	proDA	19104	proDA	53.3205
-IonStar_MaxQuant_protein	t_statistic	proDA	19104	prolfqua_lm_impute	51.7705
-IonStar_MaxQuant_protein	t_statistic	proDA	19104	prolfqua_limpa	51.8179
-IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	13109	msqrob2_protein	83.783
-IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	13109	prolfqua_lm	82.4257
-IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	13109	prolfqua_rlm	82.5064
-IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	13109	prolfqua_lm_impute	82.169
-IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	13109	prolfqua_limma	82.4253
-IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	13109	prolfqua_deqms	82.8552
-IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	13109	prolfqua_deqms_voom	77.7644
-IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	13109	prolfqua_limpa	80.0826
-IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	13109	proDA	82.5015
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_rlm	13568	prolfqua_rlm	77.8356
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_rlm	13568	prolfqua_lm	77.5392
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_rlm	13568	prolfqua_lm_impute	78.015
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_rlm	13568	prolfqua_limma	77.5378
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_rlm	13568	prolfqua_deqms	78.031
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_rlm	13568	prolfqua_deqms_voom	73.2645
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_rlm	13568	prolfqua_limpa	75.8339
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_rlm	13568	proDA	77.5888
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_lm_impute	19116	prolfqua_lm_impute	52.6531
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_lm_impute	19116	prolfqua_limpa	51.7177
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_limma	13768	prolfqua_limma	76.5271
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_limma	13768	prolfqua_lm_impute	77.3415
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_limma	13768	prolfqua_limpa	75.2788
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_limma	13768	proDA	76.727
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13661	prolfqua_deqms	77.6276
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13661	prolfqua_lm	77.0948
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13661	prolfqua_lm_impute	77.6398
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13661	prolfqua_limma	77.0933
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13661	prolfqua_deqms_voom	72.9103
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13661	prolfqua_limpa	75.4885
-IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13661	proDA	77.055
-IonStar_MaxQuant_protein	scaled.p_value	proDA	19104	proDA	53.3205
-IonStar_MaxQuant_protein	scaled.p_value	proDA	19104	prolfqua_lm_impute	52.7307
-IonStar_MaxQuant_protein	scaled.p_value	proDA	19104	prolfqua_limpa	51.771
-IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	13109	msqrob2_protein	84.1262
-IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	13109	prolfqua_lm	82.5589
-IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	13109	prolfqua_rlm	83.121
-IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	13109	prolfqua_lm_impute	82.3421
-IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	13109	prolfqua_limma	82.5569
-IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	13109	prolfqua_deqms	82.9867
-IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	13109	prolfqua_deqms_voom	77.8798
-IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	13109	prolfqua_limpa	80.081
-IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	13109	proDA	82.5015
-IonStar_MetaMorpheus	log_fc	prolfqua_limpa	38376	prolfqua_limpa	32.0348
-IonStar_MetaMorpheus	log_fc	prolfqua_limpa	38376	prolfqua_lm_impute	17.2512
-IonStar_MetaMorpheus	log_fc	prolfqua_limpa	38376	prolfqua_limpa_nested	0.6835
-IonStar_MetaMorpheus	log_fc	prolfqua_limpa	38376	prolfqua_hurdle_nested	17.2512
-IonStar_MetaMorpheus	log_fc	prolfqua_limpa	38376	msqrob2	1.9921
-IonStar_MetaMorpheus	log_fc	prolfqua_limpa	38376	msqrob2_hurdle	1.9921
-IonStar_MetaMorpheus	log_fc	prolfqua_lmer_nested	19424	prolfqua_lmer_nested	52.102
-IonStar_MetaMorpheus	log_fc	prolfqua_lmer_nested	19424	prolfqua_lm	54.5892
-IonStar_MetaMorpheus	log_fc	prolfqua_lmer_nested	19424	prolfqua_rlm	59.8658
-IonStar_MetaMorpheus	log_fc	prolfqua_lmer_nested	19424	prolfqua_lm_impute	55.0051
-IonStar_MetaMorpheus	log_fc	prolfqua_lmer_nested	19424	prolfqua_limma	54.5892
-IonStar_MetaMorpheus	log_fc	prolfqua_lmer_nested	19424	prolfqua_deqms	54.5892
-IonStar_MetaMorpheus	log_fc	prolfqua_lmer_nested	19424	prolfqua_deqms_voom	55.1463
-IonStar_MetaMorpheus	log_fc	prolfqua_lmer_nested	19424	prolfqua_limpa	56.8765
-IonStar_MetaMorpheus	log_fc	prolfqua_lmer_nested	19424	prolfqua_limpa_nested	36.7094
-IonStar_MetaMorpheus	log_fc	prolfqua_lmer_nested	19424	prolfqua_hurdle_nested	55.0051
-IonStar_MetaMorpheus	log_fc	prolfqua_lmer_nested	19424	msqrob2	58.5417
-IonStar_MetaMorpheus	log_fc	prolfqua_lmer_nested	19424	msqrob2_hurdle	58.5417
-IonStar_MetaMorpheus	t_statistic	prolfqua_lm	26754	prolfqua_lm	62.131
-IonStar_MetaMorpheus	t_statistic	prolfqua_lm	26754	prolfqua_lm_impute	59.4035
-IonStar_MetaMorpheus	t_statistic	prolfqua_lm	26754	prolfqua_limma	62.104
-IonStar_MetaMorpheus	t_statistic	prolfqua_lm	26754	prolfqua_deqms	61.9616
-IonStar_MetaMorpheus	t_statistic	prolfqua_lm	26754	prolfqua_deqms_voom	53.1
-IonStar_MetaMorpheus	t_statistic	prolfqua_lm	26754	prolfqua_limpa	62.7907
-IonStar_MetaMorpheus	t_statistic	prolfqua_lm	26754	prolfqua_limpa_nested	52.6296
-IonStar_MetaMorpheus	t_statistic	prolfqua_lm	26754	prolfqua_hurdle_nested	59.4035
-IonStar_MetaMorpheus	t_statistic	prolfqua_lm	26754	msqrob2	61.2745
-IonStar_MetaMorpheus	t_statistic	prolfqua_lm	26754	msqrob2_hurdle	61.2745
-IonStar_MetaMorpheus	t_statistic	prolfqua_limma	27234	prolfqua_limma	61.4577
-IonStar_MetaMorpheus	t_statistic	prolfqua_limma	27234	prolfqua_lm_impute	59.3831
-IonStar_MetaMorpheus	t_statistic	prolfqua_limma	27234	prolfqua_limpa	62.707
-IonStar_MetaMorpheus	t_statistic	prolfqua_limma	27234	prolfqua_limpa_nested	52.1171
-IonStar_MetaMorpheus	t_statistic	prolfqua_limma	27234	prolfqua_hurdle_nested	59.3831
-IonStar_MetaMorpheus	t_statistic	prolfqua_limma	27234	msqrob2	61.2429
-IonStar_MetaMorpheus	t_statistic	prolfqua_limma	27234	msqrob2_hurdle	61.2429
-IonStar_MetaMorpheus	t_statistic	prolfqua_limpa	38376	prolfqua_limpa	57.6804
-IonStar_MetaMorpheus	t_statistic	prolfqua_limpa	38376	prolfqua_lm_impute	44.467
-IonStar_MetaMorpheus	t_statistic	prolfqua_limpa	38376	prolfqua_limpa_nested	39.2314
-IonStar_MetaMorpheus	t_statistic	prolfqua_limpa	38376	prolfqua_hurdle_nested	44.467
-IonStar_MetaMorpheus	t_statistic	prolfqua_limpa	38376	msqrob2	57.4111
-IonStar_MetaMorpheus	t_statistic	prolfqua_limpa	38376	msqrob2_hurdle	57.4111
-IonStar_MetaMorpheus	t_statistic	prolfqua_lmer_nested	19424	prolfqua_lmer_nested	72.6163
-IonStar_MetaMorpheus	t_statistic	prolfqua_lmer_nested	19424	prolfqua_lm_impute	75.4781
-IonStar_MetaMorpheus	t_statistic	prolfqua_lmer_nested	19424	prolfqua_limpa	76.3983
-IonStar_MetaMorpheus	t_statistic	prolfqua_lmer_nested	19424	prolfqua_limpa_nested	62.9214
-IonStar_MetaMorpheus	t_statistic	prolfqua_lmer_nested	19424	prolfqua_hurdle_nested	75.4781
-IonStar_MetaMorpheus	t_statistic	prolfqua_lmer_nested	19424	msqrob2	75.4421
-IonStar_MetaMorpheus	t_statistic	prolfqua_lmer_nested	19424	msqrob2_hurdle	75.4421
-IonStar_MetaMorpheus	t_statistic	prolfqua_ropecaV2_nested	26600	prolfqua_ropecaV2_nested	64.2383
-IonStar_MetaMorpheus	t_statistic	prolfqua_ropecaV2_nested	26600	prolfqua_lm	62.1514
-IonStar_MetaMorpheus	t_statistic	prolfqua_ropecaV2_nested	26600	prolfqua_lm_impute	59.6297
-IonStar_MetaMorpheus	t_statistic	prolfqua_ropecaV2_nested	26600	prolfqua_limma	62.1243
-IonStar_MetaMorpheus	t_statistic	prolfqua_ropecaV2_nested	26600	prolfqua_deqms	61.9682
-IonStar_MetaMorpheus	t_statistic	prolfqua_ropecaV2_nested	26600	prolfqua_deqms_voom	53.0846
-IonStar_MetaMorpheus	t_statistic	prolfqua_ropecaV2_nested	26600	prolfqua_limpa	62.8131
-IonStar_MetaMorpheus	t_statistic	prolfqua_ropecaV2_nested	26600	prolfqua_ropeca_nested	50.8532
-IonStar_MetaMorpheus	t_statistic	prolfqua_ropecaV2_nested	26600	prolfqua_limpa_nested	52.6766
-IonStar_MetaMorpheus	t_statistic	prolfqua_ropecaV2_nested	26600	prolfqua_hurdle_nested	59.6297
-IonStar_MetaMorpheus	t_statistic	prolfqua_ropecaV2_nested	26600	msqrob2	61.2651
-IonStar_MetaMorpheus	t_statistic	prolfqua_ropecaV2_nested	26600	msqrob2_hurdle	61.2651
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lm	26754	prolfqua_lm	62.3634
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lm	26754	prolfqua_lm_impute	60.5242
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lm	26754	prolfqua_limma	62.3366
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lm	26754	prolfqua_deqms	62.1528
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lm	26754	prolfqua_deqms_voom	53.614
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lm	26754	prolfqua_limpa	62.7897
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lm	26754	prolfqua_limpa_nested	52.6364
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lm	26754	prolfqua_hurdle_nested	60.7092
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lm	26754	msqrob2	61.6673
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lm	26754	msqrob2_hurdle	61.4566
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limma	27234	prolfqua_limma	62.0421
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limma	27234	prolfqua_lm_impute	60.4943
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limma	27234	prolfqua_limpa	62.7077
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limma	27234	prolfqua_limpa_nested	52.188
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limma	27234	prolfqua_hurdle_nested	60.6753
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limma	27234	msqrob2	61.6227
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limma	27234	msqrob2_hurdle	61.4102
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limpa	38376	prolfqua_limpa	57.771
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limpa	38376	prolfqua_lm_impute	49.4208
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limpa	38376	prolfqua_limpa_nested	42.2073
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limpa	38376	prolfqua_hurdle_nested	48.7114
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limpa	38376	msqrob2	57.6262
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_limpa	38376	msqrob2_hurdle	56.9354
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lmer_nested	19424	prolfqua_lmer_nested	72.3
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lmer_nested	19424	prolfqua_lm_impute	75.5215
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lmer_nested	19424	prolfqua_limpa	76.3969
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lmer_nested	19424	prolfqua_limpa_nested	62.9288
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lmer_nested	19424	prolfqua_hurdle_nested	76.3719
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lmer_nested	19424	msqrob2	75.4411
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_lmer_nested	19424	msqrob2_hurdle	75.4687
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_ropecaV2_nested	26600	prolfqua_ropecaV2_nested	64.2129
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_ropecaV2_nested	26600	prolfqua_lm	62.374
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_ropecaV2_nested	26600	prolfqua_lm_impute	60.6556
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_ropecaV2_nested	26600	prolfqua_limma	62.3467
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_ropecaV2_nested	26600	prolfqua_deqms	62.156
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_ropecaV2_nested	26600	prolfqua_deqms_voom	53.5896
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_ropecaV2_nested	26600	prolfqua_limpa	62.812
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_ropecaV2_nested	26600	prolfqua_ropeca_nested	60.1231
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_ropecaV2_nested	26600	prolfqua_limpa_nested	52.6792
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_ropecaV2_nested	26600	prolfqua_hurdle_nested	60.8402
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_ropecaV2_nested	26600	msqrob2	61.6621
-IonStar_MetaMorpheus	scaled.p_value	prolfqua_ropecaV2_nested	26600	msqrob2_hurdle	61.4628
-SingleCell_DIANN	log_fc	prolfqua_lm	6641	prolfqua_lm	94.343
-SingleCell_DIANN	log_fc	prolfqua_lm	6641	prolfqua_lm_impute	94.7183
-SingleCell_DIANN	log_fc	prolfqua_lm	6641	prolfqua_limma	94.343
-SingleCell_DIANN	log_fc	prolfqua_lm	6641	prolfqua_deqms	94.343
-SingleCell_DIANN	log_fc	prolfqua_lm	6641	prolfqua_deqms_voom	94.2919
-SingleCell_DIANN	log_fc	prolfqua_lm	6641	prolfqua_limpa	96.2087
-SingleCell_DIANN	log_fc	prolfqua_lm	6641	prolfqua_limpa_nested	97.3734
-SingleCell_DIANN	log_fc	prolfqua_lm	6641	prolfqua_hurdle_nested	94.7183
-SingleCell_DIANN	log_fc	prolfqua_lm	6641	msqrob2	88.7107
-SingleCell_DIANN	log_fc	prolfqua_lm	6641	msqrob2_hurdle	88.7107
-SingleCell_DIANN	log_fc	prolfqua_limma	6641	prolfqua_limma	94.343
-SingleCell_DIANN	log_fc	prolfqua_limma	6641	prolfqua_lm	94.343
-SingleCell_DIANN	log_fc	prolfqua_limma	6641	prolfqua_lm_impute	94.7183
-SingleCell_DIANN	log_fc	prolfqua_limma	6641	prolfqua_deqms	94.343
-SingleCell_DIANN	log_fc	prolfqua_limma	6641	prolfqua_deqms_voom	94.2919
-SingleCell_DIANN	log_fc	prolfqua_limma	6641	prolfqua_limpa	96.2087
-SingleCell_DIANN	log_fc	prolfqua_limma	6641	prolfqua_limpa_nested	97.3734
-SingleCell_DIANN	log_fc	prolfqua_limma	6641	prolfqua_hurdle_nested	94.7183
-SingleCell_DIANN	log_fc	prolfqua_limma	6641	msqrob2	88.7107
-SingleCell_DIANN	log_fc	prolfqua_limma	6641	msqrob2_hurdle	88.7107
-SingleCell_DIANN	log_fc	prolfqua_deqms	6641	prolfqua_deqms	94.343
-SingleCell_DIANN	log_fc	prolfqua_deqms	6641	prolfqua_lm	94.343
-SingleCell_DIANN	log_fc	prolfqua_deqms	6641	prolfqua_lm_impute	94.7183
-SingleCell_DIANN	log_fc	prolfqua_deqms	6641	prolfqua_limma	94.343
-SingleCell_DIANN	log_fc	prolfqua_deqms	6641	prolfqua_deqms_voom	94.2919
-SingleCell_DIANN	log_fc	prolfqua_deqms	6641	prolfqua_limpa	96.2087
-SingleCell_DIANN	log_fc	prolfqua_deqms	6641	prolfqua_limpa_nested	97.3734
-SingleCell_DIANN	log_fc	prolfqua_deqms	6641	prolfqua_hurdle_nested	94.7183
-SingleCell_DIANN	log_fc	prolfqua_deqms	6641	msqrob2	88.7107
-SingleCell_DIANN	log_fc	prolfqua_deqms	6641	msqrob2_hurdle	88.7107
-SingleCell_DIANN	log_fc	prolfqua_ropeca_nested	6571	prolfqua_ropeca_nested	94.6474
-SingleCell_DIANN	log_fc	prolfqua_ropeca_nested	6571	prolfqua_lm	95.1516
-SingleCell_DIANN	log_fc	prolfqua_ropeca_nested	6571	prolfqua_lm_impute	95.521
-SingleCell_DIANN	log_fc	prolfqua_ropeca_nested	6571	prolfqua_limma	95.1516
-SingleCell_DIANN	log_fc	prolfqua_ropeca_nested	6571	prolfqua_deqms	95.1516
-SingleCell_DIANN	log_fc	prolfqua_ropeca_nested	6571	prolfqua_deqms_voom	95.0907
-SingleCell_DIANN	log_fc	prolfqua_ropeca_nested	6571	prolfqua_limpa	96.6725
-SingleCell_DIANN	log_fc	prolfqua_ropeca_nested	6571	prolfqua_limpa_nested	97.9135
-SingleCell_DIANN	log_fc	prolfqua_ropeca_nested	6571	prolfqua_hurdle_nested	95.521
-SingleCell_DIANN	log_fc	prolfqua_ropeca_nested	6571	msqrob2	89.4093
-SingleCell_DIANN	log_fc	prolfqua_ropeca_nested	6571	msqrob2_hurdle	89.4093
-SingleCell_DIANN	log_fc	prolfqua_ropecaV2_nested	6366	prolfqua_ropecaV2_nested	96.0613
-SingleCell_DIANN	log_fc	prolfqua_ropecaV2_nested	6366	prolfqua_lm	96.637
-SingleCell_DIANN	log_fc	prolfqua_ropecaV2_nested	6366	prolfqua_lm_impute	96.5267
-SingleCell_DIANN	log_fc	prolfqua_ropecaV2_nested	6366	prolfqua_limma	96.637
-SingleCell_DIANN	log_fc	prolfqua_ropecaV2_nested	6366	prolfqua_deqms	96.637
-SingleCell_DIANN	log_fc	prolfqua_ropecaV2_nested	6366	prolfqua_deqms_voom	96.537
-SingleCell_DIANN	log_fc	prolfqua_ropecaV2_nested	6366	prolfqua_limpa	97.2916
-SingleCell_DIANN	log_fc	prolfqua_ropecaV2_nested	6366	prolfqua_ropeca_nested	96.15
-SingleCell_DIANN	log_fc	prolfqua_ropecaV2_nested	6366	prolfqua_limpa_nested	98.5684
-SingleCell_DIANN	log_fc	prolfqua_ropecaV2_nested	6366	prolfqua_hurdle_nested	96.5267
-SingleCell_DIANN	log_fc	prolfqua_ropecaV2_nested	6366	msqrob2	90.31
-SingleCell_DIANN	log_fc	prolfqua_ropecaV2_nested	6366	msqrob2_hurdle	90.31
-SingleCell_DIANN	log_fc	prolfqua_limpa_nested	8506	prolfqua_limpa_nested	69.6437
-SingleCell_DIANN	log_fc	prolfqua_limpa_nested	8506	prolfqua_lm_impute	63.3103
-SingleCell_DIANN	log_fc	prolfqua_limpa_nested	8506	prolfqua_limpa	67.5232
-SingleCell_DIANN	log_fc	prolfqua_limpa_nested	8506	prolfqua_hurdle_nested	63.3103
-SingleCell_DIANN	log_fc	prolfqua_limpa_nested	8506	msqrob2	57.9808
-SingleCell_DIANN	log_fc	prolfqua_limpa_nested	8506	msqrob2_hurdle	57.9808
-SingleCell_DIANN	t_statistic	prolfqua_lm	6462	prolfqua_lm	94.65
-SingleCell_DIANN	t_statistic	prolfqua_lm	6462	prolfqua_lm_impute	94.5247
-SingleCell_DIANN	t_statistic	prolfqua_lm	6462	prolfqua_limma	94.6318
-SingleCell_DIANN	t_statistic	prolfqua_lm	6462	prolfqua_deqms	94.0922
-SingleCell_DIANN	t_statistic	prolfqua_lm	6462	prolfqua_deqms_voom	92.3087
-SingleCell_DIANN	t_statistic	prolfqua_lm	6462	prolfqua_limpa	95.9195
-SingleCell_DIANN	t_statistic	prolfqua_lm	6462	prolfqua_limpa_nested	97.3939
-SingleCell_DIANN	t_statistic	prolfqua_lm	6462	prolfqua_hurdle_nested	94.5247
-SingleCell_DIANN	t_statistic	prolfqua_lm	6462	msqrob2	87.5509
-SingleCell_DIANN	t_statistic	prolfqua_lm	6462	msqrob2_hurdle	87.5509
-SingleCell_DIANN	t_statistic	prolfqua_limma	6629	prolfqua_limma	94.1814
-SingleCell_DIANN	t_statistic	prolfqua_limma	6629	prolfqua_lm_impute	94.0181
-SingleCell_DIANN	t_statistic	prolfqua_limma	6629	prolfqua_limpa	95.4975
-SingleCell_DIANN	t_statistic	prolfqua_limma	6629	prolfqua_limpa_nested	97.0459
-SingleCell_DIANN	t_statistic	prolfqua_limma	6629	prolfqua_hurdle_nested	94.0181
-SingleCell_DIANN	t_statistic	prolfqua_limma	6629	msqrob2	87.2366
-SingleCell_DIANN	t_statistic	prolfqua_limma	6629	msqrob2_hurdle	87.2366
-SingleCell_DIANN	t_statistic	prolfqua_limpa_nested	8506	prolfqua_limpa_nested	72.031
-SingleCell_DIANN	t_statistic	prolfqua_limpa_nested	8506	msqrob2	57.1091
-SingleCell_DIANN	t_statistic	prolfqua_limpa_nested	8506	msqrob2_hurdle	57.1091
-SingleCell_DIANN	scaled.p_value	prolfqua_lm	6462	prolfqua_lm	94.5119
-SingleCell_DIANN	scaled.p_value	prolfqua_lm	6462	prolfqua_lm_impute	94.4576
-SingleCell_DIANN	scaled.p_value	prolfqua_lm	6462	prolfqua_limma	94.4812
-SingleCell_DIANN	scaled.p_value	prolfqua_lm	6462	prolfqua_deqms	93.8548
-SingleCell_DIANN	scaled.p_value	prolfqua_lm	6462	prolfqua_deqms_voom	91.7313
-SingleCell_DIANN	scaled.p_value	prolfqua_lm	6462	prolfqua_limpa	95.9195
-SingleCell_DIANN	scaled.p_value	prolfqua_lm	6462	prolfqua_limpa_nested	97.3939
-SingleCell_DIANN	scaled.p_value	prolfqua_lm	6462	prolfqua_hurdle_nested	96.5391
-SingleCell_DIANN	scaled.p_value	prolfqua_lm	6462	msqrob2	89.2733
-SingleCell_DIANN	scaled.p_value	prolfqua_lm	6462	msqrob2_hurdle	91.9379
-SingleCell_DIANN	scaled.p_value	prolfqua_limma	6629	prolfqua_limma	94.0632
-SingleCell_DIANN	scaled.p_value	prolfqua_limma	6629	prolfqua_lm_impute	93.9536
-SingleCell_DIANN	scaled.p_value	prolfqua_limma	6629	prolfqua_limpa	95.4975
-SingleCell_DIANN	scaled.p_value	prolfqua_limma	6629	prolfqua_limpa_nested	97.0459
-SingleCell_DIANN	scaled.p_value	prolfqua_limma	6629	prolfqua_hurdle_nested	95.9993
-SingleCell_DIANN	scaled.p_value	prolfqua_limma	6629	msqrob2	88.9583
-SingleCell_DIANN	scaled.p_value	prolfqua_limma	6629	msqrob2_hurdle	91.5478
-SingleCell_DIANN	scaled.p_value	prolfqua_limpa_nested	8506	prolfqua_limpa_nested	71.6576
-SingleCell_DIANN	scaled.p_value	prolfqua_limpa_nested	8506	prolfqua_hurdle_nested	69.3056
-SingleCell_DIANN	scaled.p_value	prolfqua_limpa_nested	8506	msqrob2	62.3787
-SingleCell_DIANN	scaled.p_value	prolfqua_limpa_nested	8506	msqrob2_hurdle	67.736
-SingleCell_MaxQuant	log_fc	prolfqua_limpa_nested	5212	prolfqua_limpa_nested	76.1039
-SingleCell_MaxQuant	log_fc	prolfqua_limpa_nested	5212	prolfqua_lm_impute	68.6134
-SingleCell_MaxQuant	log_fc	prolfqua_limpa_nested	5212	prolfqua_limpa	72.5623
-SingleCell_MaxQuant	log_fc	prolfqua_limpa_nested	5212	prolfqua_hurdle_nested	68.6134
-SingleCell_MaxQuant	log_fc	prolfqua_limpa_nested	5212	msqrob2	62.5354
-SingleCell_MaxQuant	log_fc	prolfqua_limpa_nested	5212	msqrob2_hurdle	62.5354
-SingleCell_MaxQuant	t_statistic	prolfqua_limpa_nested	5212	prolfqua_limpa_nested	79.1748
-SingleCell_MaxQuant	t_statistic	prolfqua_limpa_nested	5212	prolfqua_lm_impute	71.3608
-SingleCell_MaxQuant	t_statistic	prolfqua_limpa_nested	5212	prolfqua_limpa	74.0637
-SingleCell_MaxQuant	t_statistic	prolfqua_limpa_nested	5212	prolfqua_hurdle_nested	71.3608
-SingleCell_MaxQuant	t_statistic	prolfqua_limpa_nested	5212	msqrob2	65.5439
-SingleCell_MaxQuant	t_statistic	prolfqua_limpa_nested	5212	msqrob2_hurdle	65.5439
-SingleCell_MaxQuant	scaled.p_value	prolfqua_limpa_nested	5212	prolfqua_limpa_nested	79.155
-SingleCell_MaxQuant	scaled.p_value	prolfqua_limpa_nested	5212	prolfqua_lm_impute	71.4412
-SingleCell_MaxQuant	scaled.p_value	prolfqua_limpa_nested	5212	prolfqua_limpa	73.9767
-SingleCell_MaxQuant	scaled.p_value	prolfqua_limpa_nested	5212	prolfqua_hurdle_nested	79.1152
-SingleCell_MaxQuant	scaled.p_value	prolfqua_limpa_nested	5212	msqrob2	67.787
-SingleCell_MaxQuant	scaled.p_value	prolfqua_limpa_nested	5212	msqrob2_hurdle	73.9341
-diaPASEF_DIANN	log_fc	prolfqua_deqms_voom	10082	prolfqua_deqms_voom	91.2515
-diaPASEF_DIANN	log_fc	prolfqua_deqms_voom	10082	prolfqua_lm	91.2335
-diaPASEF_DIANN	log_fc	prolfqua_deqms_voom	10082	prolfqua_lm_impute	92.9758
-diaPASEF_DIANN	log_fc	prolfqua_deqms_voom	10082	prolfqua_limma	91.2335
-diaPASEF_DIANN	log_fc	prolfqua_deqms_voom	10082	prolfqua_deqms	91.2335
-diaPASEF_DIANN	log_fc	prolfqua_deqms_voom	10082	prolfqua_limpa	94.4741
-diaPASEF_DIANN	log_fc	prolfqua_deqms_voom	10082	prolfqua_limpa_nested	92.9373
-diaPASEF_DIANN	log_fc	prolfqua_deqms_voom	10082	prolfqua_hurdle_nested	92.9758
-diaPASEF_DIANN	log_fc	prolfqua_deqms_voom	10082	msqrob2	77.6127
-diaPASEF_DIANN	log_fc	prolfqua_deqms_voom	10082	msqrob2_hurdle	77.6127
-diaPASEF_DIANN	log_fc	prolfqua_limpa	12242	prolfqua_limpa	71.3637
-diaPASEF_DIANN	log_fc	prolfqua_limpa	12242	prolfqua_lm_impute	68.6498
-diaPASEF_DIANN	log_fc	prolfqua_limpa	12242	prolfqua_limpa_nested	54.7992
-diaPASEF_DIANN	log_fc	prolfqua_limpa	12242	prolfqua_hurdle_nested	68.6498
-diaPASEF_DIANN	log_fc	prolfqua_limpa	12242	msqrob2	38.7331
-diaPASEF_DIANN	log_fc	prolfqua_limpa	12242	msqrob2_hurdle	38.7331
-diaPASEF_DIANN	log_fc	prolfqua_ropecaV2_nested	9840	prolfqua_ropecaV2_nested	93.5807
-diaPASEF_DIANN	log_fc	prolfqua_ropecaV2_nested	9840	prolfqua_lm	94.4453
-diaPASEF_DIANN	log_fc	prolfqua_ropecaV2_nested	9840	prolfqua_lm_impute	94.2118
-diaPASEF_DIANN	log_fc	prolfqua_ropecaV2_nested	9840	prolfqua_limma	94.4453
-diaPASEF_DIANN	log_fc	prolfqua_ropecaV2_nested	9840	prolfqua_deqms	94.4453
-diaPASEF_DIANN	log_fc	prolfqua_ropecaV2_nested	9840	prolfqua_deqms_voom	94.4782
-diaPASEF_DIANN	log_fc	prolfqua_ropecaV2_nested	9840	prolfqua_limpa	95.7108
-diaPASEF_DIANN	log_fc	prolfqua_ropecaV2_nested	9840	prolfqua_ropeca_nested	93.9502
-diaPASEF_DIANN	log_fc	prolfqua_ropecaV2_nested	9840	prolfqua_limpa_nested	95.9737
-diaPASEF_DIANN	log_fc	prolfqua_ropecaV2_nested	9840	prolfqua_hurdle_nested	94.2118
-diaPASEF_DIANN	log_fc	prolfqua_ropecaV2_nested	9840	msqrob2	81.3237
-diaPASEF_DIANN	log_fc	prolfqua_ropecaV2_nested	9840	msqrob2_hurdle	81.3237
-diaPASEF_DIANN	t_statistic	prolfqua_lm	9921	prolfqua_lm	92.1714
-diaPASEF_DIANN	t_statistic	prolfqua_lm	9921	prolfqua_lm_impute	92.1399
-diaPASEF_DIANN	t_statistic	prolfqua_lm	9921	prolfqua_limma	92.1357
-diaPASEF_DIANN	t_statistic	prolfqua_lm	9921	prolfqua_deqms	91.0308
-diaPASEF_DIANN	t_statistic	prolfqua_lm	9921	prolfqua_deqms_voom	85.7891
-diaPASEF_DIANN	t_statistic	prolfqua_lm	9921	prolfqua_limpa	90.1018
-diaPASEF_DIANN	t_statistic	prolfqua_lm	9921	prolfqua_limpa_nested	92.1089
-diaPASEF_DIANN	t_statistic	prolfqua_lm	9921	prolfqua_hurdle_nested	92.1399
-diaPASEF_DIANN	t_statistic	prolfqua_lm	9921	msqrob2	86.2708
-diaPASEF_DIANN	t_statistic	prolfqua_lm	9921	msqrob2_hurdle	86.2708
-diaPASEF_DIANN	t_statistic	prolfqua_limma	10070	prolfqua_limma	91.2894
-diaPASEF_DIANN	t_statistic	prolfqua_limma	10070	prolfqua_lm_impute	91.7223
-diaPASEF_DIANN	t_statistic	prolfqua_limma	10070	prolfqua_limpa	89.8013
-diaPASEF_DIANN	t_statistic	prolfqua_limma	10070	prolfqua_limpa_nested	91.7273
-diaPASEF_DIANN	t_statistic	prolfqua_limma	10070	prolfqua_hurdle_nested	91.7223
-diaPASEF_DIANN	t_statistic	prolfqua_limma	10070	msqrob2	86.002
-diaPASEF_DIANN	t_statistic	prolfqua_limma	10070	msqrob2_hurdle	86.002
-diaPASEF_DIANN	t_statistic	prolfqua_limpa_nested	12242	prolfqua_limpa_nested	70.2965
-diaPASEF_DIANN	t_statistic	prolfqua_limpa_nested	12242	msqrob2	61.6417
-diaPASEF_DIANN	t_statistic	prolfqua_limpa_nested	12242	msqrob2_hurdle	61.6417
-diaPASEF_DIANN	scaled.p_value	prolfqua_lm	9921	prolfqua_lm	91.8185
-diaPASEF_DIANN	scaled.p_value	prolfqua_lm	9921	prolfqua_lm_impute	91.9845
-diaPASEF_DIANN	scaled.p_value	prolfqua_lm	9921	prolfqua_limma	91.7697
-diaPASEF_DIANN	scaled.p_value	prolfqua_lm	9921	prolfqua_deqms	90.4633
-diaPASEF_DIANN	scaled.p_value	prolfqua_lm	9921	prolfqua_deqms_voom	84.9262
-diaPASEF_DIANN	scaled.p_value	prolfqua_lm	9921	prolfqua_limpa	90.1018
-diaPASEF_DIANN	scaled.p_value	prolfqua_lm	9921	prolfqua_limpa_nested	92.1089
-diaPASEF_DIANN	scaled.p_value	prolfqua_lm	9921	prolfqua_hurdle_nested	95.2419
-diaPASEF_DIANN	scaled.p_value	prolfqua_lm	9921	msqrob2	87.8163
-diaPASEF_DIANN	scaled.p_value	prolfqua_lm	9921	msqrob2_hurdle	91.6116
-diaPASEF_DIANN	scaled.p_value	prolfqua_limma	10070	prolfqua_limma	91.2246
-diaPASEF_DIANN	scaled.p_value	prolfqua_limma	10070	prolfqua_lm_impute	91.5835
-diaPASEF_DIANN	scaled.p_value	prolfqua_limma	10070	prolfqua_limpa	89.8013
-diaPASEF_DIANN	scaled.p_value	prolfqua_limma	10070	prolfqua_limpa_nested	91.7273
-diaPASEF_DIANN	scaled.p_value	prolfqua_limma	10070	prolfqua_hurdle_nested	94.8352
-diaPASEF_DIANN	scaled.p_value	prolfqua_limma	10070	msqrob2	87.5151
-diaPASEF_DIANN	scaled.p_value	prolfqua_limma	10070	msqrob2_hurdle	91.2957
-diaPASEF_DIANN	scaled.p_value	prolfqua_hurdle_nested	12242	prolfqua_hurdle_nested	75.0748
-diaPASEF_DIANN	scaled.p_value	prolfqua_hurdle_nested	12242	prolfqua_limpa_nested	69.8344
-diaPASEF_DIANN	scaled.p_value	prolfqua_hurdle_nested	12242	msqrob2	67.198
-diaPASEF_DIANN	scaled.p_value	prolfqua_hurdle_nested	12242	msqrob2_hurdle	73.3904
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	prolfqua_lmer_nested	88.3729
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	prolfqua_lm	90.3507
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	prolfqua_rlm	90.1356
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	prolfqua_lm_impute	90.4418
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	prolfqua_limma	90.3507
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	prolfqua_deqms	90.3507
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	prolfqua_deqms_voom	90.0416
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	prolfqua_limpa	90.5949
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	prolfqua_ropeca_nested	88.9895
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	prolfqua_limpa_nested	91.9652
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	prolfqua_hurdle_nested	90.4418
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	msqrob2	90.5688
-diaPASEF_Spectronaut	log_fc	prolfqua_lmer_nested	11045	msqrob2_hurdle	90.5688
-diaPASEF_Spectronaut	log_fc	prolfqua_limpa_nested	12371	prolfqua_limpa_nested	85.5144
-diaPASEF_Spectronaut	log_fc	prolfqua_limpa_nested	12371	prolfqua_lm_impute	82.672
-diaPASEF_Spectronaut	log_fc	prolfqua_limpa_nested	12371	prolfqua_limpa	83.2534
-diaPASEF_Spectronaut	log_fc	prolfqua_limpa_nested	12371	prolfqua_hurdle_nested	82.672
-diaPASEF_Spectronaut	log_fc	prolfqua_limpa_nested	12371	msqrob2	80.898
-diaPASEF_Spectronaut	log_fc	prolfqua_limpa_nested	12371	msqrob2_hurdle	80.898
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm	12228	prolfqua_lm	82.1436
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm	12228	prolfqua_rlm	77.533
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm	12228	prolfqua_lm_impute	82.0977
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm	12228	prolfqua_limma	82.1537
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm	12228	prolfqua_deqms	81.1466
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm	12228	prolfqua_deqms_voom	78.2355
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm	12228	prolfqua_limpa	81.151
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm	12228	prolfqua_limpa_nested	81.073
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm	12228	prolfqua_hurdle_nested	82.0977
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm	12228	msqrob2	78.6382
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm	12228	msqrob2_hurdle	78.6382
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm_impute	12371	prolfqua_lm_impute	81.4236
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm_impute	12371	prolfqua_limpa	79.8664
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm_impute	12371	prolfqua_limpa_nested	80.2146
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm_impute	12371	prolfqua_hurdle_nested	81.4236
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm_impute	12371	msqrob2	76.9835
-diaPASEF_Spectronaut	t_statistic	prolfqua_lm_impute	12371	msqrob2_hurdle	76.9835
-diaPASEF_Spectronaut	t_statistic	prolfqua_limma	12238	prolfqua_limma	82.1303
-diaPASEF_Spectronaut	t_statistic	prolfqua_limma	12238	prolfqua_lm_impute	82.149
-diaPASEF_Spectronaut	t_statistic	prolfqua_limma	12238	prolfqua_limpa	81.2469
-diaPASEF_Spectronaut	t_statistic	prolfqua_limma	12238	prolfqua_limpa_nested	81.1042
-diaPASEF_Spectronaut	t_statistic	prolfqua_limma	12238	prolfqua_hurdle_nested	82.149
-diaPASEF_Spectronaut	t_statistic	prolfqua_limma	12238	msqrob2	78.7329
-diaPASEF_Spectronaut	t_statistic	prolfqua_limma	12238	msqrob2_hurdle	78.7329
-diaPASEF_Spectronaut	t_statistic	prolfqua_lmer_nested	11045	prolfqua_lmer_nested	83.6401
-diaPASEF_Spectronaut	t_statistic	prolfqua_lmer_nested	11045	prolfqua_lm	87.0057
-diaPASEF_Spectronaut	t_statistic	prolfqua_lmer_nested	11045	prolfqua_rlm	83.2516
-diaPASEF_Spectronaut	t_statistic	prolfqua_lmer_nested	11045	prolfqua_lm_impute	87.099
-diaPASEF_Spectronaut	t_statistic	prolfqua_lmer_nested	11045	prolfqua_limma	87.0157
-diaPASEF_Spectronaut	t_statistic	prolfqua_lmer_nested	11045	prolfqua_deqms	86.1794
-diaPASEF_Spectronaut	t_statistic	prolfqua_lmer_nested	11045	prolfqua_deqms_voom	83.675
-diaPASEF_Spectronaut	t_statistic	prolfqua_lmer_nested	11045	prolfqua_limpa	86.147
-diaPASEF_Spectronaut	t_statistic	prolfqua_lmer_nested	11045	prolfqua_limpa_nested	85.9416
-diaPASEF_Spectronaut	t_statistic	prolfqua_lmer_nested	11045	prolfqua_hurdle_nested	87.099
-diaPASEF_Spectronaut	t_statistic	prolfqua_lmer_nested	11045	msqrob2	84.8592
-diaPASEF_Spectronaut	t_statistic	prolfqua_lmer_nested	11045	msqrob2_hurdle	84.8592
-diaPASEF_Spectronaut	t_statistic	prolfqua_hurdle_nested	12371	prolfqua_hurdle_nested	81.4236
-diaPASEF_Spectronaut	t_statistic	prolfqua_hurdle_nested	12371	prolfqua_lm_impute	81.4236
-diaPASEF_Spectronaut	t_statistic	prolfqua_hurdle_nested	12371	prolfqua_limpa	79.8664
-diaPASEF_Spectronaut	t_statistic	prolfqua_hurdle_nested	12371	prolfqua_limpa_nested	80.2146
-diaPASEF_Spectronaut	t_statistic	prolfqua_hurdle_nested	12371	msqrob2	76.9835
-diaPASEF_Spectronaut	t_statistic	prolfqua_hurdle_nested	12371	msqrob2_hurdle	76.9835
-diaPASEF_Spectronaut	scaled.p_value	prolfqua_hurdle_nested	12371	prolfqua_hurdle_nested	84.7857
-diaPASEF_Spectronaut	scaled.p_value	prolfqua_hurdle_nested	12371	prolfqua_lm_impute	81.2624
-diaPASEF_Spectronaut	scaled.p_value	prolfqua_hurdle_nested	12371	prolfqua_limpa	79.7746
-diaPASEF_Spectronaut	scaled.p_value	prolfqua_hurdle_nested	12371	prolfqua_limpa_nested	80.1964
-diaPASEF_Spectronaut	scaled.p_value	prolfqua_hurdle_nested	12371	msqrob2	78.032
-diaPASEF_Spectronaut	scaled.p_value	prolfqua_hurdle_nested	12371	msqrob2_hurdle	82.8082
+dataset	score	front_method	contrasts	method	pAUC_5	pAUC_10
+CPTAC_MaxQuant	log_fc	prolfqua_rlm	1279	prolfqua_rlm	90.3537	92.1681
+CPTAC_MaxQuant	log_fc	prolfqua_rlm	1279	prolfqua_lm	86.9545	89.0446
+CPTAC_MaxQuant	log_fc	prolfqua_rlm	1279	prolfqua_lm_impute	83.1879	84.3133
+CPTAC_MaxQuant	log_fc	prolfqua_rlm	1279	prolfqua_limma	86.9545	89.0446
+CPTAC_MaxQuant	log_fc	prolfqua_rlm	1279	prolfqua_deqms	86.9545	89.0446
+CPTAC_MaxQuant	log_fc	prolfqua_rlm	1279	prolfqua_deqms_voom	89.3431	91.6628
+CPTAC_MaxQuant	log_fc	prolfqua_rlm	1279	prolfqua_limpa	91.9155	92.949
+CPTAC_MaxQuant	log_fc	prolfqua_rlm	1279	prolfqua_limpa_nested	87.6435	90.813
+CPTAC_MaxQuant	log_fc	prolfqua_rlm	1279	prolfqua_hurdle_nested	83.1879	84.3133
+CPTAC_MaxQuant	log_fc	prolfqua_rlm	1279	msqrob2	75.5168	83.3257
+CPTAC_MaxQuant	log_fc	prolfqua_rlm	1279	msqrob2_hurdle	75.5168	83.3257
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	prolfqua_ropecaV2_nested	90.604	92.8324
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	prolfqua_lm	90.1846	92.2819
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	prolfqua_rlm	93.9597	95.7424
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	prolfqua_lm_impute	90.3943	92.3867
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	prolfqua_limma	90.1846	92.2819
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	prolfqua_deqms	90.1846	92.2819
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	prolfqua_deqms_voom	93.1208	95.323
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	prolfqua_limpa	93.9597	95.7424
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	prolfqua_ropeca_nested	90.4467	92.413
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	prolfqua_limpa_nested	88.9786	91.6789
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	prolfqua_hurdle_nested	90.3943	92.3867
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	msqrob2	78.3872	86.3832
+CPTAC_MaxQuant	log_fc	prolfqua_ropecaV2_nested	1224	msqrob2_hurdle	78.3872	86.3832
+CPTAC_MaxQuant	log_fc	prolfqua_limpa_nested	1333	prolfqua_limpa_nested	80.8729	86.8006
+CPTAC_MaxQuant	log_fc	prolfqua_limpa_nested	1333	prolfqua_lm_impute	69.5462	72.5478
+CPTAC_MaxQuant	log_fc	prolfqua_limpa_nested	1333	prolfqua_limpa	78.0412	79.5137
+CPTAC_MaxQuant	log_fc	prolfqua_limpa_nested	1333	prolfqua_hurdle_nested	69.5462	72.5478
+CPTAC_MaxQuant	log_fc	prolfqua_limpa_nested	1333	msqrob2	51.7632	72.4722
+CPTAC_MaxQuant	log_fc	prolfqua_limpa_nested	1333	msqrob2_hurdle	51.7632	72.4722
+CPTAC_MaxQuant	t_statistic	prolfqua_limma	1278	prolfqua_limma	82.4273	84.4271
+CPTAC_MaxQuant	t_statistic	prolfqua_limma	1278	prolfqua_lm_impute	77.0026	78.9335
+CPTAC_MaxQuant	t_statistic	prolfqua_limma	1278	prolfqua_limpa	78.3358	80.8873
+CPTAC_MaxQuant	t_statistic	prolfqua_limma	1278	prolfqua_limpa_nested	86.7946	87.5761
+CPTAC_MaxQuant	t_statistic	prolfqua_limma	1278	prolfqua_hurdle_nested	77.0026	78.9335
+CPTAC_MaxQuant	t_statistic	prolfqua_limma	1278	msqrob2	69.1874	73.0261
+CPTAC_MaxQuant	t_statistic	prolfqua_limma	1278	msqrob2_hurdle	69.1874	73.0261
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	prolfqua_ropecaV2_nested	86.2521	90.9711
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	prolfqua_lm	83.578	86.357
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	prolfqua_rlm	82.6342	88.5067
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	prolfqua_lm_impute	83.4732	86.3307
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	prolfqua_limma	83.578	86.3832
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	prolfqua_deqms	83.0013	85.5443
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	prolfqua_deqms_voom	73.5109	78.492
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	prolfqua_limpa	81.0088	83.4207
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	prolfqua_ropeca_nested	71.8331	80.8515
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	prolfqua_limpa_nested	88.297	89.7651
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	prolfqua_hurdle_nested	83.4732	86.3307
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	msqrob2	74.8742	79.5145
+CPTAC_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	1224	msqrob2_hurdle	74.8742	79.5145
+CPTAC_MaxQuant	t_statistic	prolfqua_limpa_nested	1333	prolfqua_limpa_nested	78.6076	81.2505
+CPTAC_MaxQuant	t_statistic	prolfqua_limpa_nested	1333	prolfqua_lm_impute	64.4869	67.0543
+CPTAC_MaxQuant	t_statistic	prolfqua_limpa_nested	1333	prolfqua_hurdle_nested	64.4869	67.0543
+CPTAC_MaxQuant	t_statistic	prolfqua_limpa_nested	1333	msqrob2	60.1072	66.1104
+CPTAC_MaxQuant	t_statistic	prolfqua_limpa_nested	1333	msqrob2_hurdle	60.1072	66.1104
+CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1278	prolfqua_limma	82.7491	84.473
+CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1278	prolfqua_lm_impute	77.3244	79.0714
+CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1278	prolfqua_limpa	78.3358	80.8873
+CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1278	prolfqua_limpa_nested	86.7946	87.5761
+CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1278	prolfqua_hurdle_nested	77.1865	81.1401
+CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1278	msqrob2	69.8311	74.2443
+CPTAC_MaxQuant	scaled.p_value	prolfqua_limma	1278	msqrob2_hurdle	75.1638	77.4853
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	prolfqua_ropecaV2_nested	86.2521	90.9711
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	prolfqua_lm	83.7353	86.3307
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	prolfqua_rlm	82.7391	88.5591
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	prolfqua_lm_impute	83.7878	86.4618
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	prolfqua_limma	83.7878	86.357
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	prolfqua_deqms	83.1061	85.5967
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	prolfqua_deqms_voom	73.7731	78.6755
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	prolfqua_limpa	81.0088	83.4207
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	prolfqua_ropeca_nested	74.7693	82.6342
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	prolfqua_limpa_nested	88.297	89.7651
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	prolfqua_hurdle_nested	83.6829	88.7689
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	msqrob2	75.6607	80.8777
+CPTAC_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	1224	msqrob2_hurdle	81.3234	84.7053
+CPTAC_MaxQuant	scaled.p_value	prolfqua_limpa_nested	1333	prolfqua_limpa_nested	78.5698	81.2127
+CPTAC_MaxQuant	scaled.p_value	prolfqua_limpa_nested	1333	prolfqua_lm_impute	65.0155	67.2997
+CPTAC_MaxQuant	scaled.p_value	prolfqua_limpa_nested	1333	prolfqua_hurdle_nested	68.1492	73.1519
+CPTAC_MaxQuant	scaled.p_value	prolfqua_limpa_nested	1333	msqrob2	62.3348	68.9043
+CPTAC_MaxQuant	scaled.p_value	prolfqua_limpa_nested	1333	msqrob2_hurdle	69.3952	73.9636
+IonStar_FragPipe_MSstats	log_fc	prolfqua_rlm	15459	prolfqua_rlm	64.7685	80.223
+IonStar_FragPipe_MSstats	log_fc	prolfqua_rlm	15459	prolfqua_lm	60.8942	77.7427
+IonStar_FragPipe_MSstats	log_fc	prolfqua_rlm	15459	prolfqua_lm_impute	61.221	77.3495
+IonStar_FragPipe_MSstats	log_fc	prolfqua_rlm	15459	prolfqua_limma	60.8942	77.7427
+IonStar_FragPipe_MSstats	log_fc	prolfqua_rlm	15459	prolfqua_deqms	60.8942	77.7427
+IonStar_FragPipe_MSstats	log_fc	prolfqua_rlm	15459	prolfqua_deqms_voom	60.6393	77.6908
+IonStar_FragPipe_MSstats	log_fc	prolfqua_rlm	15459	prolfqua_limpa	66.061	79.8876
+IonStar_FragPipe_MSstats	log_fc	prolfqua_rlm	15459	prolfqua_limpa_nested	64.1684	77.8947
+IonStar_FragPipe_MSstats	log_fc	prolfqua_rlm	15459	prolfqua_hurdle_nested	61.221	77.3495
+IonStar_FragPipe_MSstats	log_fc	prolfqua_rlm	15459	msqrob2	63.8717	79.1935
+IonStar_FragPipe_MSstats	log_fc	prolfqua_rlm	15459	msqrob2_hurdle	63.8717	79.1935
+IonStar_FragPipe_MSstats	log_fc	prolfqua_limpa	15596	prolfqua_limpa	64.0583	77.6112
+IonStar_FragPipe_MSstats	log_fc	prolfqua_limpa	15596	prolfqua_lm_impute	59.0891	75.302
+IonStar_FragPipe_MSstats	log_fc	prolfqua_limpa	15596	prolfqua_limpa_nested	60.2202	75.1832
+IonStar_FragPipe_MSstats	log_fc	prolfqua_limpa	15596	prolfqua_hurdle_nested	59.0891	75.302
+IonStar_FragPipe_MSstats	log_fc	prolfqua_limpa	15596	msqrob2	60.4823	77.2642
+IonStar_FragPipe_MSstats	log_fc	prolfqua_limpa	15596	msqrob2_hurdle	60.4823	77.2642
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_lm_impute	15596	prolfqua_lm_impute	79.9308	84.0513
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_lm_impute	15596	prolfqua_limpa	79.0673	82.9434
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_lm_impute	15596	prolfqua_limpa_nested	72.5891	79.0474
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_lm_impute	15596	prolfqua_hurdle_nested	79.9308	84.0513
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_lm_impute	15596	msqrob2	78.5372	83.1425
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_lm_impute	15596	msqrob2_hurdle	78.5372	83.1425
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	15460	prolfqua_limma	82.0435	86.1976
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	15460	prolfqua_lm_impute	82.4183	86.2496
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	15460	prolfqua_limpa	81.4553	85.3559
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	15460	prolfqua_limpa_nested	74.8588	81.2138
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	15460	prolfqua_hurdle_nested	82.4183	86.2496
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	15460	msqrob2	80.4608	84.6435
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_limma	15460	msqrob2_hurdle	80.4608	84.6435
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	15458	prolfqua_deqms	82.0904	86.2019
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	15458	prolfqua_lm	82.0548	86.2111
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	15458	prolfqua_lm_impute	82.4308	86.2627
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	15458	prolfqua_limma	82.056	86.2115
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	15458	prolfqua_deqms_voom	81.89	86.2813
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	15458	prolfqua_limpa	81.4677	85.3688
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	15458	prolfqua_limpa_nested	74.8702	81.2262
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	15458	prolfqua_hurdle_nested	82.4308	86.2627
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	15458	msqrob2	80.473	84.6563
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_deqms	15458	msqrob2_hurdle	80.473	84.6563
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropeca_nested	15398	prolfqua_ropeca_nested	84.4614	90.0438
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropeca_nested	15398	prolfqua_lm	82.2096	86.4062
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropeca_nested	15398	prolfqua_lm_impute	82.5648	86.4429
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropeca_nested	15398	prolfqua_limma	82.2108	86.4066
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropeca_nested	15398	prolfqua_deqms	82.2463	86.4024
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropeca_nested	15398	prolfqua_deqms_voom	82.0462	86.4781
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropeca_nested	15398	prolfqua_limpa	81.6126	85.591
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropeca_nested	15398	prolfqua_limpa_nested	75.0427	81.4379
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropeca_nested	15398	prolfqua_hurdle_nested	82.5648	86.4429
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropeca_nested	15398	MSstats	74.6922	81.6178
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropeca_nested	15398	msqrob2	80.5911	84.7978
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropeca_nested	15398	msqrob2_hurdle	80.5911	84.7978
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	prolfqua_ropecaV2_nested	88.1047	92.0232
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	prolfqua_lm	82.1651	86.362
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	prolfqua_lm_impute	82.5212	86.4002
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	prolfqua_limma	82.1663	86.3624
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	prolfqua_deqms	82.2024	86.3586
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	prolfqua_deqms_voom	82.0024	86.4328
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	prolfqua_limpa	81.5703	85.5483
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	prolfqua_ropeca_nested	84.4063	89.9964
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	prolfqua_limpa_nested	75.013	81.4065
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	prolfqua_hurdle_nested	82.5212	86.4002
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	MSstats	74.6365	81.5646
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	msqrob2	80.5466	84.753
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_ropecaV2_nested	15362	msqrob2_hurdle	80.5466	84.753
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_hurdle_nested	15596	prolfqua_hurdle_nested	79.9308	84.0513
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_hurdle_nested	15596	prolfqua_lm_impute	79.9308	84.0513
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_hurdle_nested	15596	prolfqua_limpa	79.0673	82.9434
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_hurdle_nested	15596	prolfqua_limpa_nested	72.5891	79.0474
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_hurdle_nested	15596	msqrob2	78.5372	83.1425
+IonStar_FragPipe_MSstats	t_statistic	prolfqua_hurdle_nested	15596	msqrob2_hurdle	78.5372	83.1425
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_rlm	15448	prolfqua_rlm	82.1661	87.0858
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_rlm	15448	prolfqua_lm	82.0429	86.1971
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_rlm	15448	prolfqua_lm_impute	82.4365	86.2682
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_rlm	15448	prolfqua_limma	82.0446	86.198
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_rlm	15448	prolfqua_deqms	82.0486	86.1748
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_rlm	15448	prolfqua_deqms_voom	81.8265	86.2398
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_rlm	15448	prolfqua_limpa	81.3605	85.3432
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_rlm	15448	prolfqua_limpa_nested	74.7749	81.2036
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_rlm	15448	prolfqua_hurdle_nested	81.4949	85.7071
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_rlm	15448	msqrob2	80.6608	84.8128
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_rlm	15448	msqrob2_hurdle	80.239	84.9667
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm_impute	15596	prolfqua_lm_impute	80.1704	84.1343
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm_impute	15596	prolfqua_limpa	79.0291	82.9197
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm_impute	15596	prolfqua_limpa_nested	72.5696	79.0315
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm_impute	15596	prolfqua_hurdle_nested	79.4088	83.8617
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm_impute	15596	msqrob2	78.8674	83.3632
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_lm_impute	15596	msqrob2_hurdle	78.8306	83.866
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	15460	prolfqua_limma	82.1036	86.1848
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	15460	prolfqua_lm_impute	82.4954	86.2578
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	15460	prolfqua_limpa	81.4185	85.3325
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	15460	prolfqua_limpa_nested	74.8347	81.1978
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	15460	prolfqua_hurdle_nested	81.5538	85.6981
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	15460	msqrob2	80.7193	84.8027
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_limma	15460	msqrob2_hurdle	80.2948	84.9538
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_deqms	15458	prolfqua_deqms	82.1201	86.1775
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_deqms	15458	prolfqua_lm	82.1144	86.197
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_deqms	15458	prolfqua_lm_impute	82.5079	86.2709
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_deqms	15458	prolfqua_limma	82.1161	86.1978
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_deqms	15458	prolfqua_deqms_voom	81.8976	86.2428
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_deqms	15458	prolfqua_limpa	81.4309	85.3455
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_deqms	15458	prolfqua_limpa_nested	74.846	81.2101
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_deqms	15458	prolfqua_hurdle_nested	81.5662	85.7111
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_deqms	15458	msqrob2	80.7315	84.8156
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_deqms	15458	msqrob2_hurdle	80.307	84.9667
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	15398	prolfqua_ropeca_nested	86.3442	90.2488
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	15398	prolfqua_lm	82.2713	86.3948
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	15398	prolfqua_lm_impute	82.6549	86.459
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	15398	prolfqua_limma	82.273	86.3958
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	15398	prolfqua_deqms	82.2805	86.3837
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	15398	prolfqua_deqms_voom	82.058	86.4451
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	15398	prolfqua_limpa	81.5757	85.5676
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	15398	prolfqua_limpa_nested	75.018	81.4216
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	15398	prolfqua_hurdle_nested	81.7397	85.9419
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	15398	MSstats	74.9297	81.6776
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	15398	msqrob2	80.8615	84.9669
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropeca_nested	15398	msqrob2_hurdle	80.4558	85.1597
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	prolfqua_ropecaV2_nested	87.7673	91.5633
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	prolfqua_lm	82.2274	86.3506
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	prolfqua_lm_impute	82.6118	86.4165
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	prolfqua_limma	82.2291	86.3516
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	prolfqua_deqms	82.2367	86.3401
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	prolfqua_deqms_voom	82.0149	86.3999
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	prolfqua_limpa	81.5334	85.5248
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	prolfqua_ropeca_nested	86.2993	90.205
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	prolfqua_limpa_nested	74.9883	81.3902
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	prolfqua_hurdle_nested	81.6956	85.8978
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	MSstats	74.8752	81.6249
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	msqrob2	80.8178	84.9227
+IonStar_FragPipe_MSstats	scaled.p_value	prolfqua_ropecaV2_nested	15362	msqrob2_hurdle	80.4102	85.115
+IonStar_FragPipe_protein	log_fc	prolfqua_limpa	15344	prolfqua_limpa	67.5553	75.6111
+IonStar_FragPipe_protein	log_fc	prolfqua_limpa	15344	prolfqua_lm_impute	54.4193	70.1073
+IonStar_FragPipe_protein	log_fc	prolfqua_limpa	15344	proDA	35.3214	61.7385
+IonStar_FragPipe_protein	log_fc	msqrob2_protein	13361	msqrob2_protein	74.3499	86.5533
+IonStar_FragPipe_protein	log_fc	msqrob2_protein	13361	prolfqua_lm	72.4353	85.5462
+IonStar_FragPipe_protein	log_fc	msqrob2_protein	13361	prolfqua_rlm	74.1439	86.4481
+IonStar_FragPipe_protein	log_fc	msqrob2_protein	13361	prolfqua_lm_impute	74.0696	86.4138
+IonStar_FragPipe_protein	log_fc	msqrob2_protein	13361	prolfqua_limma	72.4353	85.5462
+IonStar_FragPipe_protein	log_fc	msqrob2_protein	13361	prolfqua_deqms	72.4353	85.5462
+IonStar_FragPipe_protein	log_fc	msqrob2_protein	13361	prolfqua_deqms_voom	72.4353	85.5462
+IonStar_FragPipe_protein	log_fc	msqrob2_protein	13361	prolfqua_limpa	81.3821	89.2153
+IonStar_FragPipe_protein	log_fc	msqrob2_protein	13361	proDA	71.6119	84.279
+IonStar_FragPipe_protein	t_statistic	prolfqua_limma	14275	prolfqua_limma	87.3821	91.0977
+IonStar_FragPipe_protein	t_statistic	prolfqua_limma	14275	prolfqua_lm_impute	86.0528	89.2813
+IonStar_FragPipe_protein	t_statistic	prolfqua_limma	14275	prolfqua_limpa	82.1798	86.1264
+IonStar_FragPipe_protein	t_statistic	prolfqua_limma	14275	proDA	84.9962	88.4217
+IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14163	prolfqua_deqms	88.557	91.6583
+IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14163	prolfqua_lm	88.5301	91.6826
+IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14163	prolfqua_lm_impute	86.4495	89.5279
+IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14163	prolfqua_limma	88.5307	91.6827
+IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14163	prolfqua_deqms_voom	85.1183	89.2171
+IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14163	prolfqua_limpa	82.5096	86.3631
+IonStar_FragPipe_protein	t_statistic	prolfqua_deqms	14163	proDA	85.5284	88.8024
+IonStar_FragPipe_protein	t_statistic	proDA	15344	proDA	75.6863	79.9706
+IonStar_FragPipe_protein	t_statistic	proDA	15344	prolfqua_lm_impute	74.313	79.3845
+IonStar_FragPipe_protein	t_statistic	proDA	15344	prolfqua_limpa	72.1145	75.6836
+IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13361	msqrob2_protein	93.7397	95.8236
+IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13361	prolfqua_lm	93.1359	95.251
+IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13361	prolfqua_rlm	92.1355	95.0619
+IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13361	prolfqua_lm_impute	93.0033	95.2448
+IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13361	prolfqua_limma	93.1352	95.2504
+IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13361	prolfqua_deqms	93.2742	95.3378
+IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13361	prolfqua_deqms_voom	90.7233	93.7387
+IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13361	prolfqua_limpa	89.2203	91.8493
+IonStar_FragPipe_protein	t_statistic	msqrob2_protein	13361	proDA	90.9562	93.0646
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14163	prolfqua_lm	88.8474	91.8097
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14163	prolfqua_lm_impute	86.9351	89.7189
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14163	prolfqua_limma	88.8474	91.8089
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14163	prolfqua_deqms	88.6084	91.6436
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14163	prolfqua_deqms_voom	85.118	89.1277
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14163	prolfqua_limpa	82.4024	86.2904
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm	14163	proDA	85.5284	88.8024
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm_impute	15344	prolfqua_lm_impute	76.5473	80.3994
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm_impute	15344	prolfqua_limpa	72.0292	75.6246
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_lm_impute	15344	proDA	75.6863	79.9706
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_limma	14275	prolfqua_limma	88.3619	91.5492
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_limma	14275	prolfqua_lm_impute	86.5897	89.4938
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_limma	14275	prolfqua_limpa	82.0736	86.0531
+IonStar_FragPipe_protein	scaled.p_value	prolfqua_limma	14275	proDA	84.9962	88.4217
+IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13361	msqrob2_protein	94.3222	96.1093
+IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13361	prolfqua_lm	93.511	95.4313
+IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13361	prolfqua_rlm	93.3202	95.6472
+IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13361	prolfqua_lm_impute	93.4953	95.486
+IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13361	prolfqua_limma	93.5103	95.4308
+IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13361	prolfqua_deqms	93.6139	95.501
+IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13361	prolfqua_deqms_voom	91.0038	93.866
+IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13361	prolfqua_limpa	89.2259	91.8527
+IonStar_FragPipe_protein	scaled.p_value	msqrob2_protein	13361	proDA	90.9562	93.0646
+IonStar_MaxQuant	log_fc	prolfqua_limpa	16712	prolfqua_limpa	55.1717	69.2783
+IonStar_MaxQuant	log_fc	prolfqua_limpa	16712	prolfqua_lm_impute	49.1052	66.3829
+IonStar_MaxQuant	log_fc	prolfqua_limpa	16712	prolfqua_limpa_nested	44.4288	63.3713
+IonStar_MaxQuant	log_fc	prolfqua_limpa	16712	prolfqua_hurdle_nested	49.1052	66.3829
+IonStar_MaxQuant	log_fc	prolfqua_limpa	16712	msqrob2	46.5436	66.2457
+IonStar_MaxQuant	log_fc	prolfqua_limpa	16712	msqrob2_hurdle	46.5436	66.2457
+IonStar_MaxQuant	t_statistic	prolfqua_lm	16439	prolfqua_lm	69.1526	75.6101
+IonStar_MaxQuant	t_statistic	prolfqua_lm	16439	prolfqua_lm_impute	69.6173	75.8048
+IonStar_MaxQuant	t_statistic	prolfqua_lm	16439	prolfqua_limma	69.149	75.6067
+IonStar_MaxQuant	t_statistic	prolfqua_lm	16439	prolfqua_deqms	69.0413	75.4256
+IonStar_MaxQuant	t_statistic	prolfqua_lm	16439	prolfqua_deqms_voom	64.4581	71.3061
+IonStar_MaxQuant	t_statistic	prolfqua_lm	16439	prolfqua_limpa	69.091	75.1557
+IonStar_MaxQuant	t_statistic	prolfqua_lm	16439	prolfqua_limpa_nested	67.5029	74.2863
+IonStar_MaxQuant	t_statistic	prolfqua_lm	16439	prolfqua_hurdle_nested	69.6173	75.8048
+IonStar_MaxQuant	t_statistic	prolfqua_lm	16439	msqrob2	68.5281	74.7624
+IonStar_MaxQuant	t_statistic	prolfqua_lm	16439	msqrob2_hurdle	68.5281	74.7624
+IonStar_MaxQuant	t_statistic	prolfqua_lm_impute	16712	prolfqua_lm_impute	67.8239	73.8825
+IonStar_MaxQuant	t_statistic	prolfqua_lm_impute	16712	prolfqua_limpa	67.0393	72.8769
+IonStar_MaxQuant	t_statistic	prolfqua_lm_impute	16712	prolfqua_limpa_nested	65.5716	72.4691
+IonStar_MaxQuant	t_statistic	prolfqua_lm_impute	16712	prolfqua_hurdle_nested	67.8239	73.8825
+IonStar_MaxQuant	t_statistic	prolfqua_lm_impute	16712	msqrob2	66.6962	72.8943
+IonStar_MaxQuant	t_statistic	prolfqua_lm_impute	16712	msqrob2_hurdle	66.6962	72.8943
+IonStar_MaxQuant	t_statistic	prolfqua_limma	16465	prolfqua_limma	68.9653	75.4816
+IonStar_MaxQuant	t_statistic	prolfqua_limma	16465	prolfqua_lm_impute	69.7132	75.8415
+IonStar_MaxQuant	t_statistic	prolfqua_limma	16465	prolfqua_limpa	69.1541	75.1632
+IonStar_MaxQuant	t_statistic	prolfqua_limma	16465	prolfqua_limpa_nested	67.5	74.2607
+IonStar_MaxQuant	t_statistic	prolfqua_limma	16465	prolfqua_hurdle_nested	69.7132	75.8415
+IonStar_MaxQuant	t_statistic	prolfqua_limma	16465	msqrob2	68.6223	74.8035
+IonStar_MaxQuant	t_statistic	prolfqua_limma	16465	msqrob2_hurdle	68.6223	74.8035
+IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	16371	prolfqua_ropecaV2_nested	72.0293	77.9488
+IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	16371	prolfqua_lm	69.7913	76.1255
+IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	16371	prolfqua_lm_impute	70.1967	76.2857
+IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	16371	prolfqua_limma	69.7875	76.122
+IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	16371	prolfqua_deqms	69.6364	75.9162
+IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	16371	prolfqua_deqms_voom	64.9734	71.7578
+IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	16371	prolfqua_limpa	69.6723	75.6878
+IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	16371	prolfqua_ropeca_nested	66.112	75.8496
+IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	16371	prolfqua_limpa_nested	67.9633	74.6816
+IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	16371	prolfqua_hurdle_nested	70.1967	76.2857
+IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	16371	msqrob2	69.1717	75.2535
+IonStar_MaxQuant	t_statistic	prolfqua_ropecaV2_nested	16371	msqrob2_hurdle	69.1717	75.2535
+IonStar_MaxQuant	t_statistic	prolfqua_hurdle_nested	16712	prolfqua_hurdle_nested	67.8239	73.8825
+IonStar_MaxQuant	t_statistic	prolfqua_hurdle_nested	16712	prolfqua_lm_impute	67.8239	73.8825
+IonStar_MaxQuant	t_statistic	prolfqua_hurdle_nested	16712	prolfqua_limpa	67.0393	72.8769
+IonStar_MaxQuant	t_statistic	prolfqua_hurdle_nested	16712	prolfqua_limpa_nested	65.5716	72.4691
+IonStar_MaxQuant	t_statistic	prolfqua_hurdle_nested	16712	msqrob2	66.6962	72.8943
+IonStar_MaxQuant	t_statistic	prolfqua_hurdle_nested	16712	msqrob2_hurdle	66.6962	72.8943
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm	16439	prolfqua_lm	69.282	75.6437
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm	16439	prolfqua_lm_impute	69.7048	75.8185
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm	16439	prolfqua_limma	69.2792	75.6406
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm	16439	prolfqua_deqms	69.0984	75.4198
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm	16439	prolfqua_deqms_voom	64.4896	71.2906
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm	16439	prolfqua_limpa	69.0605	75.1325
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm	16439	prolfqua_limpa_nested	67.4923	74.2763
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm	16439	prolfqua_hurdle_nested	69.0115	75.0852
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm	16439	msqrob2	68.7861	74.9573
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm	16439	msqrob2_hurdle	68.5395	75.0119
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm_impute	16712	prolfqua_lm_impute	67.9242	73.9093
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm_impute	16712	prolfqua_limpa	67.0162	72.8587
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm_impute	16712	prolfqua_limpa_nested	65.5717	72.4617
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm_impute	16712	prolfqua_hurdle_nested	67.2752	73.3976
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm_impute	16712	msqrob2	66.9892	73.1443
+IonStar_MaxQuant	scaled.p_value	prolfqua_lm_impute	16712	msqrob2_hurdle	66.8639	73.5571
+IonStar_MaxQuant	scaled.p_value	prolfqua_limma	16465	prolfqua_limma	69.2071	75.575
+IonStar_MaxQuant	scaled.p_value	prolfqua_limma	16465	prolfqua_lm_impute	69.8002	75.8562
+IonStar_MaxQuant	scaled.p_value	prolfqua_limma	16465	prolfqua_limpa	69.1261	75.1413
+IonStar_MaxQuant	scaled.p_value	prolfqua_limma	16465	prolfqua_limpa_nested	67.4914	74.2517
+IonStar_MaxQuant	scaled.p_value	prolfqua_limma	16465	prolfqua_hurdle_nested	69.1049	75.1251
+IonStar_MaxQuant	scaled.p_value	prolfqua_limma	16465	msqrob2	68.8796	74.9979
+IonStar_MaxQuant	scaled.p_value	prolfqua_limma	16465	msqrob2_hurdle	68.6351	75.0524
+IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	16371	prolfqua_ropecaV2_nested	72.0178	77.8744
+IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	16371	prolfqua_lm	69.8839	76.1402
+IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	16371	prolfqua_lm_impute	70.2525	76.2828
+IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	16371	prolfqua_limma	69.8812	76.1371
+IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	16371	prolfqua_deqms	69.6682	75.896
+IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	16371	prolfqua_deqms_voom	64.9837	71.7383
+IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	16371	prolfqua_limpa	69.641	75.6641
+IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	16371	prolfqua_ropeca_nested	70.192	77.1265
+IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	16371	prolfqua_limpa_nested	67.9525	74.6718
+IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	16371	prolfqua_hurdle_nested	69.5384	75.55
+IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	16371	msqrob2	69.3584	75.407
+IonStar_MaxQuant	scaled.p_value	prolfqua_ropecaV2_nested	16371	msqrob2_hurdle	69.1106	75.4501
+IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13597	prolfqua_lm	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13597	prolfqua_lm_impute	72.8032	82.0262
+IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13597	prolfqua_limma	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13597	prolfqua_deqms	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13597	prolfqua_deqms_voom	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13597	prolfqua_limpa	77.0994	83.5929
+IonStar_MaxQuant_protein	log_fc	prolfqua_lm	13597	proDA	69.0204	80.5138
+IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13597	prolfqua_limma	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13597	prolfqua_lm	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13597	prolfqua_lm_impute	72.8032	82.0262
+IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13597	prolfqua_deqms	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13597	prolfqua_deqms_voom	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13597	prolfqua_limpa	77.0994	83.5929
+IonStar_MaxQuant_protein	log_fc	prolfqua_limma	13597	proDA	69.0204	80.5138
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13597	prolfqua_deqms	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13597	prolfqua_lm	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13597	prolfqua_lm_impute	72.8032	82.0262
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13597	prolfqua_limma	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13597	prolfqua_deqms_voom	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13597	prolfqua_limpa	77.0994	83.5929
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms	13597	proDA	69.0204	80.5138
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13597	prolfqua_deqms_voom	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13597	prolfqua_lm	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13597	prolfqua_lm_impute	72.8032	82.0262
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13597	prolfqua_limma	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13597	prolfqua_deqms	70.1228	81.232
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13597	prolfqua_limpa	77.0994	83.5929
+IonStar_MaxQuant_protein	log_fc	prolfqua_deqms_voom	13597	proDA	69.0204	80.5138
+IonStar_MaxQuant_protein	log_fc	prolfqua_limpa	16940	prolfqua_limpa	61.2833	66.3071
+IonStar_MaxQuant_protein	log_fc	prolfqua_limpa	16940	prolfqua_lm_impute	53.2287	63.8161
+IonStar_MaxQuant_protein	log_fc	prolfqua_limpa	16940	proDA	23.1409	49.7313
+IonStar_MaxQuant_protein	log_fc	msqrob2_protein	12965	msqrob2_protein	78.9618	86.8735
+IonStar_MaxQuant_protein	log_fc	msqrob2_protein	12965	prolfqua_lm	78.4906	86.5724
+IonStar_MaxQuant_protein	log_fc	msqrob2_protein	12965	prolfqua_rlm	78.4312	86.5302
+IonStar_MaxQuant_protein	log_fc	msqrob2_protein	12965	prolfqua_lm_impute	78.5781	86.5846
+IonStar_MaxQuant_protein	log_fc	msqrob2_protein	12965	prolfqua_limma	78.4906	86.5724
+IonStar_MaxQuant_protein	log_fc	msqrob2_protein	12965	prolfqua_deqms	78.4906	86.5724
+IonStar_MaxQuant_protein	log_fc	msqrob2_protein	12965	prolfqua_deqms_voom	78.4906	86.5724
+IonStar_MaxQuant_protein	log_fc	msqrob2_protein	12965	prolfqua_limpa	82.0303	87.2903
+IonStar_MaxQuant_protein	log_fc	msqrob2_protein	12965	proDA	76.5586	85.275
+IonStar_MaxQuant_protein	t_statistic	prolfqua_lm_impute	16940	prolfqua_lm_impute	60.0047	65.4047
+IonStar_MaxQuant_protein	t_statistic	prolfqua_lm_impute	16940	prolfqua_limpa	59.6034	63.3231
+IonStar_MaxQuant_protein	t_statistic	prolfqua_limma	13597	prolfqua_limma	76.6146	81.7648
+IonStar_MaxQuant_protein	t_statistic	prolfqua_limma	13597	prolfqua_lm_impute	77.8204	82.4905
+IonStar_MaxQuant_protein	t_statistic	prolfqua_limma	13597	prolfqua_limpa	75.7183	80.1594
+IonStar_MaxQuant_protein	t_statistic	prolfqua_limma	13597	proDA	76.2492	80.9589
+IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13494	prolfqua_deqms	78.0096	82.6389
+IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13494	prolfqua_lm	77.4551	82.2916
+IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13494	prolfqua_lm_impute	78.1656	82.7358
+IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13494	prolfqua_limma	77.4543	82.2895
+IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13494	prolfqua_deqms_voom	76.3288	81.148
+IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13494	prolfqua_limpa	75.8457	80.3
+IonStar_MaxQuant_protein	t_statistic	prolfqua_deqms	13494	proDA	76.5357	81.1894
+IonStar_MaxQuant_protein	t_statistic	proDA	16916	proDA	60.7509	65.7515
+IonStar_MaxQuant_protein	t_statistic	proDA	16916	prolfqua_lm_impute	60.0094	65.4133
+IonStar_MaxQuant_protein	t_statistic	proDA	16916	prolfqua_limpa	59.6133	63.3377
+IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	12965	msqrob2_protein	84.3556	87.8689
+IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	12965	prolfqua_lm	83.3705	87.0796
+IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	12965	prolfqua_rlm	82.674	87.0863
+IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	12965	prolfqua_lm_impute	83.1201	86.9297
+IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	12965	prolfqua_limma	83.3679	87.0771
+IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	12965	prolfqua_deqms	83.8064	87.3952
+IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	12965	prolfqua_deqms_voom	82.3054	86.1727
+IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	12965	prolfqua_limpa	81.002	84.4638
+IonStar_MaxQuant_protein	t_statistic	msqrob2_protein	12965	proDA	82.4405	86.2896
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_lm_impute	16940	prolfqua_lm_impute	61.1805	65.9224
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_lm_impute	16940	prolfqua_limpa	59.534	63.276
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_limma	13597	prolfqua_limma	76.9978	81.8628
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_limma	13597	prolfqua_lm_impute	78.0203	82.5012
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_limma	13597	prolfqua_limpa	75.6479	80.1018
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_limma	13597	proDA	76.2492	80.9589
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13494	prolfqua_deqms	77.9644	82.5306
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13494	prolfqua_lm	77.4791	82.2156
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13494	prolfqua_lm_impute	78.2658	82.6956
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13494	prolfqua_limma	77.4787	82.2136
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13494	prolfqua_deqms_voom	76.2007	81.0027
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13494	prolfqua_limpa	75.7698	80.2388
+IonStar_MaxQuant_protein	scaled.p_value	prolfqua_deqms	13494	proDA	76.5357	81.1894
+IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	12965	msqrob2_protein	84.6482	87.9841
+IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	12965	prolfqua_lm	83.4788	87.1169
+IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	12965	prolfqua_rlm	83.2614	87.3638
+IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	12965	prolfqua_lm_impute	83.2938	86.9929
+IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	12965	prolfqua_limma	83.4773	87.115
+IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	12965	prolfqua_deqms	83.8956	87.4243
+IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	12965	prolfqua_deqms_voom	82.3024	86.1541
+IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	12965	prolfqua_limpa	80.9995	84.4621
+IonStar_MaxQuant_protein	scaled.p_value	msqrob2_protein	12965	proDA	82.4405	86.2896
