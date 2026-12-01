@@ -21,7 +21,7 @@ website:
       - section: Articles
         contents:
           - text: Benchmark results
-            file: vignettes/Benchmark_results.Rmd
+            file: vignettes/Benchmark_results.qmd
           - text: Scores across prolfqua releases
             file: vignettes/Score_history.Rmd
       - section: $ALTDOC_MAN_BLOCK

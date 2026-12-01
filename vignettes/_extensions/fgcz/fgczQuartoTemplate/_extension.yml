@@ -1,0 +1,50 @@
+## ─────────────────────────────────────────────────────────────
+## FGCZ Quarto format extension  —  GENERATED FILE, DO NOT EDIT.
+## Regenerate with:  Rscript data-raw/sync_assets.R
+## Source of truth:  inst/quarto/_metadata.yml (flat) → nested here.
+## Installed with:   quarto add fgcz/fgczQuartoTemplate  (README: Way 1)
+## Reports declare:  format: fgczQuartoTemplate-html
+## `version` is stamped from DESCRIPTION.
+## ─────────────────────────────────────────────────────────────
+title: FGCZ Quarto Template
+author: FGCZ
+version: 0.2.0
+quarto-required: ">=1.4.0"
+contributes:
+  formats:
+    html:
+      embed-resources: true
+      self-contained: true
+      smooth-scroll: true
+      page-layout: full
+      code-fold: true
+      code-tools: true
+      theme: [spacelab, fgcz.scss]
+      grid:
+        body-width: 1800px
+        sidebar-width: 250px
+        margin-width: 100px
+      include-in-header: fgcz_header_quarto.html
+      fig-dpi: 96
+      fig-align: left
+      # fgcz-buttons.lua reads an optional top-level `fgcz-buttons:`
+      # selection and passes it to the toolbar. The toolbar itself
+      # (fgcz-plot-finder.html) is opt-in: add per report
+      #   include-after-body: _extensions/fgczQuartoTemplate/fgcz-plot-finder.html
+      filters:
+        - fgcz-buttons.lua
+      execute:
+        echo: false
+        warning: false
+        message: false
+      knitr:
+        opts_chunk:
+          fig.width: 6
+          fig.height: 5
+          fig.retina: 2
+          out.width: "40%"
+      crossref:
+        fig-title: "Figure"
+        tbl-title: "Table"
+        title-delim: ":"
+      lightbox: true

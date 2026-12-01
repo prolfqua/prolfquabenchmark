@@ -9,7 +9,7 @@ Authors@R: c(person("Witold", "Wolski",
 Description: We benchmark MSstats, proDA, msqrob and proflqua packages, using the IonStar and the CPTAC datasets.
 License: MIT + file LICENSE
 Encoding: UTF-8
-VignetteBuilder: knitr
+VignetteBuilder: knitr, quarto
 URL: https://github.com/prolfqua/prolfquabenchmark, https://prolfqua.github.io/prolfquabenchmark/
 BugReports: https://github.com/prolfqua/prolfquabenchmark/issues
 LazyData: true
@@ -32,8 +32,10 @@ Suggests:
     conflicted,
     covr,
     devtools,
+    DT,
     ggrepel,
     gridExtra,
+    htmltools,
     knitr,
     limma,
     lintr,
@@ -48,6 +50,7 @@ Suggests:
     prolfquadata,
     pROC,
     QFeatures,
+    quarto,
     rcmdcheck,
     readxl,
     rmarkdown,
