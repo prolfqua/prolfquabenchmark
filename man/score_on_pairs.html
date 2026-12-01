@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ded4168630e1422961a6247c4ac5fe91.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-44f7b187718e43abfea0560aa82c1a71.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -187,12 +187,6 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../man/front_set_scores.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">front_set_scores</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../man/ionstar_bench_preprocess.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">ionstar_bench_preprocess</span></a>
   </div>
@@ -293,7 +287,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="unnumbered anchored" data-anchor-id="partial-auc-of-benchmark-results-restricted-to-protein-and-contrast-pairs">Partial AUC of benchmark results restricted to protein and contrast pairs</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Description</h3>
-<p>Keeps the rows of ‘result’ in ‘pairs’ and scores them as the benchmark does: [benchmark_from_result()] annotates the ground truth and ranks the proteins by ‘score’; the partial area under the ROC curve is that of all contrasts pooled.</p>
+<p>Keeps the rows of ‘result’ in ‘pairs’ and scores them as the benchmark does: [benchmark_from_result()] annotates the ground truth and ranks the proteins by ‘score’; the partial areas under the ROC curve are those of all contrasts pooled.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Usage</h3>
@@ -331,11 +325,11 @@ ranking score: ‘"log_fc"’, ‘"t_statistic"’ or ‘"scaled.p_value"’
 </section>
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Value</h3>
-<p>numeric: pAUC_5, the partial area up to a false positive rate of 0.05</p>
+<p>named numeric: ‘pAUC_5’ and ‘pAUC_10’, the partial areas up to a false positive rate of 0.05 and 0.1</p>
 </section>
 <section id="see-also" class="level3">
 <h3 class="anchored" data-anchor-id="see-also">See Also</h3>
-<p>Other same pairs: <code>front_set_scores()</code>, <code>same_pairs_scores()</code></p>
+<p>Other same pairs: <code>same_pairs_scores()</code></p>
 
 
 </section>
