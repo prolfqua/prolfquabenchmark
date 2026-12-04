@@ -75,6 +75,7 @@ undebug(prolfqua::setup_analysis)
 xx <- prolfqua::setup_analysis(resAgr, config)
 
 library(prolfqua)
+library(prolfquatakeoutmissing)
 psmdata <- LFQData$new(xx, config)
 psmdata$to_wide()$data |> dim()
 
@@ -83,14 +84,10 @@ psmdata$config$table$hierarchy_keys_depth()
 psmdata$hierarchy_counts()
 psmdata$remove_small_intensities()
 
-tr <- psmdata$get_Transformer()$intensity_array(log)
-ag <- tr$lfq$get_Aggregator()
-ag$medpolish()
-protd <- ag$lfq_agg
-tr <- protd$get_Transformer()
-tr$intensity_array(exp, force = TRUE)
-protd <- tr$lfq
-protd$is_transformed(FALSE)
+logged <- transform_response(psmdata, log)
+ag <- logged$get_Aggregator("medpolish")
+ag$aggregate()
+protd <- transform_response(ag$lfq_agg, exp, transformed = FALSE)
 
 stprot <- protd$get_Stats()
 stprot$violin_median()
@@ -110,9 +107,7 @@ print(hm)
 ```{r}
 
 pl$intensity_distribution_violin()
-tr <- protd$get_Transformer()
-tr$intensity_matrix(vsn::justvsn)
-lfqdata <- tr$lfq
+lfqdata <- transform_lfqdata(protd, "vsn")
 lfqdata$get_Plotter()$intensity_distribution_violin()
 hm <- lfqdata$get_Plotter()$heatmap()
 ```
@@ -134,17 +129,9 @@ st$violin()
 ```{r}
 lfqdata$rename_response("intensity")
 contr <- c("2vs1" = "conditionc2 - conditionc1")
-lmstr <- strategy_lm("intensity ~ condition")
-models <- build_model(lfqdata, lmstr)
-sum(models$modelDF$isSingular,na.rm = TRUE)
-sum(is.na(models$modelDF$isSingular))
-
-contrlm <- Contrasts$new(models, contr)
-contrmiss <- ContrastsMissing$new(lfqdata, contr) 
-contrlmmod <- contrlm |> ContrastsModerated$new()
-contrmissmod <- contrmiss |> ContrastsModerated$new()
-
-contrmergmod <- prolfqua::merge_contrasts_results(contrlmmod, contrmissmod)$merged
+contrmergmod <- build_contrast_analysis(lfqdata, "~ condition", contr, method = "lm_missing")
+sum(contrmergmod$model$model_df$isSingular, na.rm = TRUE)
+sum(is.na(contrmergmod$model$model_df$isSingular))
 ctrmergmod <- contrmergmod$get_contrasts()
 
 ```

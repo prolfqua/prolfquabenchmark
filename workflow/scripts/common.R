@@ -70,10 +70,16 @@ create_mq_peptide_config <- function() {
   config
 }
 
+# prolfqua 1.10.0 replaced get_Transformer() with transform_lfqdata(); earlier releases run for the score history
+has_transform_lfqdata <- exists("transform_lfqdata", envir = asNamespace("prolfqua"))
+
 # log2, then robust scaling on the human proteins
 normalize_on_human <- function(lfq) {
   human <- lfq$get_copy()
   human$set_data(dplyr::filter(human$data_long(), grepl("HUMAN", .data$protein_Id)))
+  if (has_transform_lfqdata) {
+    return(prolfqua::transform_lfqdata(lfq, "robscale", reference = human))
+  }
   human <- human$get_Transformer()$log2()$lfq
   lfq$get_Transformer()$log2()$robscale_subset(lfqsubset = human)$lfq
 }

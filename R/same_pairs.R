@@ -121,7 +121,7 @@ same_pairs_scores <- function(results, scores) {
   )
 }
 
-#' A benchmark result as a prolfqua ContrastsTable, its columns named by a ContrastConfiguration
+#' A benchmark result as a prolfqua contrast table, its columns named by a ContrastConfiguration
 #' @param result list with `data` and `metadata`
 #' @noRd
 .as_contrasts_table <- function(result) {
@@ -133,7 +133,7 @@ same_pairs_scores <- function(results, scores) {
     fdr_col = "p_value_adjusted",
     avg_abundance_col = "avg_intensity"
   )
-  prolfqua::ContrastsTable$new(
+  prolfqua::contrasts_table(
     result$data,
     subject_id = "protein_id",
     model_name = result$metadata$method,

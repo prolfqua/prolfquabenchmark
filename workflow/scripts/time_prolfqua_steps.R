@@ -3,8 +3,8 @@
 # (vignette `Score_history`). Median elapsed seconds over 3 repetitions of
 #   transform     log2, then robust scaling on the human proteins
 #   aggregate     median polish from peptides to proteins
-#   fit_lm        build_model() with strategy_lm(), one lm per protein
-#   contrasts_lm  Contrasts + ContrastsModerated on that model
+#   fit_lm        build_model(), one lm per protein
+#   contrasts_lm  Contrasts + ContrastsModerated on that model (prolfqua < 1.10; later only through the facades)
 #   facade_<m>    build_contrast_analysis() for lm, limma, lm_impute and rlm (prolfqua >= 1.6; 1.4 has no facades)
 # Runs with prolfqua 1.4.0 and later; only the setup differs before 1.6 (AnalysisTableAnnotation configuration).
 #   Rscript workflow/scripts/time_prolfqua_steps.R <input.rds> <out_dir>
@@ -15,6 +15,8 @@ input <- readRDS(args[[1]])
 out_dir <- args[[2]]
 
 has_facades <- exists("build_contrast_analysis", envir = asNamespace("prolfqua"))
+# prolfqua 1.10.0: transform_lfqdata() and build_model(lfqdata, modelstr, method) replace the transformer and strategies
+has_factories <- exists("transform_lfqdata", envir = asNamespace("prolfqua"))
 contrasts <- c(
   "dilution_(9/7.5)_1.2" = "dilution.e - dilution.d",
   "dilution_(7.5/6)_1.25" = "dilution.d - dilution.c",
@@ -76,6 +78,9 @@ timings <- list()
 step <- time_step(function() {
   human <- lfq$get_copy()
   replace_data(human, dplyr::filter(data_of(human), grepl("HUMAN", .data$protein_Id)))
+  if (has_factories) {
+    return(prolfqua::transform_lfqdata(lfq, "robscale", reference = human))
+  }
   human <- human$get_Transformer()$log2()$lfq
   lfq$get_Transformer()$log2()$robscale_subset(human)$lfq
 })
@@ -95,6 +100,9 @@ timings$aggregate <- step$elapsed
 protein <- step$value
 
 step <- time_step(function() {
+  if (has_factories) {
+    return(prolfqua::build_model(protein, "~ dilution.", method = "lm"))
+  }
   prolfqua::build_model(
     protein,
     prolfqua::strategy_lm(paste0(protein$response(), " ~ dilution."), model_name = "Model")
@@ -103,9 +111,11 @@ step <- time_step(function() {
 timings$fit_lm <- step$elapsed
 model <- step$value
 
-timings$contrasts_lm <- time_step(function() {
-  prolfqua::ContrastsModerated$new(prolfqua::Contrasts$new(model, contrasts))$get_contrasts()
-})$elapsed
+if (!has_factories) {
+  timings$contrasts_lm <- time_step(function() {
+    prolfqua::ContrastsModerated$new(prolfqua::Contrasts$new(model, contrasts))$get_contrasts()
+  })$elapsed
+}
 
 if (has_facades) {
   for (method in c("lm", "limma", "lm_impute", "rlm")) {
