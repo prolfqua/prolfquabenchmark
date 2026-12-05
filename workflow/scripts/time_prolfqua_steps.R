@@ -4,7 +4,7 @@
 #   transform     log2, then robust scaling on the human proteins
 #   aggregate     median polish from peptides to proteins
 #   fit_lm        build_model(), one lm per protein
-#   contrasts_lm  Contrasts + ContrastsModerated on that model (prolfqua < 1.10; later only through the facades)
+#   contrasts_lm  Contrasts + ContrastsModerated on that model (prolfqua < 1.99; later only through the facades)
 #   facade_<m>    build_contrast_analysis() for lm, limma, lm_impute and rlm (prolfqua >= 1.6; 1.4 has no facades)
 # Runs with prolfqua 1.4.0 and later; only the setup differs before 1.6 (AnalysisTableAnnotation configuration).
 #   Rscript workflow/scripts/time_prolfqua_steps.R <input.rds> <out_dir>
@@ -15,7 +15,7 @@ input <- readRDS(args[[1]])
 out_dir <- args[[2]]
 
 has_facades <- exists("build_contrast_analysis", envir = asNamespace("prolfqua"))
-# prolfqua 1.10.0: transform_lfqdata() and build_model(lfqdata, modelstr, method) replace the transformer and strategies
+# prolfqua 1.99.0: transform_lfqdata() and build_model(lfqdata, modelstr, method) replace the transformer and strategies
 has_factories <- exists("transform_lfqdata", envir = asNamespace("prolfqua"))
 contrasts <- c(
   "dilution_(9/7.5)_1.2" = "dilution.e - dilution.d",
