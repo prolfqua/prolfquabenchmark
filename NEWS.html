@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-44f7b187718e43abfea0560aa82c1a71.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-703f0c1e83e2d7f28b306e3cb49cfc90.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -286,7 +286,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="prolfquabenchmark-0.3.4" class="level1">
 <h1>prolfquabenchmark 0.3.4</h1>
 <ul>
-<li><p>Requires prolfqua &gt;= 1.10.0. The pipeline normalizes with <code>transform_lfqdata()</code> and fits the timed model with <code>build_model(method = "lm")</code> when the installed prolfqua has them, and keeps the former calls for earlier releases in the score history. From prolfqua 1.10.0 the step timings have no separate <code>contrasts_lm</code> row; <code>facade_lm</code> times the lm contrasts.</p></li>
+<li><p>Requires prolfqua &gt;= 1.99.0. The pipeline normalizes with <code>transform_lfqdata()</code> and fits the timed model with <code>build_model(method = "lm")</code> when the installed prolfqua has them, and keeps the former calls for earlier releases in the score history. From prolfqua 1.99.0 the step timings have no separate <code>contrasts_lm</code> row; <code>facade_lm</code> times the lm contrasts.</p></li>
 <li><p>Withdrawn: the identification-confidence and peptide-consistency benchmark work, the ProteoBench and MetaMorpheus datasets and the pAUC_5 views, all made after the 1.9.10 run, move to a separate development branch; scores are again those of prolfqua 1.9.10.</p></li>
 <li><p><code>Benchmark_results</code> is a tabbed Quarto page in the FGCZ template: Overview (datasets), Methods (methods table, score definitions, report provenance, session info), Summary (pAUC_10 and pAUC_5 of every method on every dataset, sorted by the median) and Benchresults, one tab per dataset with Data, Scores, Pareto front, ROC and Calibration. Tables are interactive (DT). Content and scores are those of the previous page.</p></li>
 <li><p><code>prolfqua_ropeca_impute_nested</code> and <code>prolfqua_ropecaV2_impute_nested</code> are out again: they ranked last or next to last on all three peptide datasets, and prolfqua 1.9.10 removed them. Their 1.9.9 scores stay in <code>score_history.tsv</code>; <code>Score_history</code> shows only the models of the latest release. prolfquabenchmark now requires prolfqua 1.9.10.</p></li>
