@@ -3,8 +3,9 @@
 #' @importFrom utils read.delim write.table
 NULL
 
-# Column mapping: prolfqua-native → standardized snake_case
+# Column mapping: prolfqua-native → standardized snake_case; prolfqua < 1.11.0 named the estimate `diff`
 .col_map_to_standard <- c(
+  "estimate" = "log_fc",
   "diff" = "log_fc",
   "statistic" = "t_statistic",
   "p.value" = "p_value",

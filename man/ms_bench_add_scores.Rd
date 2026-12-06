@@ -7,7 +7,7 @@
 ms_bench_add_scores(
   data,
   TP_col = "TP",
-  arrangeby = "diff",
+  arrangeby = "estimate",
   desc = TRUE,
   subject_Id = "protein_Id"
 )

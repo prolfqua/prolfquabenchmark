@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.5
+
+- Requires prolfqua >= 1.11.0. `make_benchmark()`, `ms_bench_add_scores()` and the benchmark scores default to prolfqua's fold-change column `estimate` (was `diff`). Contrast results with `estimate` or, from earlier prolfqua releases, `diff` are written as `log_fc`, so the score history still runs older releases; the pipeline uses the lowercase getters `get_aggregator()` and `get_stats()` when the installed prolfqua has them.
+
 # prolfquabenchmark 0.3.4
 
 - Requires prolfqua >= 1.10.0. The pipeline normalizes with `transform_lfqdata()` and fits the timed model with `build_model(method = "lm")` when the installed prolfqua has them, and keeps the former calls for earlier releases in the score history. From prolfqua 1.10.0 the step timings have no separate `contrasts_lm` row; `facade_lm` times the lm contrasts.

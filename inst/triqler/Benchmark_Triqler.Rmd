@@ -81,18 +81,18 @@ psmdata$to_wide()$data |> dim()
 
 psmdata$config$table$hierarchyDepth <- 1
 psmdata$config$table$hierarchy_keys_depth()
-psmdata$hierarchy_counts()
+psmdata$get_summariser()$hierarchy_counts()
 psmdata$remove_small_intensities()
 
 logged <- transform_response(psmdata, log)
-ag <- logged$get_Aggregator("medpolish")
+ag <- logged$get_aggregator("medpolish")
 ag$aggregate()
 protd <- transform_response(ag$lfq_agg, exp, transformed = FALSE)
 
-stprot <- protd$get_Stats()
+stprot <- protd$get_stats()
 stprot$violin_median()
 
-pl <- protd$get_Plotter()
+pl <- protd$get_plotter()
 hm <- pl$heatmap()
 
 ```
@@ -108,8 +108,8 @@ print(hm)
 
 pl$intensity_distribution_violin()
 lfqdata <- transform_lfqdata(protd, "vsn")
-lfqdata$get_Plotter()$intensity_distribution_violin()
-hm <- lfqdata$get_Plotter()$heatmap()
+lfqdata$get_plotter()$intensity_distribution_violin()
+hm <- lfqdata$get_plotter()$heatmap()
 ```
 
 
@@ -119,7 +119,7 @@ print(hm)
 
 
 ```{r}
-st <- lfqdata$get_Stats()
+st <- lfqdata$get_stats()
 st$violin()
 
 ```
@@ -130,8 +130,8 @@ st$violin()
 lfqdata$rename_response("intensity")
 contr <- c("2vs1" = "conditionc2 - conditionc1")
 contrmergmod <- build_contrast_analysis(lfqdata, "~ condition", contr, method = "lm_missing")
-sum(contrmergmod$model$model_df$isSingular, na.rm = TRUE)
-sum(is.na(contrmergmod$model$model_df$isSingular))
+sum(contrmergmod$model$model_df$is_singular, na.rm = TRUE)
+sum(is.na(contrmergmod$model$model_df$is_singular))
 ctrmergmod <- contrmergmod$get_contrasts()
 
 ```
@@ -140,7 +140,7 @@ ctrmergmod <- contrmergmod$get_contrasts()
 
 ```{r}
 
-pl <- contrmergmod$get_Plotter()
+pl <- contrmergmod$get_plotter()
 pl$contrastDF$color <- ifelse(grepl("HUMAN",ctrmergmod$protein_Id), "black", "red")
 pl$volcano(colour = "color")
 
@@ -181,7 +181,7 @@ benchmark_mod_prolfqua <- make_benchmark(
 )
 benchmark_mod_prolfqua$pAUC_summaries()$ftable$content
 knitr::kable(benchmark_mod_prolfqua$pAUC_summaries()$ftable$content)
-prolfqua::table_facade(benchmark_mod_prolfqua$smc$summary, "Nr of estimated contrasts")
+prolfqua::format_table(benchmark_mod_prolfqua$smc$summary, "Nr of estimated contrasts")
 benchmark_mod_prolfqua$plot_score_distribution()
 benchmark_mod_prolfqua$plot_ROC(0.05)
 benchmark_mod_prolfqua$plot_FDRvsFDP()
@@ -197,14 +197,14 @@ benchmark_mod_prolfqua <- make_benchmark(
   model_name = "prolfqua_merged",
   FDRvsFDP = list(list(score = "FDR", desc = FALSE)),
   benchmark = list(
-    list(score = "diff", desc = FALSE),
+    list(score = "estimate", desc = FALSE),
     list(score = "statistic", desc = FALSE),
     list(score = "scaled.p.value", desc = FALSE)
   )
 )
 
 benchmark_mod_prolfqua$pAUC_summaries()$ftable$content
-prolfqua::table_facade(benchmark_mod_prolfqua$smc$summary, "Nr of estimated contrasts")
+prolfqua::format_table(benchmark_mod_prolfqua$smc$summary, "Nr of estimated contrasts")
 benchmark_mod_prolfqua$plot_score_distribution()
 benchmark_mod_prolfqua$plot_ROC(0.05)
 
@@ -227,11 +227,11 @@ resTriqM <- resTriq |> filter(DECOY == FALSE)
 nrow(resTriqM)
 
 resTriqM <- resTriqM |> select(protein,log2_fold_change,q_value, color)
-ctr <- ungroup(ctrmergmod) |> select(protein_Id,diff,FDR)
+ctr <- ungroup(ctrmergmod) |> select(protein_Id, estimate, FDR)
 
 xx <- inner_join(resTriqM, ctr, by = c(protein = "protein_Id"))
 
-plot( xx$log2_fold_change, -xx$diff, col = xx$color)
+plot( xx$log2_fold_change, -xx$estimate, col = xx$color)
 abline(0, 1, col = "red", lwd = 2)
 abline(h = c(-1,1), v = c(-1,1))
 

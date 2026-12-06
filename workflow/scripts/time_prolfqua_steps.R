@@ -17,6 +17,8 @@ out_dir <- args[[2]]
 has_facades <- exists("build_contrast_analysis", envir = asNamespace("prolfqua"))
 # prolfqua 1.10.0: transform_lfqdata() and build_model(lfqdata, modelstr, method) replace the transformer and strategies
 has_factories <- exists("transform_lfqdata", envir = asNamespace("prolfqua"))
+# prolfqua 1.11.0 renamed the LFQData getters to lowercase
+has_lowercase_getters <- "get_aggregator" %in% names(prolfqua::LFQData$public_methods)
 contrasts <- c(
   "dilution_(9/7.5)_1.2" = "dilution.e - dilution.d",
   "dilution_(7.5/6)_1.25" = "dilution.d - dilution.c",
@@ -88,7 +90,7 @@ timings$transform <- step$elapsed
 normalized <- step$value
 
 step <- time_step(function() {
-  aggregator <- normalized$get_Aggregator()
+  aggregator <- if (has_lowercase_getters) normalized$get_aggregator() else normalized$get_Aggregator()
   if ("aggregate" %in% names(aggregator)) {
     aggregator$aggregate()
   } else {

@@ -70,7 +70,7 @@ ionstar_bench_preprocess <- function(data, idcol = "protein_Id") {
 ms_bench_add_scores <- function(
   data,
   TP_col = "TP",
-  arrangeby = "diff",
+  arrangeby = "estimate",
   desc = TRUE,
   subject_Id = "protein_Id"
 ) {
@@ -173,7 +173,7 @@ ms_bench_ap <- function(recall, precision, recall_threshold = 1) {
 # @param toscale columns to scale
 # @param estimate fold change column
 .scale_probabilities <-
-  function(est, toscale, fcestimate = "diff") {
+  function(est, toscale, fcestimate = "estimate") {
     addScaledP <- function(data, fcestimate, scale) {
       scaled.p <- paste0("scaled.", scale)
       data <-
@@ -201,7 +201,7 @@ do_confusion <-
   function(
     data,
     arrangeby = list(
-      list(score = "diff", desc = TRUE),
+      list(score = "estimate", desc = TRUE),
       list(score = "statistic", desc = TRUE),
       list(score = "scaled.p.value", desc = TRUE)
     ),
@@ -366,7 +366,7 @@ do_confusion_c <- function(
 .plot_score_distribution <- function(
   data,
   score = list(
-    list(score = "diff", xlim = c(-1, 2)),
+    list(score = "estimate", xlim = c(-1, 2)),
     list(score = "statistic", xlim = c(-3, 10))
   ),
   contrast = "contrast",
@@ -524,10 +524,10 @@ Benchmark <-
       initialize = function(
         data,
         toscale = c("p.value"),
-        fcestimate = "diff",
+        fcestimate = "estimate",
         avgInt = "avgInt",
         benchmark = list(
-          list(score = "diff", desc = TRUE),
+          list(score = "estimate", desc = TRUE),
           list(score = "statistic", desc = TRUE),
           list(score = "scaled.p.value", desc = TRUE)
         ),
@@ -934,7 +934,7 @@ Benchmark <-
 #' @param toscale which scores to scale using fcestimate, typically p.value
 #' @param avgInt column with average intensity
 #' @param fcestimate column with FC estimate
-#' @param benchmark which scores to benchmark e.g. diff, statistics
+#' @param benchmark which scores to benchmark e.g. estimate, statistic
 #' @param FDRvsFDP which score to plot against the false discovery proportion
 #' @param model_description string describing the model
 #' @param model_name name of the model, compatible with \code{\link{make.names}} output.
@@ -948,9 +948,9 @@ make_benchmark <- function(
   contrast = "contrast",
   toscale = c("p.value"),
   avgInt = "avgInt",
-  fcestimate = "diff",
+  fcestimate = "estimate",
   benchmark = list(
-    list(score = "diff", desc = TRUE),
+    list(score = "estimate", desc = TRUE),
     list(score = "statistic", desc = TRUE),
     list(score = "scaled.p.value", desc = TRUE)
   ),

@@ -126,7 +126,7 @@ same_pairs_scores <- function(results, scores) {
 #' @noRd
 .as_contrasts_table <- function(result) {
   config <- prolfqua::ContrastConfiguration$new(
-    subject_id = "protein_id",
+    feature_id = "protein_id",
     effect_col = "log_fc",
     score_col = "t_statistic",
     pvalue_col = "p_value",
@@ -135,7 +135,7 @@ same_pairs_scores <- function(results, scores) {
   )
   prolfqua::contrasts_table(
     result$data,
-    subject_id = "protein_id",
+    feature_id = "protein_id",
     model_name = result$metadata$method,
     config = config
   )

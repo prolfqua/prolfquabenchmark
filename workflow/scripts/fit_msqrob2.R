@@ -89,7 +89,7 @@ if (hurdle) {
 }
 
 # Average intensity per protein and contrast: the mean of the protein means of the groups in the contrast
-group_means <- proteins$get_Stats()$stats()
+group_means <- stats_of(proteins)$stats()
 group_means$group <- paste0(factor_col, group_means[[factor_col]])
 average <- dplyr::bind_rows(lapply(names(spec$contrasts), function(name) {
   groups <- all.vars(parse(text = spec$contrasts[[name]]))

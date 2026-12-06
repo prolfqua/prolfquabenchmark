@@ -21,6 +21,6 @@ normalized <- if (has_transform_lfqdata) {
 } else {
   lfq$get_Transformer()$intensity_matrix(vsn::justvsn)$lfq
 }
-aggregator <- normalized$get_Aggregator()
+aggregator <- aggregator_of(normalized)
 aggregator$aggregate()
 save_prepared(args$out_dir, proteins = aggregator$lfq_agg, peptides = normalized)

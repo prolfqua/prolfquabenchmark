@@ -31,6 +31,6 @@ lfq$filter_proteins_by_peptide_count()
 lfq$remove_small_intensities()
 
 normalized <- normalize_on_human(lfq)
-aggregator <- normalized$get_Aggregator()
+aggregator <- aggregator_of(normalized)
 aggregator$aggregate()
 save_prepared(args$out_dir, proteins = aggregator$lfq_agg, peptides = normalized)

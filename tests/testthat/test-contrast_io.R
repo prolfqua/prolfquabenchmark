@@ -12,7 +12,7 @@ test_that("write and read contrast results round-trips correctly", {
       "P4_ECOLI"
     ),
     contrast = rep(c("A_vs_B", "C_vs_D"), each = 4),
-    diff = c(0.1, 1.2, -0.3, 0.8, 0.2, 0.9, -0.1, 0.7),
+    estimate = c(0.1, 1.2, -0.3, 0.8, 0.2, 0.9, -0.1, 0.7),
     statistic = c(0.5, 3.1, -1.0, 2.5, 0.8, 2.8, -0.3, 2.2),
     p.value = c(0.6, 0.01, 0.3, 0.02, 0.4, 0.02, 0.7, 0.03),
     FDR = c(0.8, 0.05, 0.5, 0.08, 0.7, 0.06, 0.9, 0.1),
@@ -75,6 +75,27 @@ test_that("write and read contrast results round-trips correctly", {
   unlink(tmpdir, recursive = TRUE)
 })
 
+test_that("write_contrast_results reads the estimate column `diff` of prolfqua before 1.11.0 as log_fc", {
+  old <- data.frame(
+    protein_Id = c("P1_HUMAN", "P2_ECOLI"),
+    contrast = "A_vs_B",
+    diff = c(0.1, 1.2),
+    statistic = 1,
+    p.value = 0.5,
+    FDR = 0.5
+  )
+  metadata <- list(
+    dataset = "d",
+    method = "m",
+    method_description = "old prolfqua",
+    input_file = "f",
+    software_version = "prolfqua 1.10.3",
+    date = "2026-12-06",
+    ground_truth = list(id_column = "protein_id")
+  )
+  written <- write_contrast_results(old, tempfile("contrast_io_old"), metadata)
+  expect_equal(written$data$log_fc, c(0.1, 1.2))
+})
 
 test_that("read_contrast_results errors on missing files", {
   expect_error(read_contrast_results(tempdir()), "contrasts.tsv not found")

@@ -161,10 +161,10 @@ Other benchmarking:
     \preformatted{Benchmark$new(
   data,
   toscale = c("p.value"),
-  fcestimate = "diff",
+  fcestimate = "estimate",
   avgInt = "avgInt",
-  benchmark = list(list(score = "diff", desc = TRUE), list(score = "statistic", desc =
-    TRUE), list(score = "scaled.p.value", desc = TRUE)),
+  benchmark = list(list(score = "estimate", desc = TRUE), list(score = "statistic", desc
+    = TRUE), list(score = "scaled.p.value", desc = TRUE)),
   FDRvsFDP = list(list(score = "FDR", desc = FALSE)),
   model_description = "protein level measurments, linear model",
   model_name = "medpolish_lm",

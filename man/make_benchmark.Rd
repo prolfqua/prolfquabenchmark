@@ -9,9 +9,9 @@ make_benchmark(
   contrast = "contrast",
   toscale = c("p.value"),
   avgInt = "avgInt",
-  fcestimate = "diff",
-  benchmark = list(list(score = "diff", desc = TRUE), list(score = "statistic", desc =
-    TRUE), list(score = "scaled.p.value", desc = TRUE)),
+  fcestimate = "estimate",
+  benchmark = list(list(score = "estimate", desc = TRUE), list(score = "statistic", desc
+    = TRUE), list(score = "scaled.p.value", desc = TRUE)),
   FDRvsFDP = list(list(score = "FDR", desc = FALSE)),
   model_description = "protein level measurments, linear model",
   model_name = "prot_med_lm",
@@ -30,7 +30,7 @@ make_benchmark(
 
 \item{fcestimate}{column with FC estimate}
 
-\item{benchmark}{which scores to benchmark e.g. diff, statistics}
+\item{benchmark}{which scores to benchmark e.g. estimate, statistic}
 
 \item{FDRvsFDP}{which score to plot against the false discovery proportion}
 

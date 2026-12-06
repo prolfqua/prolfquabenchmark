@@ -25,11 +25,12 @@ read_spec <- function(config_file, dataset, method) {
 }
 
 # Writes the contrasts of one dataset and method as a result directory (contrasts.tsv, metadata.yaml), the format
-# prolfquabenchmark::read_contrast_results() reads; `data` has prolfqua's column names (diff, statistic, p.value, FDR,
-# avgInt, protein_Id) or the standard ones. Does not load prolfquabenchmark, which needs today's prolfqua: the fits of
+# prolfquabenchmark::read_contrast_results() reads; `data` has prolfqua's column names (estimate, before prolfqua 1.11.0
+# diff; statistic, p.value, FDR, avgInt, protein_Id) or the standard ones. Does not load prolfquabenchmark, which needs today's prolfqua: the fits of
 # a release (make score-history-release) run with that release's prolfqua
 write_result <- function(data, out_dir, spec, dataset, method, software_version) {
   standard <- c(
+    estimate = "log_fc",
     diff = "log_fc",
     statistic = "t_statistic",
     p.value = "p_value",
@@ -72,6 +73,11 @@ create_mq_peptide_config <- function() {
 
 # prolfqua 1.10.0 replaced get_Transformer() with transform_lfqdata(); earlier releases run for the score history
 has_transform_lfqdata <- exists("transform_lfqdata", envir = asNamespace("prolfqua"))
+
+# prolfqua 1.11.0 renamed the LFQData getters to lowercase; earlier releases run for the score history
+has_lowercase_getters <- "get_aggregator" %in% names(prolfqua::LFQData$public_methods)
+aggregator_of <- function(lfq) if (has_lowercase_getters) lfq$get_aggregator() else lfq$get_Aggregator()
+stats_of <- function(lfq) if (has_lowercase_getters) lfq$get_stats() else lfq$get_Stats()
 
 # log2, then robust scaling on the human proteins
 normalize_on_human <- function(lfq) {
