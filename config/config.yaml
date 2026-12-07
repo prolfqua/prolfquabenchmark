@@ -108,6 +108,7 @@ datasets:
 
 # Every method runs on every dataset that provides all of its inputs.
 # tool: prolfqua (fitted with build_contrast_analysis(), method = facade) or an external tool
+# args: parameters of the prolfqua method, passed as method = list(name = facade, <args>)
 # input: the dataset inputs the method needs; the external tools take only their own input (MSstats its feature
 # table, msqrob2 the peptides, proDA and msqrob2_protein the protein table), never the proteins prolfqua aggregated
 # level: protein, peptide (peptide models, one result per protein), or protein + peptide (hurdle)
@@ -133,6 +134,22 @@ methods:
     input: [proteins]
     level: protein
     description: "lm with imputed group means where a group has no observations"
+  prolfqua_lm_impute_detection:
+    tool: prolfqua
+    script: fit_prolfqua.R
+    facade: lm_impute
+    args: {lod_weight: detection}
+    input: [proteins]
+    level: protein
+    description: "lm_impute with every missing value at the LOD, weighted by the missing rate at the protein's mean"
+  prolfqua_lm_impute_detection_sample:
+    tool: prolfqua
+    script: fit_prolfqua.R
+    facade: lm_impute
+    args: {lod_weight: detection_sample}
+    input: [proteins]
+    level: protein
+    description: "lm_impute with every missing value at the LOD, weighted by the missing rate at the protein's mean in that sample"
   prolfqua_limma:
     tool: prolfqua
     script: fit_prolfqua.R

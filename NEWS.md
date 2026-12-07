@@ -1,3 +1,8 @@
+# prolfquabenchmark 0.3.7
+
+- New methods `prolfqua_lm_impute_detection` and `prolfqua_lm_impute_detection_sample`: prolfqua's `lm_impute` with `lod_weight = "detection"` and `"detection_sample"` (prolfqua >= 1.13.0), which enter every missing value at the limit of detection weighted by its detection probability.
+- A method's prolfqua parameters go under `args` in `config/config.yaml` and reach `build_contrast_analysis()` in its method list; the score history of an earlier release skips the methods whose parameters that release does not take.
+
 # prolfquabenchmark 0.3.6
 
 - The pipeline's prepare and timing scripts build their data with `build_lfqdata()` and `with_data()` when the installed prolfqua has them (1.12.0, whose data-changing methods return a new object), and with `setup_analysis()` and `set_data()` for the earlier releases of the score history.

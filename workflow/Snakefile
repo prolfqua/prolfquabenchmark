@@ -6,7 +6,8 @@
 # reruns only the jobs that depend on it.
 # With --config release=<version> (make score-history-release), prepare, the prolfqua fits and the step timings use
 # the prolfqua and prolfquapp in results/releases/<version>/lib (inst/scripts/install_release.sh): only the prolfqua
-# methods whose facade that release has, results and logs under releases/<version>, no export.
+# methods whose facade that release has, with the parameters in their `args`, results and logs under
+# releases/<version>, no export.
 
 import os
 import subprocess
@@ -40,8 +41,24 @@ def installed_packages(packages):
 
 
 if RELEASE:
-    FACADES = set(run_r("cat(names(prolfqua::list_facades()), sep = '\\n')").split())
-    METHODS = {m: s for m, s in METHODS.items() if s["tool"] == "prolfqua" and s["facade"] in FACADES}
+    # one line per facade: its name, then its parameters (listed from prolfqua 1.13.0 on)
+    FACADE_PARAMS = {
+        fields[0]: set(fields[1:])
+        for fields in (
+            line.split("\t")
+            for line in run_r(
+                "f <- prolfqua::list_facades(); "
+                "for (n in names(f)) cat(paste(c(n, names(f[[n]]$params)), collapse = '\\t'), '\\n', sep = '')"
+            ).strip().splitlines()
+        )
+    }
+    METHODS = {
+        m: s
+        for m, s in METHODS.items()
+        if s["tool"] == "prolfqua"
+        and s["facade"] in FACADE_PARAMS
+        and set(s.get("args", {})) <= FACADE_PARAMS[s["facade"]]
+    }
 
 
 TOOL_PACKAGES = {"prolfqua": ["prolfqua"]}

@@ -5,17 +5,17 @@ args <- script_args(c("config", "dataset", "method", "prepared_dir", "out_dir"))
 spec <- read_spec(args$config, args$dataset, args$method)
 
 lfq <- readRDS(file.path(args$prepared_dir, paste0(spec$method$input, ".rds")))
-analysis <- do.call(
-  prolfqua::build_contrast_analysis,
-  c(
-    list(
-      lfqdata = lfq,
-      modelstr = paste(spec$dataset$formula, spec$method$formula_terms),
-      contrasts = spec$contrasts,
-      method = spec$method$facade
-    ),
-    spec$method$args
-  )
+# the method's parameters (`args` in the config) go into the method list; a method without them stays a string, which
+# every prolfqua release takes
+method <- spec$method$facade
+if (!is.null(spec$method$args)) {
+  method <- c(list(name = method), spec$method$args)
+}
+analysis <- prolfqua::build_contrast_analysis(
+  lfq,
+  paste(spec$dataset$formula, spec$method$formula_terms),
+  spec$contrasts,
+  method = method
 )
 write_result(
   analysis$get_contrasts(),
