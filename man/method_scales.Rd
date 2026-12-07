@@ -16,8 +16,9 @@ A list of ggplot2 scales for the `colour`, `shape` and `linetype` aesthetics, wi
 \description{
 A prolfqua method (`prolfqua_<facade>`) takes the style of its facade from `facade_styles.tsv` of prolfqua: the
 colour of its family in the factory figure of the prolfqua README, and a point shape and line type per method within
-the family. MSstats, proDA and msqrob2 are dark grey with open shapes. The vignettes style every plot with these
-scales, so a method looks the same in all of them.
+the family. A method that runs a facade with parameters (`args` in `config/config.yaml`) has the colour of the facade
+and its own shape and line type, and follows the facade. MSstats, proDA and msqrob2 are dark grey with open shapes.
+The vignettes style every plot with these scales, so a method looks the same in all of them.
 }
 \examples{
 points <- data.frame(x = 1:3, y = 1:3, method = c("prolfqua_lm", "prolfqua_limma", "MSstats"))

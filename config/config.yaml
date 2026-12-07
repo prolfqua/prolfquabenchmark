@@ -9,6 +9,8 @@ contrasts:
     "dilution_(4.5/3)_1.5": "dilution.b - dilution.a"
   cptac:
     b_vs_a: "group.b - group.a"
+  proteobench:
+    B_vs_A: "group.B - group.A"
 
 # inputs: what the dataset provides. peptides and proteins: the prepared LFQData (results/prepared/<dataset>), proteins
 # aggregated by prolfqua where the dataset has peptides; protein_table: the protein quantification of the search
@@ -105,6 +107,26 @@ datasets:
       id_column: protein_id
       positive: {label: UPS, pattern: _UPS}
       negative: {label: YEAST, pattern: _YEAST}
+  SingleCell_DIANN:
+    prepare: prepare_singlecell_diann.R
+    inputs: [peptides, proteins]
+    input_file: "ProteoBench DIA single-cell submission 239b93c09a51038aab992c15c0702ff3658fe1c1 (DIA-NN 2.5.0)"
+    description: "ProteoBench DIA single-cell (Orbitrap Astral, 250 pg), DIA-NN 2.5.0 report"
+    preprocessing:
+      - "Protein groups at 1% q-value (library and run)"
+      - "Precursor quantities summed to stripped sequences"
+      - "Protein groups of one species (ProteoBench FASTA); contaminants removed"
+      - "Proteins with at least 2 peptides"
+      - "Intensities below 4 (zeros) removed"
+      - "log2, robust scaling on the human proteins"
+      - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
+      - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
+    formula: "~ group."
+    contrasts: proteobench
+    ground_truth:
+      id_column: protein_id
+      positive: {label: YEAST, pattern: _YEAST}
+      negative: {label: HUMAN, pattern: _HUMAN}
 
 # Every method runs on every dataset that provides all of its inputs.
 # tool: prolfqua (fitted with build_contrast_analysis(), method = facade) or an external tool

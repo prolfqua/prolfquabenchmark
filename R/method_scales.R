@@ -2,8 +2,9 @@
 #'
 #' A prolfqua method (`prolfqua_<facade>`) takes the style of its facade from `facade_styles.tsv` of prolfqua: the
 #' colour of its family in the factory figure of the prolfqua README, and a point shape and line type per method within
-#' the family. MSstats, proDA and msqrob2 are dark grey with open shapes. The vignettes style every plot with these
-#' scales, so a method looks the same in all of them.
+#' the family. A method that runs a facade with parameters (`args` in `config/config.yaml`) has the colour of the facade
+#' and its own shape and line type, and follows the facade. MSstats, proDA and msqrob2 are dark grey with open shapes.
+#' The vignettes style every plot with these scales, so a method looks the same in all of them.
 #'
 #' @param methods method names as in the benchmark tables and the score history; a name without a style is an error.
 #' @return A list of ggplot2 scales for the `colour`, `shape` and `linetype` aesthetics, with the methods in the order
@@ -20,13 +21,24 @@ method_scales <- function(methods) {
     stringsAsFactors = FALSE
   )
   facades$method <- paste0("prolfqua_", facades$method)
+  facades$facade <- facades$method
+  variants <- data.frame(
+    method = c("prolfqua_lm_impute_detection", "prolfqua_lm_impute_detection_sample"),
+    facade = "prolfqua_lm_impute",
+    shape = c(8, 4),
+    linetype = c("dotted", "twodash")
+  )
+  variants$colour <- facades$colour[match(variants$facade, facades$facade)]
+  columns <- c("method", "facade", "colour", "shape", "linetype")
+  prolfqua <- rbind(facades[columns], variants[columns])
+  prolfqua <- prolfqua[order(match(prolfqua$facade, facades$facade)), ]
   external <- data.frame(
     method = c("MSstats", "proDA", "msqrob2", "msqrob2_protein", "msqrob2_hurdle"),
     colour = "#4d4d4d",
     shape = c(1, 2, 0, 5, 6),
     linetype = c("solid", "longdash", "dashed", "dotdash", "dotted")
   )
-  styles <- rbind(facades[c("method", "colour", "shape", "linetype")], external)
+  styles <- rbind(prolfqua[c("method", "colour", "shape", "linetype")], external)
   unknown <- setdiff(methods, styles$method)
   if (length(unknown) > 0) {
     stop("No style for method(s): ", paste(unknown, collapse = ", "), call. = FALSE)

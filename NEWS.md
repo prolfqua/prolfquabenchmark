@@ -1,3 +1,8 @@
+# prolfquabenchmark 0.3.8
+
+- New dataset `SingleCell_DIANN`: the ProteoBench DIA single-cell module (Orbitrap Astral, 250 pg; yeast 10 pg in A, 50 pg in B, in a human background), DIA-NN 2.5.0 submission without match-between-runs, read with prolfquapp's DIA-NN reader. The report is downloaded from the ProteoBench server with a pinned MD5, the species of each protein group comes from the ProteoBench FASTA. Brought over from the identification-weights development branch, without identification confidences.
+- `method_scales()` styles `prolfqua_lm_impute_detection` and `prolfqua_lm_impute_detection_sample` with the colour of `lm_impute`, own shapes and line types, next to `lm_impute`; with the 0.3.7 tables `Benchmark_results` stopped at "No style for method(s)".
+
 # prolfquabenchmark 0.3.7
 
 - New methods `prolfqua_lm_impute_detection` and `prolfqua_lm_impute_detection_sample`: prolfqua's `lm_impute` with `lod_weight = "detection"` and `"detection_sample"` (prolfqua >= 1.13.0), which enter every missing value at the limit of detection weighted by its detection probability.

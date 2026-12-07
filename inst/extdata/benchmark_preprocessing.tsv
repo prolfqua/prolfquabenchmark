@@ -28,3 +28,11 @@ CPTAC_MaxQuant	Intensities below 4 (zeros) removed
 CPTAC_MaxQuant	vsn (variance-stabilizing transformation)
 CPTAC_MaxQuant	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 CPTAC_MaxQuant	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
+SingleCell_DIANN	Protein groups at 1% q-value (library and run)
+SingleCell_DIANN	Precursor quantities summed to stripped sequences
+SingleCell_DIANN	Protein groups of one species (ProteoBench FASTA); contaminants removed
+SingleCell_DIANN	Proteins with at least 2 peptides
+SingleCell_DIANN	Intensities below 4 (zeros) removed
+SingleCell_DIANN	log2, robust scaling on the human proteins
+SingleCell_DIANN	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
+SingleCell_DIANN	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)

@@ -4,3 +4,4 @@ IonStar_MaxQuant_protein	MAXQuant_IonStar2018_PXD003881.zip/proteinGroups.txt	Io
 IonStar_FragPipe_MSstats	MSFragger_IonStar2018_PXD003881.zip/IonstarWithMSFragger/MSstats.csv	IonStar, FragPipe MSstats.csv	ECOLI	HUMAN
 IonStar_FragPipe_protein	MSFragger_IonStar2018_PXD003881.zip/IonstarWithMSFragger/combined_protein.tsv	IonStar, FragPipe combined_protein.tsv (protein level)	ECOLI	HUMAN
 CPTAC_MaxQuant	MsDataHub::cptac_a_b_peptides.txt()	CPTAC study 6, UPS1 in yeast, MaxQuant peptides.txt (Bioconductor MsDataHub)	UPS	YEAST
+SingleCell_DIANN	ProteoBench DIA single-cell submission 239b93c09a51038aab992c15c0702ff3658fe1c1 (DIA-NN 2.5.0)	ProteoBench DIA single-cell (Orbitrap Astral, 250 pg), DIA-NN 2.5.0 report	YEAST	HUMAN
