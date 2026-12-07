@@ -26,7 +26,7 @@ config$factors[["dilution."]] <- "sample"
 config$factors[["run"]] <- "run_ID"
 config$factor_depth <- 1
 
-lfq <- prolfqua::LFQData$new(prolfqua::setup_analysis(protein, config), config)
-lfq$remove_small_intensities()
+lfq <- build_lfqdata_of(protein, config)
+lfq <- lfq$remove_small_intensities()
 proteins <- normalize_on_human(lfq)
 save_prepared(args$out_dir, proteins = proteins, protein_table = proteins)

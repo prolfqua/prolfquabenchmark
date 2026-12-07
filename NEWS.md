@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.6
+
+- The pipeline's prepare and timing scripts build their data with `build_lfqdata()` and `with_data()` when the installed prolfqua has them (1.12.0, whose data-changing methods return a new object), and with `setup_analysis()` and `set_data()` for the earlier releases of the score history.
+
 # prolfquabenchmark 0.3.5
 
 - Requires prolfqua >= 1.11.0. `make_benchmark()`, `ms_bench_add_scores()` and the benchmark scores default to prolfqua's fold-change column `estimate` (was `diff`). Contrast results with `estimate` or, from earlier prolfqua releases, `diff` are written as `log_fc`, so the score history still runs older releases; the pipeline uses the lowercase getters `get_aggregator()` and `get_stats()` when the installed prolfqua has them.

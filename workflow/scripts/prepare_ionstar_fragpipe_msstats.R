@@ -26,9 +26,9 @@ config$factors[["dilution."]] <- "sample"
 config$factors[["run"]] <- "run_ID"
 config$factor_depth <- 1
 
-lfq <- prolfqua::LFQData$new(prolfqua::setup_analysis(peptides, config), config)
-lfq$filter_proteins_by_peptide_count()
-lfq$remove_small_intensities()
+lfq <- build_lfqdata_of(peptides, config)
+lfq <- lfq$filter_proteins_by_peptide_count()
+lfq <- lfq$remove_small_intensities()
 
 normalized <- normalize_on_human(lfq)
 aggregator <- aggregator_of(normalized)

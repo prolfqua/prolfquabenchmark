@@ -19,7 +19,7 @@ config$set_response("mq.protein.lfq.intensity")
 config$hierarchy[["protein_Id"]] <- "proteinID"
 config$nr_children <- "nr.peptides"
 
-lfq <- prolfqua::LFQData$new(prolfqua::setup_analysis(protein_groups, config), config)
-lfq$remove_small_intensities()
+lfq <- build_lfqdata_of(protein_groups, config)
+lfq <- lfq$remove_small_intensities()
 proteins <- normalize_on_human(lfq)
 save_prepared(args$out_dir, proteins = proteins, protein_table = proteins)

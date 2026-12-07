@@ -13,10 +13,10 @@ config$factors[["dilution."]] <- "sample"
 config$factors[["run_Id"]] <- "run_ID"
 config$factor_depth <- 1
 
-lfq <- prolfqua::LFQData$new(prolfqua::setup_analysis(data, config), config)
-lfq$set_data(dplyr::filter(lfq$data_long(), !grepl("^REV__|^CON__", .data$protein_Id)))
-lfq$filter_proteins_by_peptide_count()
-lfq$remove_small_intensities()
+lfq <- build_lfqdata_of(data, config)
+lfq <- with_data_of(lfq, dplyr::filter(lfq$data_long(), !grepl("^REV__|^CON__", .data$protein_Id)))
+lfq <- lfq$filter_proteins_by_peptide_count()
+lfq <- lfq$remove_small_intensities()
 
 normalized <- normalize_on_human(lfq)
 aggregator <- aggregator_of(normalized)

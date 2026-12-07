@@ -79,10 +79,26 @@ has_lowercase_getters <- "get_aggregator" %in% names(prolfqua::LFQData$public_me
 aggregator_of <- function(lfq) if (has_lowercase_getters) lfq$get_aggregator() else lfq$get_Aggregator()
 stats_of <- function(lfq) if (has_lowercase_getters) lfq$get_stats() else lfq$get_Stats()
 
+# prolfqua 1.12.0 builds LFQData with build_lfqdata() and replaces its data with with_data(), which returns a new
+# object; earlier releases run setup_analysis() and change the object in place with set_data()
+has_build_lfqdata <- exists("build_lfqdata", envir = asNamespace("prolfqua"))
+build_lfqdata_of <- function(data, config) {
+  if (has_build_lfqdata) {
+    return(prolfqua::build_lfqdata(data, config))
+  }
+  prolfqua::LFQData$new(prolfqua::setup_analysis(data, config), config)
+}
+with_data_of <- function(lfq, data) {
+  if (has_build_lfqdata) {
+    return(lfq$with_data(data))
+  }
+  lfq$set_data(data)
+  lfq
+}
+
 # log2, then robust scaling on the human proteins
 normalize_on_human <- function(lfq) {
-  human <- lfq$get_copy()
-  human$set_data(dplyr::filter(human$data_long(), grepl("HUMAN", .data$protein_Id)))
+  human <- with_data_of(lfq$get_copy(), dplyr::filter(lfq$data_long(), grepl("HUMAN", .data$protein_Id)))
   if (has_transform_lfqdata) {
     return(prolfqua::transform_lfqdata(lfq, "robscale", reference = human))
   }

@@ -17,6 +17,8 @@ out_dir <- args[[2]]
 has_facades <- exists("build_contrast_analysis", envir = asNamespace("prolfqua"))
 # prolfqua 1.10.0: transform_lfqdata() and build_model(lfqdata, modelstr, method) replace the transformer and strategies
 has_factories <- exists("transform_lfqdata", envir = asNamespace("prolfqua"))
+# prolfqua 1.12.0: build_lfqdata() builds the data object, with_data() returns a new one instead of set_data()
+has_build_lfqdata <- exists("build_lfqdata", envir = asNamespace("prolfqua"))
 # prolfqua 1.11.0 renamed the LFQData getters to lowercase
 has_lowercase_getters <- "get_aggregator" %in% names(prolfqua::LFQData$public_methods)
 contrasts <- c(
@@ -26,15 +28,18 @@ contrasts <- c(
   "dilution_(4.5/3)_1.5" = "dilution.b - dilution.a"
 )
 
-# prolfqua 1.4 keeps the data in the field `data`; later versions use data_long() and set_data()
+# prolfqua 1.4 keeps the data in the field `data`; later versions use data_long() and set_data(), 1.12.0 with_data()
 data_of <- function(lfq) if (has_facades) lfq$data_long() else lfq$data
 replace_data <- function(lfq, data) {
+  if (has_build_lfqdata) {
+    return(lfq$with_data(data))
+  }
   if (has_facades) {
     lfq$set_data(data)
   } else {
     lfq$data <- data
   }
-  invisible(lfq)
+  lfq
 }
 
 if (has_facades) {
@@ -58,11 +63,17 @@ if (has_facades) {
   config$table$factors[["run_Id"]] <- "run_ID"
   config$table$factorDepth <- 1
 }
-lfq <- suppressMessages(prolfqua::LFQData$new(prolfqua::setup_analysis(input, config), config))
-replace_data(lfq, dplyr::filter(data_of(lfq), !grepl("^REV__|^CON__", .data$protein_Id)))
+lfq <- suppressMessages(
+  if (has_build_lfqdata) {
+    prolfqua::build_lfqdata(input, config)
+  } else {
+    prolfqua::LFQData$new(prolfqua::setup_analysis(input, config), config)
+  }
+)
+lfq <- replace_data(lfq, dplyr::filter(data_of(lfq), !grepl("^REV__|^CON__", .data$protein_Id)))
 suppressMessages({
-  lfq$filter_proteins_by_peptide_count()
-  lfq$remove_small_intensities()
+  lfq <- lfq$filter_proteins_by_peptide_count()
+  lfq <- lfq$remove_small_intensities()
 })
 
 time_step <- function(f) {
@@ -78,8 +89,7 @@ time_step <- function(f) {
 timings <- list()
 
 step <- time_step(function() {
-  human <- lfq$get_copy()
-  replace_data(human, dplyr::filter(data_of(human), grepl("HUMAN", .data$protein_Id)))
+  human <- replace_data(lfq$get_copy(), dplyr::filter(data_of(lfq), grepl("HUMAN", .data$protein_Id)))
   if (has_factories) {
     return(prolfqua::transform_lfqdata(lfq, "robscale", reference = human))
   }

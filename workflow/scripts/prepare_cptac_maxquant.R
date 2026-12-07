@@ -12,9 +12,9 @@ peptides <- dplyr::inner_join(annotation, peptides)
 config <- create_mq_peptide_config()
 config$factors["group."] <- "group"
 
-lfq <- prolfqua::LFQData$new(prolfqua::setup_analysis(peptides, config), config)
-lfq$filter_proteins_by_peptide_count()
-lfq$remove_small_intensities()
+lfq <- build_lfqdata_of(peptides, config)
+lfq <- lfq$filter_proteins_by_peptide_count()
+lfq <- lfq$remove_small_intensities()
 
 normalized <- if (has_transform_lfqdata) {
   prolfqua::transform_lfqdata(lfq, "vsn")
