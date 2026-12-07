@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.9
+
+- The exported benchmark tables are rescored with prolfqua 1.14.0, whose lower default limit of detection (the 10% quantile of the groups seen least often, was their median) changes the methods that enter missing values at it. Mean pAUC at 10% FPR over the datasets: `prolfqua_lm_impute` 75.1 to 80.5, `prolfqua_lm_impute_detection` and `prolfqua_lm_impute_detection_sample` 73.8 to 78.9, `prolfqua_hurdle_nested` 79.3 to 84.3; on SingleCell_DIANN `lm_impute` goes from 79.2 to 92.9. All other methods are unchanged.
+
 # prolfquabenchmark 0.3.8
 
 - New dataset `SingleCell_DIANN`: the ProteoBench DIA single-cell module (Orbitrap Astral, 250 pg; yeast 10 pg in A, 50 pg in B, in a human background), DIA-NN 2.5.0 submission without match-between-runs, read with prolfquapp's DIA-NN reader. The report is downloaded from the ProteoBench server with a pinned MD5, the species of each protein group comes from the ProteoBench FASTA. Brought over from the identification-weights development branch, without identification confidences.
