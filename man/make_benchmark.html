@@ -296,9 +296,9 @@ ul.task-list li input[type="checkbox"] {
   contrast = "contrast",
   toscale = c("p.value"),
   avgInt = "avgInt",
-  fcestimate = "diff",
-  benchmark = list(list(score = "diff", desc = TRUE), list(score = "statistic", desc =
-    TRUE), list(score = "scaled.p.value", desc = TRUE)),
+  fcestimate = "estimate",
+  benchmark = list(list(score = "estimate", desc = TRUE), list(score = "statistic", desc
+    = TRUE), list(score = "scaled.p.value", desc = TRUE)),
   FDRvsFDP = list(list(score = "FDR", desc = FALSE)),
   model_description = "protein level measurments, linear model",
   model_name = "prot_med_lm",
@@ -355,7 +355,7 @@ column with FC estimate
 <code id="benchmark">benchmark</code>
 </td>
 <td>
-which scores to benchmark e.g.&nbsp;diff, statistics
+which scores to benchmark e.g.&nbsp;estimate, statistic
 </td>
 </tr>
 <tr>

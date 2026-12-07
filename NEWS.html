@@ -283,6 +283,12 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.5" class="level1">
+<h1>prolfquabenchmark 0.3.5</h1>
+<ul>
+<li>Requires prolfqua &gt;= 1.11.0. <code>make_benchmark()</code>, <code>ms_bench_add_scores()</code> and the benchmark scores default to prolfqua’s fold-change column <code>estimate</code> (was <code>diff</code>). Contrast results with <code>estimate</code> or, from earlier prolfqua releases, <code>diff</code> are written as <code>log_fc</code>, so the score history still runs older releases; the pipeline uses the lowercase getters <code>get_aggregator()</code> and <code>get_stats()</code> when the installed prolfqua has them.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.4" class="level1">
 <h1>prolfquabenchmark 0.3.4</h1>
 <ul>
