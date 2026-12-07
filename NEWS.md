@@ -2,6 +2,7 @@
 
 - New methods `prolfqua_lm_impute_detection` and `prolfqua_lm_impute_detection_sample`: prolfqua's `lm_impute` with `lod_weight = "detection"` and `"detection_sample"` (prolfqua >= 1.13.0), which enter every missing value at the limit of detection weighted by its detection probability.
 - A method's prolfqua parameters go under `args` in `config/config.yaml` and reach `build_contrast_analysis()` in its method list; the score history of an earlier release skips the methods whose parameters that release does not take.
+- The exported benchmark tables are rescored with prolfqua 1.13.0 and include the two detection modes; the scores of all other methods are unchanged. On the five spike-in datasets the detection modes rank below `lm_impute`'s default rescue in four (pAUC at 10 % FPR lower by 1.3-4.0) and above it on CPTAC.
 
 # prolfquabenchmark 0.3.6
 
