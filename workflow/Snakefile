@@ -93,6 +93,7 @@ rule all:
     input:
         SCORES,
         [] if RELEASE else "inst/extdata/benchmark_scores.tsv",
+        [] if RELEASE else "inst/extdata/simulation_scores.tsv",
 
 
 rule prepare:
@@ -193,6 +194,24 @@ rule export:
         "logs/export.log",
     shell:
         "Rscript {input.script} {input.config} inst/extdata {input.scores} > {log} 2>&1"
+
+
+# The methods of `simulation` in the config on simulated missingness; read by vignettes/Missingness_simulation.qmd
+rule simulate_missingness:
+    input:
+        script="workflow/scripts/simulate_missingness.R",
+        common="workflow/scripts/common.R",
+        config=CONFIG_FILE,
+    output:
+        scores="inst/extdata/simulation_scores.tsv",
+        missingness="inst/extdata/simulation_missingness.tsv",
+    params:
+        packages=lambda w: {name: PACKAGES[name] for name in ["prolfqua", "prolfquabenchmark"]},
+    threads: 4
+    log:
+        "logs/simulate_missingness.log",
+    shell:
+        "Rscript {input.script} {input.config} {threads} {output.scores} {output.missingness} > {log} 2>&1"
 
 
 rule timing_input:

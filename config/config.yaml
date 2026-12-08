@@ -163,7 +163,7 @@ methods:
     args: {lod_weight: detection}
     input: [proteins]
     level: protein
-    description: "lm_impute with every missing value at the LOD, weighted by the missing rate at the protein's mean"
+    description: "lm_impute with every missing value at the LOD, weighted by the missing rate at the protein's mean above the random-loss rate"
   prolfqua_lm_impute_detection_sample:
     tool: prolfqua
     script: fit_prolfqua.R
@@ -171,7 +171,7 @@ methods:
     args: {lod_weight: detection_sample}
     input: [proteins]
     level: protein
-    description: "lm_impute with every missing value at the LOD, weighted by the missing rate at the protein's mean in that sample"
+    description: "lm_impute with every missing value at the LOD, weighted by the missing rate at the protein's mean in that sample above its random-loss rate"
   prolfqua_limma:
     tool: prolfqua
     script: fit_prolfqua.R
@@ -268,3 +268,9 @@ methods:
     input: [protein_table]
     level: protein
     description: "msqrob2 msqrob on the protein table of the search software, no detection model"
+
+# Simulated missingness (workflow/scripts/simulate_missingness.R, vignettes/Missingness_simulation.qmd): these methods
+# on 3000 simulated proteins in 2 x 4 samples, under each missingness scenario of the script, `seeds` simulations each
+simulation:
+  methods: [prolfqua_lm_impute, prolfqua_lm_impute_detection, prolfqua_lm_impute_detection_sample, prolfqua_limpa]
+  seeds: 5

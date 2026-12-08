@@ -1,0 +1,124 @@
+---
+title: "Simulated missingness: lm_impute and limpa"
+author: "Witold E. Wolski"
+date: today
+format:
+  fgczQuartoTemplate-html: default
+vignette: >
+  %\VignetteIndexEntry{Simulated missingness: lm_impute and limpa}
+  %\VignetteEngine{quarto::format}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, fig.width = 9, fig.height = 4)
+```
+
+```{r read}
+# The tables of the installed package: `make install` after the pipeline rule simulate_missingness
+extdata <- function(name) {
+  utils::read.delim(system.file("extdata", name, package = "prolfquabenchmark", mustWork = TRUE),
+    stringsAsFactors = FALSE)
+}
+scores <- extdata("simulation_scores.tsv")
+missing_cells <- extdata("simulation_missingness.tsv")
+scenarios <- unique(scores[c("scenario", "description")])
+scores$scenario <- factor(scores$scenario, levels = scenarios$scenario)
+methods <- unique(scores$method)
+n_seeds <- length(unique(scores$seed))
+summary_scores <- scores |>
+  dplyr::summarise(
+    missing = mean(.data$missing),
+    sd_10 = stats::sd(.data$pAUC_10),
+    pAUC_10 = mean(.data$pAUC_10),
+    pAUC_5 = mean(.data$pAUC_5),
+    .by = c("scenario", "method")
+  )
+```
+
+How well do `lm_impute`, its two detection modes and limpa rank differentially abundant proteins when values go missing at low intensity (MNAR), at random (MCAR), or when some samples lose more than the others? Proteins are simulated, values removed under `r nrow(scenarios)` scenarios, `r n_seeds` simulations each, and every method ranks the proteins by its p-value.
+
+## Summary
+
+```{r summary-plot}
+#| fig.width: 10
+#| fig.height: 5
+#| out.width: "100%"
+#| fig.cap: "Partial area under the ROC curve up to 10% false positive rate (pAUC_10), mean and range over the simulations."
+ggplot2::ggplot(scores, ggplot2::aes(x = .data$scenario, y = .data$pAUC_10, colour = .data$method,
+    shape = .data$method)) +
+  ggplot2::stat_summary(fun = mean, fun.min = min, fun.max = max,
+    position = ggplot2::position_dodge(width = 0.6)) +
+  prolfquabenchmark::method_scales(methods) +
+  ggplot2::labs(x = NULL, y = "pAUC_10") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 30, hjust = 1))
+```
+
+```{r summary-table}
+wide <- summary_scores |>
+  dplyr::select("scenario", "method", "pAUC_10") |>
+  tidyr::pivot_wider(names_from = "method", values_from = "pAUC_10")
+knitr::kable(wide, digits = 1, row.names = FALSE, caption = "pAUC_10, mean over the simulations.")
+```
+
+## Simulation
+
+- 3000 proteins; log2 mean abundance ~ N(22, 2), standard deviation 0.25 × lognormal(0, 0.3)
+- Two groups of four samples: Ctrl (S1-S4) and T (S5-S8)
+- 20% of the proteins differ, log2 fold change +1 or -1 in T
+- Intensity-dependent loss (MNAR): a value y of sample s is lost with probability `plogis((t_s - y) / 0.5)`; the threshold t_s is set so that sample s loses a given number of proteins on average
+- Random loss (MCAR): each value is lost with a fixed probability, independent of its intensity
+- Samples that lose more: S1, then S1 and S5, then S1, S5 and S2, alternating between the groups
+- Scoring: proteins ranked by -log10(p-value); proteins without a p-value rank last; pAUC_10 and pAUC_5 are the partial areas up to 10% and 5% false positive rate, in percent
+
+## Methods
+
+All methods fit `~ group_` to the protein abundances. `lm_impute` enters missing values at the limit of detection (LOD), the 10% quantile of the observed values in the groups observed least often (prolfqua 1.14.0).
+
+- **prolfqua_lm_impute**: a linear model on the observed values; only a protein whose fit fails, usually because a group has no observations, is refitted with its missing values at the LOD
+- **prolfqua_lm_impute_detection**: every protein with missing values is refitted, each missing value at the LOD with weight P; the observed values have weight 1
+- **prolfqua_lm_impute_detection_sample**: as `prolfqua_lm_impute_detection`, with a detection curve and p0 per sample
+- **prolfqua_limpa**: limpa's `imputeByExpTilt()` fills the missing values from a detection probability curve, then `voomaLmFitWithImputation()` fits the model
+
+How `lm_impute` gets the weight P of a missing value:
+
+1. For each cell (protein × sample), x is the value of the protein's fit to its observed values; in `~ group_` that is the observed mean of the cell's group.
+2. A logistic regression `missing ~ x` over all cells (`missing ~ x + sample` in `detection_sample`) gives the missing rate at x.
+3. Random loss raises that rate at every x, so P keeps only the excess over p0, the loss that does not depend on intensity: `P = max(0, (P_curve - p0) / (1 - p0))`.
+4. p0 is the observed missing rate of the cells whose x is in the top quarter of all x (per sample in `detection_sample`): at high intensity a value is not lost because of its intensity.
+5. A cell in a group without observations has no x; it gets x = LOD and P = 1.
+
+Under pure random loss p0 equals the missing rate and P is about 0, so `prolfqua_lm_impute_detection` fits only the observed values. Under pure intensity-dependent loss p0 is about 0 and P is the curve.
+
+## Scenarios
+
+The heatmaps show the first simulation: one row per protein, sorted by mean abundance (lowest at the bottom), one column per sample, missing values in black.
+
+```{r heatmap-function}
+missingness_heatmap <- function(scenario) {
+  cells <- missing_cells[missing_cells$scenario == scenario, ]
+  ggplot2::ggplot(cells, ggplot2::aes(x = .data$sample, y = .data$rank)) +
+    ggplot2::geom_tile(fill = "black", height = 1, width = 0.9) +
+    ggplot2::scale_x_discrete(limits = sprintf("S%d", 1:8)) +
+    ggplot2::scale_y_continuous(limits = c(0, 3000), expand = c(0, 0)) +
+    ggplot2::geom_vline(xintercept = 4.5, colour = "grey50") +
+    ggplot2::labs(x = "Ctrl (S1-S4) | T (S5-S8)", y = "protein, by mean abundance") +
+    ggplot2::theme_bw() +
+    ggplot2::theme(panel.grid = ggplot2::element_blank())
+}
+```
+
+```{r scenarios, results = "asis", fig.width = 4, fig.height = 5}
+for (i in seq_len(nrow(scenarios))) {
+  name <- scenarios$scenario[i]
+  rows <- summary_scores[summary_scores$scenario == name, ]
+  cat("\n\n### ", name, "\n\n", scenarios$description[i], " Missing values: ",
+    sprintf("%.1f%%", 100 * rows$missing[1]), ".\n\n", sep = "")
+  print(missingness_heatmap(name))
+  cat("\n\n")
+  table <- rows[c("method", "pAUC_10", "sd_10", "pAUC_5")]
+  names(table) <- c("method", "pAUC_10", "sd pAUC_10", "pAUC_5")
+  print(knitr::kable(table, digits = 1, row.names = FALSE, caption = paste0(name, ": mean over the simulations.")))
+}
+```
