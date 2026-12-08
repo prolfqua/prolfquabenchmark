@@ -23,10 +23,15 @@ method_scales <- function(methods) {
   facades$method <- paste0("prolfqua_", facades$method)
   facades$facade <- facades$method
   variants <- data.frame(
-    method = c("prolfqua_lm_impute_detection", "prolfqua_lm_impute_detection_p0_sample", "prolfqua_lm_impute_tobit"),
+    method = c(
+      "prolfqua_lm_impute_detection",
+      "prolfqua_lm_impute_detection_p0_sample",
+      "prolfqua_lm_impute_tobit",
+      "prolfqua_lm_impute_posterior"
+    ),
     facade = "prolfqua_lm_impute",
-    shape = c(8, 4, 3),
-    linetype = c("dotted", "twodash", "F282")
+    shape = c(8, 4, 3, 10),
+    linetype = c("dotted", "twodash", "F282", "4212")
   )
   variants$colour <- facades$colour[match(variants$facade, facades$facade)]
   columns <- c("method", "facade", "colour", "shape", "linetype")

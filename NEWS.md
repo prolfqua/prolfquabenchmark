@@ -1,3 +1,9 @@
+# prolfquabenchmark 0.3.12
+
+- New method `prolfqua_lm_impute_posterior`: prolfqua's `lm_impute` with `lod_weight = "posterior"` (prolfqua >= 1.17.0), in the benchmark and in `Missingness_simulation`; `method_scales()` styles it next to `lm_impute`.
+- Simulation, mean pAUC at 10% FPR over the 8 scenarios: `prolfqua_lm_impute_posterior` 86.9, `prolfqua_lm_impute_tobit` 86.5, `prolfqua_lm_impute` 85.6, `prolfqua_lm_impute_detection` 83.2, `prolfqua_limpa` 81.4. The posterior mode is above `prolfqua_lm_impute` in every scenario and highest with two or three samples that also lose at random (86.5, 85.8); the Tobit mode stays highest under intensity-dependent loss and with deeper samples; under random loss only the posterior mode reaches 93.3 (Tobit 89.3).
+- The exported benchmark tables are rescored with prolfqua 1.17.0, which fixes the weighting of the detection modes for peptide-weighted proteins. Mean pAUC at 10% FPR over the six datasets: `prolfqua_lm_impute` 80.5, `prolfqua_lm_impute_posterior` 79.3, `prolfqua_lm_impute_tobit` 78.8 (was 79.1), `prolfqua_lm_impute_detection` and `prolfqua_lm_impute_detection_p0_sample` 78.2 (were 79.0). The posterior mode is above `prolfqua_lm_impute` on CPTAC_MaxQuant and SingleCell_DIANN and 1.3-3.3 below it on the four IonStar datasets.
+
 # prolfquabenchmark 0.3.11
 
 - New methods `prolfqua_lm_impute_detection_p0_sample` and `prolfqua_lm_impute_tobit`: prolfqua's `lm_impute` with `lod_weight = "detection_p0_sample"` and `"tobit"` (prolfqua >= 1.16.0); `prolfqua_lm_impute_detection_sample` is removed with its prolfqua mode. `method_scales()` styles the new methods next to `lm_impute`.

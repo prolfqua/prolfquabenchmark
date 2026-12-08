@@ -36,7 +36,7 @@ summary_scores <- scores |>
   )
 ```
 
-How well do `lm_impute`, its three detection modes and limpa rank differentially abundant proteins when values go missing at low intensity (MNAR), at random (MCAR), or when some samples lose more than the others? Proteins are simulated, values removed under `r nrow(scenarios)` scenarios, `r n_seeds` simulations each, and every method ranks the proteins by its p-value.
+How well do `lm_impute`, its three detection modes, its posterior mode and limpa rank differentially abundant proteins when values go missing at low intensity (MNAR), at random (MCAR), or when some samples lose more than the others? Proteins are simulated, values removed under `r nrow(scenarios)` scenarios, `r n_seeds` simulations each, and every method ranks the proteins by its p-value.
 
 ## Summary
 
@@ -80,6 +80,7 @@ All methods fit `~ group_` to the protein abundances. `lm_impute` enters missing
 - **prolfqua_lm_impute_detection**: every protein with missing values is refitted, each missing value at the LOD with weight P; the observed values have weight 1
 - **prolfqua_lm_impute_detection_p0_sample**: as `prolfqua_lm_impute_detection`, with p0 per sample
 - **prolfqua_lm_impute_tobit**: a detection curve and p0 per sample; each missing value enters at the mean of the protein's normal below its sample's detection threshold instead of the LOD
+- **prolfqua_lm_impute_posterior**: a probit detection curve with a random-loss floor per sample; each missing value enters at its mean given that it is missing, counts as one observation in the estimate and by its information in the standard errors, and adds nothing to the residual variance
 - **prolfqua_limpa**: limpa's `imputeByExpTilt()` fills the missing values from a detection probability curve, then `voomaLmFitWithImputation()` fits the model
 
 How `lm_impute` gets the weight P of a missing value:
@@ -93,6 +94,8 @@ How `lm_impute` gets the weight P of a missing value:
 Under pure random loss p0 equals the missing rate and P is about 0, so `prolfqua_lm_impute_detection` fits only the observed values. Under pure intensity-dependent loss p0 is about 0 and P is the curve.
 
 The value `prolfqua_lm_impute_tobit` enters is `x - σ φ(a) / Φ(a)`, with `a = (t_s - x) / σ`: the mean of a normal around x with the protein's residual standard deviation σ, cut at the threshold t_s of the sample, where its curve less p0 crosses 1/2. A sample censored deeper has a higher t_s, so its missing values enter higher; at the one LOD of the other modes they would enter below their true values and pull their group's mean down. The prolfqua vignette [lm_impute: the models for missing values](https://fgcz.github.io/prolfqua/articles/LMImputeModels.html) gives the formulas.
+
+`prolfqua_lm_impute_posterior` asks, for each missing value, how likely it was censored rather than lost at random, given the protein's mean, its noise and the sample's detection curve. A value missing far above the sample's threshold was most likely lost at random: it enters at the observed mean and carries no information. A value missing near the threshold enters below the mean and counts towards the standard error by the information it carries. The entered values add no residual, so they do not inflate the protein's variance.
 
 ## Scenarios
 
