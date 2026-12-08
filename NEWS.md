@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.14
+
+- The exported benchmark tables and the missingness simulation are rescored with prolfqua 1.17.1, whose LOD rescue no longer raises observed values below the LOD. Only the methods built on the rescue change: mean pAUC_10 over the datasets `prolfqua_lm_impute` 80.5 to 80.4 (-0.4 to +0.1 per dataset), `prolfqua_hurdle_nested` 84.3 to 84.2; in the simulation `prolfqua_lm_impute` gains 0.0 to 0.2 per scenario (mean 85.6 to 85.7). No rank in the Summary table changes, and the posterior and Tobit modes stay below the rescue on the IonStar datasets.
+
 # prolfquabenchmark 0.3.13
 
 - `Benchmark_results`: the Summary tab opens with one table of every method's pAUC_10 on each dataset, its mean over the datasets it ran on and its rank by that mean, with the best value of each column in bold. Rank 1 is `msqrob2_protein` (92.0, two protein tables only); of the methods run on all six datasets, `prolfqua_lm` and `prolfqua_rlm` lead (86.0) and `prolfqua_limpa` is last (74.4).
