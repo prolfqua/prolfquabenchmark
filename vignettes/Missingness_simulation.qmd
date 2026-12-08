@@ -36,7 +36,7 @@ summary_scores <- scores |>
   )
 ```
 
-How well do `lm_impute`, its two detection modes and limpa rank differentially abundant proteins when values go missing at low intensity (MNAR), at random (MCAR), or when some samples lose more than the others? Proteins are simulated, values removed under `r nrow(scenarios)` scenarios, `r n_seeds` simulations each, and every method ranks the proteins by its p-value.
+How well do `lm_impute`, its three detection modes and limpa rank differentially abundant proteins when values go missing at low intensity (MNAR), at random (MCAR), or when some samples lose more than the others? Proteins are simulated, values removed under `r nrow(scenarios)` scenarios, `r n_seeds` simulations each, and every method ranks the proteins by its p-value.
 
 ## Summary
 
@@ -78,18 +78,21 @@ All methods fit `~ group_` to the protein abundances. `lm_impute` enters missing
 
 - **prolfqua_lm_impute**: a linear model on the observed values; only a protein whose fit fails, usually because a group has no observations, is refitted with its missing values at the LOD
 - **prolfqua_lm_impute_detection**: every protein with missing values is refitted, each missing value at the LOD with weight P; the observed values have weight 1
-- **prolfqua_lm_impute_detection_sample**: as `prolfqua_lm_impute_detection`, with a detection curve and p0 per sample
+- **prolfqua_lm_impute_detection_p0_sample**: as `prolfqua_lm_impute_detection`, with p0 per sample
+- **prolfqua_lm_impute_tobit**: a detection curve and p0 per sample; each missing value enters at the mean of the protein's normal below its sample's detection threshold instead of the LOD
 - **prolfqua_limpa**: limpa's `imputeByExpTilt()` fills the missing values from a detection probability curve, then `voomaLmFitWithImputation()` fits the model
 
 How `lm_impute` gets the weight P of a missing value:
 
 1. For each cell (protein × sample), x is the value of the protein's fit to its observed values; in `~ group_` that is the observed mean of the cell's group.
-2. A logistic regression `missing ~ x` over all cells (`missing ~ x + sample` in `detection_sample`) gives the missing rate at x.
+2. A logistic regression `missing ~ x` over all cells (`missing ~ x + sample` in `tobit`) gives the missing rate at x.
 3. Random loss raises that rate at every x, so P keeps only the excess over p0, the loss that does not depend on intensity: `P = max(0, (P_curve - p0) / (1 - p0))`.
-4. p0 is the observed missing rate of the cells whose x is in the top quarter of all x (per sample in `detection_sample`): at high intensity a value is not lost because of its intensity.
+4. p0 is the observed missing rate of the cells whose x is in the top quarter of all x (per sample in `detection_p0_sample` and `tobit`): at high intensity a value is not lost because of its intensity.
 5. A cell in a group without observations has no x; it gets x = LOD and P = 1.
 
 Under pure random loss p0 equals the missing rate and P is about 0, so `prolfqua_lm_impute_detection` fits only the observed values. Under pure intensity-dependent loss p0 is about 0 and P is the curve.
+
+The value `prolfqua_lm_impute_tobit` enters is `x - σ φ(a) / Φ(a)`, with `a = (t_s - x) / σ`: the mean of a normal around x with the protein's residual standard deviation σ, cut at the threshold t_s of the sample, where its curve less p0 crosses 1/2. A sample censored deeper has a higher t_s, so its missing values enter higher; at the one LOD of the other modes they would enter below their true values and pull their group's mean down. The prolfqua vignette [lm_impute: the models for missing values](https://fgcz.github.io/prolfqua/articles/LMImputeModels.html) gives the formulas.
 
 ## Scenarios
 
