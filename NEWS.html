@@ -289,6 +289,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.15" class="level1">
+<h1>prolfquabenchmark 0.3.15</h1>
+<ul>
+<li><code>Benchmark_results</code>: the Summary tab has one tab per group of methods, <strong>All contrasts (impute)</strong> (the methods that compute every protein and contrast pair, also where a group has no observations) and <strong>Any contrasts</strong> (the others). Each group has the tabs Rank (pAUC_10 per dataset with mean and rank within the group, the best value of each column in bold), FDR 5% and FDR 10% (true and false positives and the false discovery proportion at that FDR), and the pAUC_10 and pAUC_5 tables with the contrasts computed. Dataset names in the table headers wrap at their underscores, so the tables fit the page.</li>
+<li><code>benchmark_scores.tsv</code> has the new columns <code>TP_FDR_5</code>, <code>FP_FDR_5</code>, <code>TP_FDR_10</code> and <code>FP_FDR_10</code>: the true and false positives among the protein and contrast pairs with an FDR of at most 0.05 and 0.1.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.14" class="level1">
 <h1>prolfquabenchmark 0.3.14</h1>
 <ul>
