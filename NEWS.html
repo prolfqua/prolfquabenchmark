@@ -289,6 +289,14 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.11" class="level1">
+<h1>prolfquabenchmark 0.3.11</h1>
+<ul>
+<li>New methods <code>prolfqua_lm_impute_detection_p0_sample</code> and <code>prolfqua_lm_impute_tobit</code>: prolfqua’s <code>lm_impute</code> with <code>lod_weight = "detection_p0_sample"</code> and <code>"tobit"</code> (prolfqua &gt;= 1.16.0); <code>prolfqua_lm_impute_detection_sample</code> is removed with its prolfqua mode. <code>method_scales()</code> styles the new methods next to <code>lm_impute</code>.</li>
+<li><code>Missingness_simulation</code> compares <code>prolfqua_lm_impute</code>, its three detection modes and <code>prolfqua_limpa</code> and explains the Tobit value. <code>prolfqua_lm_impute_tobit</code> has the highest pAUC at 10% FPR in 6 of 8 scenarios: intensity-dependent loss (88.1), with one or two samples also losing at random (87.2, 85.9), and with one to three samples censored deeper (86.3, 86.4, 83.9); <code>prolfqua_lm_impute</code> with three samples losing at random (84.7 against 84.6), <code>prolfqua_lm_impute_detection</code> under random loss only (93.4 against 89.3 for the Tobit mode).</li>
+<li>The exported benchmark tables are rescored with prolfqua 1.16.0. Only the detection modes of <code>lm_impute</code> change: <code>prolfqua_lm_impute_detection</code> by at most 0.2 (the random-loss rate p0 of prolfqua 1.15.0). Mean pAUC at 10% FPR over the six datasets, proteins ranked by p-value: <code>prolfqua_lm_impute</code> 80.5, <code>prolfqua_lm_impute_detection</code> and <code>prolfqua_lm_impute_detection_p0_sample</code> 79.0, <code>prolfqua_lm_impute_tobit</code> 79.1; the Tobit mode ranks above <code>prolfqua_lm_impute</code> on CPTAC_MaxQuant and SingleCell_DIANN and 1.5-3.2 below it on the four IonStar datasets.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.10" class="level1">
 <h1>prolfquabenchmark 0.3.10</h1>
 <ul>
