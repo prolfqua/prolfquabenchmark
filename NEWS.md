@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.13
+
+- `Benchmark_results`: the Summary tab opens with one table of every method's pAUC_10 on each dataset, its mean over the datasets it ran on and its rank by that mean, with the best value of each column in bold. Rank 1 is `msqrob2_protein` (92.0, two protein tables only); of the methods run on all six datasets, `prolfqua_lm` and `prolfqua_rlm` lead (86.0) and `prolfqua_limpa` is last (74.4).
+
 # prolfquabenchmark 0.3.12
 
 - New method `prolfqua_lm_impute_posterior`: prolfqua's `lm_impute` with `lod_weight = "posterior"` (prolfqua >= 1.17.0), in the benchmark and in `Missingness_simulation`; `method_scales()` styles it next to `lm_impute`.

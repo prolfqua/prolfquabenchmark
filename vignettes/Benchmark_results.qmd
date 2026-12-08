@@ -142,10 +142,38 @@ sessionInfo()
 
 # Summary
 
+```{r summary-mean-rank}
+# pAUC_10 of every method on every dataset, its mean over the datasets it ran on and its rank by that mean; the best
+# value of each column in bold
+summary_datasets <- intersect(datasets$dataset, scores$dataset)
+bold_best <- function(x) {
+  label <- ifelse(is.na(x), "", sprintf("%.1f", x))
+  ifelse(!is.na(x) & x == max(x, na.rm = TRUE), paste0("**", label, "**"), label)
+}
+scores |>
+  dplyr::filter(.data$contrast == "all", .data$score == "scaled.p_value") |>
+  dplyr::select(method = "model_name", "dataset", "pAUC_10") |>
+  tidyr::pivot_wider(names_from = "dataset", values_from = "pAUC_10") |>
+  dplyr::select("method", dplyr::all_of(summary_datasets)) |>
+  dplyr::mutate(mean = rowMeans(dplyr::pick(dplyr::all_of(summary_datasets)), na.rm = TRUE)) |>
+  dplyr::mutate(rank = dplyr::min_rank(dplyr::desc(.data$mean)), .before = "method") |>
+  dplyr::arrange(.data$rank) |>
+  dplyr::mutate(dplyr::across(c(dplyr::all_of(summary_datasets), "mean"), bold_best)) |>
+  knitr::kable(
+    align = c("r", "l", rep("r", length(summary_datasets) + 1)),
+    caption = paste0(
+      "pAUC_10 of every method on every dataset, ranking by p-value signed by the fold change (scaled.p_value), all ",
+      "contrasts of a dataset pooled; empty where the dataset does not provide the method's input. mean: over the ",
+      "datasets the method ran on; rank: by that mean; the best value of each column in bold. A method that ran on ",
+      "fewer datasets is averaged over fewer and different ones, and each method is scored on the contrasts it ",
+      "computes: the tables below give the contrasts computed next to each score."
+    )
+  )
+```
+
 ```{r summary, results = "asis"}
 # one score of every method (rows) on every dataset (columns), all contrasts pooled, ranking by scaled p-value; next to
 # each score the contrasts computed (protein and contrast pairs with a p-value) the score is computed on
-summary_datasets <- intersect(datasets$dataset, scores$dataset)
 summary_table <- function(metric) {
   scores |>
     dplyr::filter(.data$contrast == "all", .data$score == "scaled.p_value") |>
