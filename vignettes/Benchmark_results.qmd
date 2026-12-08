@@ -142,41 +142,64 @@ sessionInfo()
 
 # Summary
 
-```{r summary-mean-rank}
-# pAUC_10 of every method on every dataset, its mean over the datasets it ran on and its rank by that mean; the best
-# value of each column in bold
+Methods that compute every protein and contrast pair, also where a group has no observations, are compared under **All contrasts (impute)**, the others under **Any contrasts**. A method is in the first group if, on every dataset it ran on, it computes at least 99.5% of the most pairs any method computes there.
+
+```{r summary, results = "asis"}
+# per group of methods: pAUC_10 with mean and rank, true and false positives at an FDR of 5% and 10%, and pAUC_10 and
+# pAUC_5 next to the contrasts computed; all contrasts of a dataset pooled, ranking by scaled p-value
 summary_datasets <- intersect(datasets$dataset, scores$dataset)
+pooled <- dplyr::filter(scores, .data$contrast == "all", .data$score == "scaled.p_value")
+coverage <- pooled |>
+  dplyr::mutate(coverage = .data$n_total / max(.data$n_total), .by = "dataset") |>
+  dplyr::summarize(all_contrasts = all(.data$coverage >= 0.995), .by = "model_name")
+groups <- list(
+  `All contrasts (impute)` = coverage$model_name[coverage$all_contrasts],
+  `Any contrasts` = coverage$model_name[!coverage$all_contrasts]
+)
+group_text <- c(
+  `All contrasts (impute)` = "the methods that compute every protein and contrast pair (All contrasts (impute))",
+  `Any contrasts` = "the methods that compute only some protein and contrast pairs (Any contrasts)"
+)
+# dataset names may break at their underscores, so that the tables fit the page width
+wrap_name <- function(x) gsub("_", "_<wbr>", x, fixed = TRUE)
+print_kable <- function(table, align, caption) {
+  names(table) <- wrap_name(names(table))
+  cat("\n\n", knitr::kable(table, format = "pipe", align = align, caption = caption), "\n\n", sep = "\n")
+}
 bold_best <- function(x) {
   label <- ifelse(is.na(x), "", sprintf("%.1f", x))
   ifelse(!is.na(x) & x == max(x, na.rm = TRUE), paste0("**", label, "**"), label)
 }
-scores |>
-  dplyr::filter(.data$contrast == "all", .data$score == "scaled.p_value") |>
-  dplyr::select(method = "model_name", "dataset", "pAUC_10") |>
-  tidyr::pivot_wider(names_from = "dataset", values_from = "pAUC_10") |>
-  dplyr::select("method", dplyr::all_of(summary_datasets)) |>
-  dplyr::mutate(mean = rowMeans(dplyr::pick(dplyr::all_of(summary_datasets)), na.rm = TRUE)) |>
-  dplyr::mutate(rank = dplyr::min_rank(dplyr::desc(.data$mean)), .before = "method") |>
-  dplyr::arrange(.data$rank) |>
-  dplyr::mutate(dplyr::across(c(dplyr::all_of(summary_datasets), "mean"), bold_best)) |>
-  knitr::kable(
-    align = c("r", "l", rep("r", length(summary_datasets) + 1)),
-    caption = paste0(
-      "pAUC_10 of every method on every dataset, ranking by p-value signed by the fold change (scaled.p_value), all ",
-      "contrasts of a dataset pooled; empty where the dataset does not provide the method's input. mean: over the ",
-      "datasets the method ran on; rank: by that mean; the best value of each column in bold. A method that ran on ",
-      "fewer datasets is averaged over fewer and different ones, and each method is scored on the contrasts it ",
-      "computes: the tables below give the contrasts computed next to each score."
-    )
-  )
-```
-
-```{r summary, results = "asis"}
-# one score of every method (rows) on every dataset (columns), all contrasts pooled, ranking by scaled p-value; next to
-# each score the contrasts computed (protein and contrast pairs with a p-value) the score is computed on
-summary_table <- function(metric) {
-  scores |>
-    dplyr::filter(.data$contrast == "all", .data$score == "scaled.p_value") |>
+rank_table <- function(methods) {
+  pooled |>
+    dplyr::filter(.data$model_name %in% methods) |>
+    dplyr::select(method = "model_name", "dataset", "pAUC_10") |>
+    tidyr::pivot_wider(names_from = "dataset", values_from = "pAUC_10") |>
+    dplyr::select("method", dplyr::all_of(summary_datasets)) |>
+    dplyr::mutate(mean = rowMeans(dplyr::pick(dplyr::all_of(summary_datasets)), na.rm = TRUE)) |>
+    dplyr::mutate(rank = dplyr::min_rank(dplyr::desc(.data$mean)), .before = "method") |>
+    dplyr::arrange(.data$rank)
+}
+# "TP / FP" over the FDP, for the methods in the given order
+fdr_table <- function(methods, cutoff) {
+  pooled |>
+    dplyr::filter(.data$model_name %in% methods) |>
+    dplyr::mutate(
+      tp = .data[[paste0("TP_FDR_", cutoff)]],
+      fp = .data[[paste0("FP_FDR_", cutoff)]],
+      fdp = ifelse(.data$tp + .data$fp > 0, sprintf("%.1f%%", 100 * .data$fp / (.data$tp + .data$fp)), ""),
+      cell = sprintf("%.0f / %.0f<br>%s", .data$tp, .data$fp, .data$fdp)
+    ) |>
+    dplyr::select(method = "model_name", "dataset", "cell") |>
+    tidyr::pivot_wider(names_from = "dataset", values_from = "cell", values_fill = "") |>
+    dplyr::select("method", dplyr::all_of(summary_datasets)) |>
+    dplyr::arrange(match(.data$method, methods))
+}
+# one score of every method (rows) on every dataset (columns); next to each score the contrasts computed (protein and
+# contrast pairs with a p-value) the score is computed on
+summary_table <- function(metric, methods) {
+  pooled |>
+    dplyr::filter(.data$model_name %in% methods) |>
     dplyr::select(method = "model_name", "dataset", dplyr::all_of(metric), contrasts = "n_total") |>
     tidyr::pivot_wider(names_from = "dataset", values_from = c(dplyr::all_of(metric), "contrasts")) |>
     dplyr::select("method", dplyr::all_of(as.vector(outer(c(metric, "contrasts"), summary_datasets, paste, sep = "_"))))
@@ -186,30 +209,63 @@ summary_header <- function(metric) {
   htmltools::withTags(table(thead(
     tr(
       th(rowspan = 2, "method"),
-      lapply(summary_datasets, function(d) th(colspan = 2, d)),
+      lapply(summary_datasets, function(d) th(colspan = 2, htmltools::HTML(wrap_name(d)))),
       th(rowspan = 2, "median")
     ),
     tr(lapply(summary_datasets, function(d) list(th(metric), th("contrasts computed"))))
   )))
 }
+
 cat("::: {.panel-tabset}\n\n")
-for (metric in c("pAUC_10", "pAUC_5")) {
-  cat("\n\n## ", metric, "\n\n", sep = "")
-  summary_scores <- summary_table(metric)
-  summary_scores$median <- apply(summary_scores[paste0(metric, "_", summary_datasets)], 1, stats::median, na.rm = TRUE)
-  print_table(
-    summary_scores[order(summary_scores$median, decreasing = TRUE), ],
-    caption = paste0(
-      metric, " of every method on every dataset, ranking by p-value signed by the fold change (scaled.p_value), ",
-      "all contrasts of a dataset pooled; empty where the dataset does not provide the method's input. Sorted by the ",
-      "median over the datasets the method ran on. ", metric, ": partial area under the ROC curve up to a false ",
-      "positive rate of ", if (metric == "pAUC_10") "0.1" else "0.05", ". Next to each score, contrasts computed: the ",
-      "protein and contrast pairs with a p-value, which the method is scored on; the Pareto front tab of each dataset ",
-      "compares the methods on the same pairs."
-    ),
-    page_length = 20,
-    container = summary_header(metric)
-  )
+for (group in names(groups)) {
+  ranked <- rank_table(groups[[group]])
+  cat("\n\n## ", group, "\n\n::: {.panel-tabset}\n\n### Rank\n\n", sep = "")
+  ranked |>
+    dplyr::mutate(dplyr::across(c(dplyr::all_of(summary_datasets), "mean"), bold_best)) |>
+    print_kable(
+      align = c("r", "l", rep("r", length(summary_datasets) + 1)),
+      caption = paste0(
+        "pAUC_10 of ", group_text[[group]], " on every dataset, ranking by p-value signed by the fold change ",
+        "(scaled.p_value), all contrasts of a dataset pooled; empty where the dataset does not provide the method's ",
+        "input. mean: over the datasets the method ran on; rank: by that mean, within this group; the best value of ",
+        "each column in bold. A method that ran on fewer datasets is averaged over fewer and different ones."
+      )
+    )
+  for (cutoff in c(5, 10)) {
+    cat("\n\n### FDR ", cutoff, "%\n\n", sep = "")
+    print_kable(
+      fdr_table(ranked$method, cutoff),
+      align = c("l", rep("r", length(summary_datasets))),
+      caption = paste0(
+        "Discoveries of ", group_text[[group]], " at an FDR of ", cutoff, "%: true positives / false positives, ",
+        "the protein and contrast pairs with FDR <= ", cutoff / 100, " among the changed and the unchanged proteins ",
+        "(Overview table), all contrasts of a dataset pooled; below them the false discovery proportion ",
+        "FDP = FP / (TP + FP), which should not exceed ", cutoff, "%. FDR as reported by each method. Rows in the ",
+        "order of the Rank tab; empty where the dataset does not provide the method's input."
+      )
+    )
+  }
+  for (metric in c("pAUC_10", "pAUC_5")) {
+    cat("\n\n### ", metric, " and contrasts computed\n\n", sep = "")
+    summary_scores <- summary_table(metric, groups[[group]])
+    summary_scores$median <- apply(
+      summary_scores[paste0(metric, "_", summary_datasets)], 1, stats::median, na.rm = TRUE
+    )
+    print_table(
+      summary_scores[order(summary_scores$median, decreasing = TRUE), ],
+      caption = paste0(
+        metric, " of ", group_text[[group]], " on every dataset, ranking by p-value signed by the fold change ",
+        "(scaled.p_value), all contrasts of a dataset pooled; empty where the dataset does not provide the method's ",
+        "input. Sorted by the median over the datasets the method ran on. ", metric, ": partial area under the ROC ",
+        "curve up to a false positive rate of ", if (metric == "pAUC_10") "0.1" else "0.05", ". Next to each score, ",
+        "contrasts computed: the protein and contrast pairs with a p-value, which the method is scored on; the Pareto ",
+        "front tab of each dataset compares the methods on the same pairs."
+      ),
+      page_length = 20,
+      container = summary_header(metric)
+    )
+  }
+  cat("\n\n:::\n\n")
 }
 cat("\n\n:::\n\n")
 ```

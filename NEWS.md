@@ -1,3 +1,8 @@
+# prolfquabenchmark 0.3.15
+
+- `Benchmark_results`: the Summary tab has one tab per group of methods, **All contrasts (impute)** (the methods that compute every protein and contrast pair, also where a group has no observations) and **Any contrasts** (the others). Each group has the tabs Rank (pAUC_10 per dataset with mean and rank within the group, the best value of each column in bold), FDR 5% and FDR 10% (true and false positives and the false discovery proportion at that FDR), and the pAUC_10 and pAUC_5 tables with the contrasts computed. Dataset names in the table headers wrap at their underscores, so the tables fit the page.
+- `benchmark_scores.tsv` has the new columns `TP_FDR_5`, `FP_FDR_5`, `TP_FDR_10` and `FP_FDR_10`: the true and false positives among the protein and contrast pairs with an FDR of at most 0.05 and 0.1.
+
 # prolfquabenchmark 0.3.14
 
 - The exported benchmark tables and the missingness simulation are rescored with prolfqua 1.17.1, whose LOD rescue no longer raises observed values below the LOD. Only the methods built on the rescue change: mean pAUC_10 over the datasets `prolfqua_lm_impute` 80.5 to 80.4 (-0.4 to +0.1 per dataset), `prolfqua_hurdle_nested` 84.3 to 84.2; in the simulation `prolfqua_lm_impute` gains 0.0 to 0.2 per scenario (mean 85.6 to 85.7). No rank in the Summary table changes, and the posterior and Tobit modes stay below the rescue on the IonStar datasets.
