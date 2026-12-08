@@ -289,6 +289,12 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.14" class="level1">
+<h1>prolfquabenchmark 0.3.14</h1>
+<ul>
+<li>The exported benchmark tables and the missingness simulation are rescored with prolfqua 1.17.1, whose LOD rescue no longer raises observed values below the LOD. Only the methods built on the rescue change: mean pAUC_10 over the datasets <code>prolfqua_lm_impute</code> 80.5 to 80.4 (-0.4 to +0.1 per dataset), <code>prolfqua_hurdle_nested</code> 84.3 to 84.2; in the simulation <code>prolfqua_lm_impute</code> gains 0.0 to 0.2 per scenario (mean 85.6 to 85.7). No rank in the Summary table changes, and the posterior and Tobit modes stay below the rescue on the IonStar datasets.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.13" class="level1">
 <h1>prolfquabenchmark 0.3.13</h1>
 <ul>
