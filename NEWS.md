@@ -1,3 +1,9 @@
+# prolfquabenchmark 0.3.24
+
+- Benchmark, missingness and calibration simulations rerun with prolfqua 1.32.0, whose `lm_impute` detection modes enter a missing value at (LOD + N m) / (N + 1) of its group instead of the LOD; the other methods give the same results as with 1.31.0.
+- `prolfqua_lm_impute_detection`, true positives at an FDR of 5% before and now: IonStar_MaxQuant_protein 837 and 964 (false discovery proportion 1.1% and 4.5%), IonStar_FragPipe_protein 1045 and 1218 (1.2% and 2.6%), IonStar_FragPipe_MSstats 1303 and 1378 (1.7% and 2.3%), IonStar_MaxQuant 1138 and 1165, SingleCell_DIANN 1077 and 1181 (28.5% and 32.7%); pAUC_10 0.2 to 4.4 points higher.
+- `Calibration_simulation`, `lm_impute_detection`, true nulls with p < 0.05: partly missing proteins 1.5% and 1.0% before, 7.1% and 5.4% now (LOD 2 x 4 and 3 x 4), true discoveries 151 and 461, 410 and 934; empty groups 2.1% and 1.5% before, 8.5% and 8.2% now; paired scenarios unchanged.
+
 # prolfquabenchmark 0.3.23
 
 - `Benchmark_results`, Summary, tabs FDR 5% and FDR 10% of each method group: a figure of the true positives against the false discovery proportion at that FDR, one point per method and one panel per dataset, below the table.
