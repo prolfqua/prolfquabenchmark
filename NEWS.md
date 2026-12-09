@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.17
+
+- `Calibration_simulation` scored with prolfqua 1.19.0, whose group means average over every combination of the factor levels. Paired design, true nulls with p < 0.05 at subject SD 1 and 2: `lm` 13.1% and 36.7% to 5.4% and 6.3%, `deqms` 13.7% and 37.0% to 5.1% and 6.0%, 95% interval coverage of `lm` 86.7% and 63.2% to 94.7% and 93.7%. `lm_impute` falls from 15.3% and 38.9% to 7.6% and 9.1%: 5.2% and 6.4% on complete proteins, 12.3% and 14.5% on partly missing ones, which its LOD rescue refits. `limma` and the other scenarios do not change.
+
 # prolfquabenchmark 0.3.16
 
 - New vignette `Calibration_simulation` and pipeline rule `simulate_calibration`: nine simulated scenarios, one per problem of the prolfqua 1.17.1 review (paired designs, LOD rescue with 2 and 3 groups, nested peptide models with shared sample effects, topN aggregation, limma edge cases), 2000 proteins and 3 simulations each, with known fold changes. Per method and stratum (complete, partly missing, one group empty) it reports the true nulls with p < 0.05 and p < 0.01, the 95% interval coverage and the false discovery proportion at FDR 5%. `calibration_baseline.tsv` keeps the scores of prolfqua 1.18.0, before the fixes; the vignette shows it next to the current version.
