@@ -295,6 +295,14 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.24" class="level1">
+<h1>prolfquabenchmark 0.3.24</h1>
+<ul>
+<li>Benchmark, missingness and calibration simulations rerun with prolfqua 1.32.0, whose <code>lm_impute</code> detection modes enter a missing value at (LOD + N m) / (N + 1) of its group instead of the LOD; the other methods give the same results as with 1.31.0.</li>
+<li><code>prolfqua_lm_impute_detection</code>, true positives at an FDR of 5% before and now: IonStar_MaxQuant_protein 837 and 964 (false discovery proportion 1.1% and 4.5%), IonStar_FragPipe_protein 1045 and 1218 (1.2% and 2.6%), IonStar_FragPipe_MSstats 1303 and 1378 (1.7% and 2.3%), IonStar_MaxQuant 1138 and 1165, SingleCell_DIANN 1077 and 1181 (28.5% and 32.7%); pAUC_10 0.2 to 4.4 points higher.</li>
+<li><code>Calibration_simulation</code>, <code>lm_impute_detection</code>, true nulls with p &lt; 0.05: partly missing proteins 1.5% and 1.0% before, 7.1% and 5.4% now (LOD 2 x 4 and 3 x 4), true discoveries 151 and 461, 410 and 934; empty groups 2.1% and 1.5% before, 8.5% and 8.2% now; paired scenarios unchanged.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.23" class="level1">
 <h1>prolfquabenchmark 0.3.23</h1>
 <ul>
