@@ -295,6 +295,14 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.21" class="level1">
+<h1>prolfquabenchmark 0.3.21</h1>
+<ul>
+<li><code>Calibration_simulation</code> compares three ways of entering missing values in <code>lm_impute</code> (prolfqua 1.29.0): the default rescue (LOD in every missing value of a rescued protein), <code>lm_impute_rescue_empty</code> (LOD only in groups without observations) and <code>lm_impute_detection</code> (LOD weighted by the detection probability), in the LOD and paired scenarios.</li>
+<li>Paired design, subject SD 2, partly missing proteins, true nulls with p &lt; 0.05: rescue 7.7%, rescue_empty 6.2%, detection 5.3% (<code>lm</code> 6.0%); false discovery proportion at FDR 5% 9.1%, 4.2% and 3.9%, true discoveries 308, 340 and 342.</li>
+<li>LOD scenarios 2 x 4 and 3 x 4, true nulls with p &lt; 0.05 over all proteins: rescue 4.4% and 4.0%, rescue_empty 5.3% and 4.6%, detection 1.4% and 1.1%; true discoveries 711 and 1395, 720 and 1413, 407 and 836. On partly missing proteins rescue_empty reaches 6.6% and 5.6% (rescue 5.1% and 4.6%): proteins rescued for too few residual df borrow a sigma that is too small at low intensity, where the residual sd of these scenarios rises.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.20" class="level1">
 <h1>prolfquabenchmark 0.3.20</h1>
 <ul>
