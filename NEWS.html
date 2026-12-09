@@ -153,6 +153,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Simulated missingness</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./vignettes/Calibration_simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Calibration on simulated data</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -289,6 +295,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.16" class="level1">
+<h1>prolfquabenchmark 0.3.16</h1>
+<ul>
+<li>New vignette <code>Calibration_simulation</code> and pipeline rule <code>simulate_calibration</code>: nine simulated scenarios, one per problem of the prolfqua 1.17.1 review (paired designs, LOD rescue with 2 and 3 groups, nested peptide models with shared sample effects, topN aggregation, limma edge cases), 2000 proteins and 3 simulations each, with known fold changes. Per method and stratum (complete, partly missing, one group empty) it reports the true nulls with p &lt; 0.05 and p &lt; 0.01, the 95% interval coverage and the false discovery proportion at FDR 5%. <code>calibration_baseline.tsv</code> keeps the scores of prolfqua 1.18.0, before the fixes; the vignette shows it next to the current version.</li>
+<li>Baseline, prolfqua 1.18.0, true nulls with p &lt; 0.05: paired design with subject SD 1 <code>lm</code> 13.1%, <code>lm_impute</code> 15.3%, <code>deqms</code> 13.7%, <code>limma</code> 5.4%; with subject SD 2 <code>lm</code> 36.7% (<code>limma</code> 6.4%); LOD 2x4 <code>lm_impute</code> 8.0% (FDP 11.2%), 3x4 7.0%; nested peptides with shared sample share 0.8 <code>lmer_nested</code> 8.3%, <code>ropeca_nested</code> 11.7%, <code>ropecaV2_nested</code> 5.1%. topN and the limma edge cases are near 5%.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.15" class="level1">
 <h1>prolfquabenchmark 0.3.15</h1>
 <ul>
