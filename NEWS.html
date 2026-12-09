@@ -295,6 +295,15 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.19" class="level1">
+<h1>prolfquabenchmark 0.3.19</h1>
+<ul>
+<li>Benchmark, missingness simulation and <code>Calibration_simulation</code> rescored with prolfqua 1.24.0. Only three paths change; the missingness simulation and all other methods give the same scores.</li>
+<li><code>prolfqua_deqms_voom</code> (prolfqua 1.23.0 fits the vooma trend on proteins with a residual variance only): pAUC_10 of its p-values 83.3 to 86.0 over the six datasets (CPTAC_MaxQuant 76.8 to 83.8, IonStar_MaxQuant 71.3 to 76.0), true positives at FDR 5% up on all six (IonStar_FragPipe_protein 1114 to 1342). On SingleCell_DIANN its false discovery proportion rises from 25.3% to 36.1%, the level of <code>prolfqua_lm</code> (34.7%) and <code>prolfqua_limma</code> (34.5%). In <code>Calibration_simulation</code> (limma edge cases, partly missing proteins) true nulls with p &lt; 0.05 go from 3.7% to 4.8% (<code>limma_voom</code> 3.9% to 5.0%).</li>
+<li><code>prolfqua_lmer_nested</code> (prolfqua 1.22.0 reports lmerTest’s Satterthwaite test without moderation): pAUC_10 81.3 to 81.4 over the four peptide-level datasets, SingleCell_DIANN false discovery proportion 29.8% to 27.0%. <code>Calibration_simulation</code>, peptides sharing a sample effect, true nulls with p &lt; 0.05: share 0.5 8.6% to 5.3% (false discovery proportion 12.9% to 5.3%), share 0.8 8.3% to 4.9% (21.5% to 10.0%, from 643 to 30 discoveries).</li>
+<li><code>Calibration_simulation</code>, topN aggregation (prolfqua 1.23.0 ranks peptides per protein and applies the log transform’s zero rule to vsn): <code>topN_vsn_lm</code> on complete proteins 6.1% to 2.7% true nulls with p &lt; 0.05, 95% interval coverage 92.6% to 97.2%.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.18" class="level1">
 <h1>prolfquabenchmark 0.3.18</h1>
 <ul>
