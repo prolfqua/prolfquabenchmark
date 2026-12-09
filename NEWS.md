@@ -1,3 +1,9 @@
+# prolfquabenchmark 0.3.22
+
+- Benchmark, missingness and calibration simulations rerun with prolfqua 1.31.0, whose `lm_impute` enters the LOD rows of a refit protein with the unknown level sqrt(tau * s) of the protein instead of the dataset's tau.
+- pAUC_10 of `prolfqua_lm_impute` before and now: SingleCell_DIANN 67.8 and 86.8, CPTAC_MaxQuant 68.9 and 74.2, IonStar_FragPipe_protein 78.6 and 82.7, IonStar_MaxQuant_protein 64.9 and 67.7, IonStar_FragPipe_MSstats 83.3 and 85.0, IonStar_MaxQuant 73.3 and 74.7; the tobit, posterior and detection variants gain alike (SingleCell 87.3 to 87.9). False discovery proportion at FDR 5% on IonStar and CPTAC at most 6.4% (`prolfqua_lm_impute_posterior`, IonStar_MaxQuant_protein; 2.3% before); on SingleCell_DIANN 32.3% and 33.6%, about as before.
+- `Calibration_simulation`, true nulls with p < 0.05 in the strata with an empty group: 0.0% before for every `lm_impute` mode, now 5.2% and 3.8% (rescue, LOD 2 x 4 and 3 x 4), rescue_empty 8.2% and 8.1%, posterior 4.9% and 7.3%, tobit 3.8% and 5.8%, detection 2.1% and 1.5%. Paired design, subject SD 2, partly missing proteins: rescue 7.7% before, 13.5% now, false discovery proportion 9.1% and 22.8%; rescue_empty 6.2% and detection 5.4%, unchanged.
+
 # prolfquabenchmark 0.3.21
 
 - `Calibration_simulation` compares three ways of entering missing values in `lm_impute` (prolfqua 1.29.0): the default rescue (LOD in every missing value of a rescued protein), `lm_impute_rescue_empty` (LOD only in groups without observations) and `lm_impute_detection` (LOD weighted by the detection probability), in the LOD and paired scenarios.
