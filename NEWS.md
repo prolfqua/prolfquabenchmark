@@ -1,3 +1,9 @@
+# prolfquabenchmark 0.3.21
+
+- `Calibration_simulation` compares three ways of entering missing values in `lm_impute` (prolfqua 1.29.0): the default rescue (LOD in every missing value of a rescued protein), `lm_impute_rescue_empty` (LOD only in groups without observations) and `lm_impute_detection` (LOD weighted by the detection probability), in the LOD and paired scenarios.
+- Paired design, subject SD 2, partly missing proteins, true nulls with p < 0.05: rescue 7.7%, rescue_empty 6.2%, detection 5.3% (`lm` 6.0%); false discovery proportion at FDR 5% 9.1%, 4.2% and 3.9%, true discoveries 308, 340 and 342.
+- LOD scenarios 2 x 4 and 3 x 4, true nulls with p < 0.05 over all proteins: rescue 4.4% and 4.0%, rescue_empty 5.3% and 4.6%, detection 1.4% and 1.1%; true discoveries 711 and 1395, 720 and 1413, 407 and 836. On partly missing proteins rescue_empty reaches 6.6% and 5.6% (rescue 5.1% and 4.6%): proteins rescued for too few residual df borrow a sigma that is too small at low intensity, where the residual sd of these scenarios rises.
+
 # prolfquabenchmark 0.3.20
 
 - `Calibration_simulation` scored with prolfqua 1.24.6, which no longer assigns the refits of the LOD rescue to the wrong proteins when the last refit fails. Only `rfit_impute` in the 3 x 4 LOD scenario changes: 3 fewer true nulls are rescued in the strata with an empty group (103 to 102 and 267 to 265), 95% interval coverage 87.3% to 87.2% and 88.4% to 88.3%; no rescued true null had p < 0.05 before or after.

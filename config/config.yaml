@@ -303,6 +303,8 @@ calibration:
     lm_impute: {facade: lm_impute}
     lm_impute_posterior: {facade: lm_impute, args: {lod_weight: posterior}}
     lm_impute_tobit: {facade: lm_impute, args: {lod_weight: tobit}}
+    lm_impute_rescue_empty: {facade: lm_impute, args: {lod_weight: rescue_empty}}
+    lm_impute_detection: {facade: lm_impute, args: {lod_weight: detection}}
     limma: {facade: limma}
     limma_impute: {facade: limma_impute}
     limma_voom: {facade: limma_voom}
@@ -325,7 +327,7 @@ calibration:
       mcar: 0.05
       formula: "~ group_ + subject_"
       contrasts: {A_vs_Ctrl: "group_A - group_Ctrl"}
-      methods: [lm, lm_impute, deqms, limma]
+      methods: [lm, lm_impute, lm_impute_rescue_empty, lm_impute_detection, deqms, limma]
     paired_subject_sd2:
       description: "S1, paired design: as above with subject SD 2"
       level: protein
@@ -335,7 +337,7 @@ calibration:
       mcar: 0.05
       formula: "~ group_ + subject_"
       contrasts: {A_vs_Ctrl: "group_A - group_Ctrl"}
-      methods: [lm, lm_impute, deqms, limma]
+      methods: [lm, lm_impute, lm_impute_rescue_empty, lm_impute_detection, deqms, limma]
     lod_2x4:
       description: "S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity"
       level: protein
@@ -345,7 +347,7 @@ calibration:
       mcar: 0.05
       formula: "~ group_"
       contrasts: {A_vs_Ctrl: "group_A - group_Ctrl"}
-      methods: [lm, lm_impute, lm_impute_posterior, lm_impute_tobit, limma_impute, rfit_impute]
+      methods: [lm, lm_impute, lm_impute_rescue_empty, lm_impute_detection, lm_impute_posterior, lm_impute_tobit, limma_impute, rfit_impute]
     lod_3x4:
       description: "S2, LOD rescue: as above with 3 x 4 samples"
       level: protein
@@ -355,7 +357,7 @@ calibration:
       mcar: 0.05
       formula: "~ group_"
       contrasts: {A_vs_Ctrl: "group_A - group_Ctrl", B_vs_Ctrl: "group_B - group_Ctrl", A_vs_B: "group_A - group_B"}
-      methods: [lm, lm_impute, lm_impute_posterior, lm_impute_tobit, limma_impute, rfit_impute]
+      methods: [lm, lm_impute, lm_impute_rescue_empty, lm_impute_detection, lm_impute_posterior, lm_impute_tobit, limma_impute, rfit_impute]
     nested_rho0:
       description: "S3, S4, nested methods: peptides, 2 x 4 samples, no protein x sample effect (independent peptides)"
       level: peptide
