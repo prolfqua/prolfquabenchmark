@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.20
+
+- `Calibration_simulation` scored with prolfqua 1.24.6, which no longer assigns the refits of the LOD rescue to the wrong proteins when the last refit fails. Only `rfit_impute` in the 3 x 4 LOD scenario changes: 3 fewer true nulls are rescued in the strata with an empty group (103 to 102 and 267 to 265), 95% interval coverage 87.3% to 87.2% and 88.4% to 88.3%; no rescued true null had p < 0.05 before or after.
+
 # prolfquabenchmark 0.3.19
 
 - Benchmark, missingness simulation and `Calibration_simulation` rescored with prolfqua 1.24.0. Only three paths change; the missingness simulation and all other methods give the same scores.
