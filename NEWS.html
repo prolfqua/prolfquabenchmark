@@ -295,6 +295,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.18" class="level1">
+<h1>prolfquabenchmark 0.3.18</h1>
+<ul>
+<li>Benchmark, missingness simulation and <code>Calibration_simulation</code> rescored with prolfqua 1.20.0, whose LOD rescue adds the spread of the LOD to the standard errors of imputed estimates. <code>prolfqua_lm_impute</code> at FDR 5%, false discovery proportion: IonStar_FragPipe_protein 17.4% to 1.6%, IonStar_MaxQuant_protein 27.5% to 1.8%, CPTAC_MaxQuant 18.2% to 0%, with 1229, 977 and 16 true positives (<code>prolfqua_lm</code> 1326, 1028, 16). pAUC_10 of its p-values falls from 80.4 to 72.8 over the six datasets, most on SingleCell_DIANN (92.6 to 67.8) and CPTAC_MaxQuant (79.4 to 68.9). Missingness simulation, mean pAUC_10: <code>prolfqua_lm_impute</code> 85.7 to 83.9, <code>prolfqua_lm_impute_posterior</code> 86.9 to 85.5, <code>prolfqua_lm_impute_tobit</code> 86.5 to 85.1, the detection modes 83.2-83.4 to 79.2-79.3.</li>
+<li><code>Calibration_simulation</code>, true nulls with p &lt; 0.05 in the LOD scenarios (2 x 4 and 3 x 4): <code>lm_impute</code> 8.0% and 7.0% to 4.4% and 4.0%, <code>limma_impute</code> 7.6% and 7.0% to 5.2% and 4.3%, <code>lm_impute_posterior</code> 7.8% and 8.1% to 5.5% and 4.6%, <code>lm_impute_tobit</code> 6.0% and 7.3% to 3.9% and 3.5%; the false discovery proportion at FDR 5% of <code>lm_impute</code> 11.2% and 8.6% to 3.8% and 3.6%. <code>rfit_impute</code> no longer tests fits below 2 residual degrees of freedom: 3x4 false discovery proportion 6.0% to 1.6%.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.17" class="level1">
 <h1>prolfquabenchmark 0.3.17</h1>
 <ul>
