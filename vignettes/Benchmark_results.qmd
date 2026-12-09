@@ -142,7 +142,7 @@ sessionInfo()
 
 # Summary
 
-Methods that compute every protein and contrast pair, also where a group has no observations, are compared under **All contrasts (impute)**, the others under **Any contrasts**. A method is in the first group if, on every dataset it ran on, it computes at least 99.5% of the most pairs any method computes there.
+Methods that compute every protein and contrast pair, also where a group has no observations, are compared under **All contrasts (impute)**; **Any contrasts** compares all methods, also those that compute only some pairs. A method computes every pair if, on every dataset it ran on, it computes at least 99.5% of the most pairs any method computes there.
 
 ```{r summary, results = "asis"}
 # per group of methods: pAUC_10 with mean and rank, true and false positives at an FDR of 5% and 10%, and pAUC_10 and
@@ -154,11 +154,11 @@ coverage <- pooled |>
   dplyr::summarize(all_contrasts = all(.data$coverage >= 0.995), .by = "model_name")
 groups <- list(
   `All contrasts (impute)` = coverage$model_name[coverage$all_contrasts],
-  `Any contrasts` = coverage$model_name[!coverage$all_contrasts]
+  `Any contrasts` = coverage$model_name
 )
 group_text <- c(
   `All contrasts (impute)` = "the methods that compute every protein and contrast pair (All contrasts (impute))",
-  `Any contrasts` = "the methods that compute only some protein and contrast pairs (Any contrasts)"
+  `Any contrasts` = "all methods, also those that compute only some protein and contrast pairs (Any contrasts)"
 )
 # dataset names may break at their underscores, so that the tables fit the page width
 wrap_name <- function(x) gsub("_", "_<wbr>", x, fixed = TRUE)
@@ -216,6 +216,8 @@ fdr_plot <- function(methods, cutoff) {
       size = 2.5,
       segment.colour = "grey60",
       min.segment.length = 0,
+      box.padding = 0.4,
+      force = 4,
       max.overlaps = Inf,
       show.legend = FALSE,
       seed = 1
@@ -278,18 +280,16 @@ for (group in names(groups)) {
         "order of the Rank tab; empty where the dataset does not provide the method's input."
       )
     )
-    if (cutoff == 5) {
-      print_with_height(
-        fdr_plot(groups[[group]], cutoff),
-        height = 8,
-        caption = paste0(
-          "True positives against the false discovery proportion at an FDR of 5% for ", group_text[[group]],
-          ", one panel per dataset, all contrasts of a dataset pooled. Each point is one method, the numbers of the ",
-          "table above. Up is more discoveries, left fewer false ones; right of the dashed line the method reports ",
-          "more false discoveries than its FDR of 5% allows. Axes differ between panels."
-        )
+    print_with_height(
+      fdr_plot(groups[[group]], cutoff),
+      height = 10,
+      caption = paste0(
+        "True positives against the false discovery proportion at an FDR of ", cutoff, "% for ",
+        group_text[[group]], ", one panel per dataset, all contrasts of a dataset pooled. Each point is one method, the numbers of the ",
+        "table above. Up is more discoveries, left fewer false ones; right of the dashed line the method reports ",
+        "more false discoveries than its FDR of ", cutoff, "% allows. Axes differ between panels."
       )
-    }
+    )
   }
   for (metric in c("pAUC_10", "pAUC_5")) {
     cat("\n\n### ", metric, " and contrasts computed\n\n", sep = "")

@@ -1,6 +1,7 @@
 # prolfquabenchmark 0.3.23
 
-- `Benchmark_results`, Summary, tab FDR 5% of each method group: a figure of the true positives against the false discovery proportion at an FDR of 5%, one point per method and one panel per dataset, below the table.
+- `Benchmark_results`, Summary, tabs FDR 5% and FDR 10% of each method group: a figure of the true positives against the false discovery proportion at that FDR, one point per method and one panel per dataset, below the table.
+- `Benchmark_results`, Summary: **Any contrasts** compares all methods, also those of **All contrasts (impute)**; before, it held only the methods that compute some protein and contrast pairs.
 
 # prolfquabenchmark 0.3.22
 
