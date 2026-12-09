@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.23
+
+- `Benchmark_results`, Summary, tab FDR 5% of each method group: a figure of the true positives against the false discovery proportion at an FDR of 5%, one point per method and one panel per dataset, below the table.
+
 # prolfquabenchmark 0.3.22
 
 - Benchmark, missingness and calibration simulations rerun with prolfqua 1.31.0, whose `lm_impute` enters the LOD rows of a refit protein with the unknown level sqrt(tau * s) of the protein instead of the dataset's tau.

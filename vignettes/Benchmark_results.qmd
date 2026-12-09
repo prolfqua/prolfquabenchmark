@@ -195,6 +195,40 @@ fdr_table <- function(methods, cutoff) {
     dplyr::select("method", dplyr::all_of(summary_datasets)) |>
     dplyr::arrange(match(.data$method, methods))
 }
+# true positives over the FDP at the FDR cutoff, one point per method, one panel per dataset
+fdr_plot <- function(methods, cutoff) {
+  calls <- pooled |>
+    dplyr::filter(.data$model_name %in% methods) |>
+    dplyr::mutate(
+      tp = .data[[paste0("TP_FDR_", cutoff)]],
+      fp = .data[[paste0("FP_FDR_", cutoff)]],
+      fdp = 100 * .data$fp / (.data$tp + .data$fp),
+      dataset = factor(.data$dataset, levels = summary_datasets)
+    ) |>
+    dplyr::filter(.data$tp + .data$fp > 0) |>
+    dplyr::select(method = "model_name", "dataset", "tp", "fdp")
+  ggplot2::ggplot(calls, ggplot2::aes(x = fdp, y = tp, colour = method, shape = method)) +
+    ggplot2::geom_vline(xintercept = cutoff, linetype = "dashed", colour = "grey50") +
+    ggplot2::geom_point(size = 2.5) +
+    ggrepel::geom_text_repel(
+      ggplot2::aes(label = sub("^prolfqua_", "", method)),
+      colour = "grey20",
+      size = 2.5,
+      segment.colour = "grey60",
+      min.segment.length = 0,
+      max.overlaps = Inf,
+      show.legend = FALSE,
+      seed = 1
+    ) +
+    ggplot2::facet_wrap(~dataset, ncol = 3, scales = "free") +
+    ggplot2::labs(
+      x = paste0("false discovery proportion at FDR ", cutoff, "% (%)"),
+      y = paste0("true positives at FDR ", cutoff, "%")
+    ) +
+    method_style(calls$method) +
+    # every point carries its label
+    ggplot2::theme(legend.position = "none")
+}
 # one score of every method (rows) on every dataset (columns); next to each score the contrasts computed (protein and
 # contrast pairs with a p-value) the score is computed on
 summary_table <- function(metric, methods) {
@@ -244,6 +278,18 @@ for (group in names(groups)) {
         "order of the Rank tab; empty where the dataset does not provide the method's input."
       )
     )
+    if (cutoff == 5) {
+      print_with_height(
+        fdr_plot(groups[[group]], cutoff),
+        height = 8,
+        caption = paste0(
+          "True positives against the false discovery proportion at an FDR of 5% for ", group_text[[group]],
+          ", one panel per dataset, all contrasts of a dataset pooled. Each point is one method, the numbers of the ",
+          "table above. Up is more discoveries, left fewer false ones; right of the dashed line the method reports ",
+          "more false discoveries than its FDR of 5% allows. Axes differ between panels."
+        )
+      )
+    }
   }
   for (metric in c("pAUC_10", "pAUC_5")) {
     cat("\n\n### ", metric, " and contrasts computed\n\n", sep = "")
