@@ -290,3 +290,112 @@ methods:
 simulation:
   methods: [prolfqua_lm_impute, prolfqua_lm_impute_detection, prolfqua_lm_impute_detection_p0_sample, prolfqua_lm_impute_tobit, prolfqua_lm_impute_posterior, prolfqua_limpa]
   seeds: 5
+
+# Calibration (workflow/scripts/simulate_calibration.R, vignettes/Calibration_simulation.qmd): each scenario targets
+# one problem of the prolfqua 1.17.1 review and runs its methods on `n_proteins` simulated proteins, `seeds` times.
+# Methods here are facade specs of their own (`aggregate`: peptides to proteins first; `normalize`: after topN), so
+# they do not join the real-data benchmark.
+calibration:
+  n_proteins: 2000
+  seeds: 3
+  methods:
+    lm: {facade: lm}
+    lm_impute: {facade: lm_impute}
+    lm_impute_posterior: {facade: lm_impute, args: {lod_weight: posterior}}
+    lm_impute_tobit: {facade: lm_impute, args: {lod_weight: tobit}}
+    limma: {facade: limma}
+    limma_impute: {facade: limma_impute}
+    limma_voom: {facade: limma_voom}
+    deqms: {facade: deqms}
+    deqms_voom: {facade: deqms_voom}
+    rfit_impute: {facade: rfit_impute}
+    lmer_nested: {facade: lmer_nested, formula_terms: "+ (1 | peptide_Id) + (1 | sampleName)"}
+    ropeca_nested: {facade: ropeca_nested}
+    ropecaV2_nested: {facade: ropecaV2_nested}
+    medpolish_lm: {facade: lm, aggregate: medpolish}
+    topN_lm: {facade: lm, aggregate: topN}
+    topN_vsn_lm: {facade: lm, aggregate: topN, normalize: vsn}
+  scenarios:
+    paired_subject_sd1:
+      description: "S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random"
+      level: protein
+      groups: [Ctrl, A]
+      paired: true
+      subject_sd: 1
+      mcar: 0.05
+      formula: "~ group_ + subject_"
+      contrasts: {A_vs_Ctrl: "group_A - group_Ctrl"}
+      methods: [lm, lm_impute, deqms, limma]
+    paired_subject_sd2:
+      description: "S1, paired design: as above with subject SD 2"
+      level: protein
+      groups: [Ctrl, A]
+      paired: true
+      subject_sd: 2
+      mcar: 0.05
+      formula: "~ group_ + subject_"
+      contrasts: {A_vs_Ctrl: "group_A - group_Ctrl"}
+      methods: [lm, lm_impute, deqms, limma]
+    lod_2x4:
+      description: "S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity"
+      level: protein
+      groups: [Ctrl, A]
+      hetero: true
+      mnar: 0.25
+      mcar: 0.05
+      formula: "~ group_"
+      contrasts: {A_vs_Ctrl: "group_A - group_Ctrl"}
+      methods: [lm, lm_impute, lm_impute_posterior, lm_impute_tobit, limma_impute, rfit_impute]
+    lod_3x4:
+      description: "S2, LOD rescue: as above with 3 x 4 samples"
+      level: protein
+      groups: [Ctrl, A, B]
+      hetero: true
+      mnar: 0.25
+      mcar: 0.05
+      formula: "~ group_"
+      contrasts: {A_vs_Ctrl: "group_A - group_Ctrl", B_vs_Ctrl: "group_B - group_Ctrl", A_vs_B: "group_A - group_B"}
+      methods: [lm, lm_impute, lm_impute_posterior, lm_impute_tobit, limma_impute, rfit_impute]
+    nested_rho0:
+      description: "S3, S4, nested methods: peptides, 2 x 4 samples, no protein x sample effect (independent peptides)"
+      level: peptide
+      groups: [Ctrl, A]
+      rho: 0
+      formula: "~ group_"
+      contrasts: {A_vs_Ctrl: "group_A - group_Ctrl"}
+      methods: [lmer_nested, ropeca_nested, ropecaV2_nested]
+    nested_rho05:
+      description: "S3, S4, nested methods: as above, protein x sample effect with half of the residual variance"
+      level: peptide
+      groups: [Ctrl, A]
+      rho: 0.5
+      formula: "~ group_"
+      contrasts: {A_vs_Ctrl: "group_A - group_Ctrl"}
+      methods: [lmer_nested, ropeca_nested, ropecaV2_nested]
+    nested_rho08:
+      description: "S3, S4, nested methods: as above, protein x sample effect with 80% of the residual variance"
+      level: peptide
+      groups: [Ctrl, A]
+      rho: 0.8
+      formula: "~ group_"
+      contrasts: {A_vs_Ctrl: "group_A - group_Ctrl"}
+      methods: [lmer_nested, ropeca_nested, ropecaV2_nested]
+    topn:
+      description: "S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation"
+      level: peptide
+      groups: [Ctrl, A]
+      rho: 0.3
+      mnar: 0.25
+      formula: "~ group_"
+      contrasts: {A_vs_Ctrl: "group_A - group_Ctrl"}
+      methods: [medpolish_lm, topN_lm, topN_vsn_lm]
+    limma_edge:
+      description: "S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random"
+      level: protein
+      groups: [Ctrl, A]
+      mcar: 0.1
+      no_complete: true
+      zero_df_share: 0.04
+      formula: "~ group_"
+      contrasts: {A_vs_Ctrl: "group_A - group_Ctrl"}
+      methods: [limma, limma_voom, deqms_voom]

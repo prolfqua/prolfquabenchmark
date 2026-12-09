@@ -94,6 +94,7 @@ rule all:
         SCORES,
         [] if RELEASE else "inst/extdata/benchmark_scores.tsv",
         [] if RELEASE else "inst/extdata/simulation_scores.tsv",
+        [] if RELEASE else "inst/extdata/calibration_scores.tsv",
 
 
 rule prepare:
@@ -212,6 +213,24 @@ rule simulate_missingness:
         "logs/simulate_missingness.log",
     shell:
         "Rscript {input.script} {input.config} {threads} {output.scores} {output.missingness} > {log} 2>&1"
+
+
+# The scenarios of `calibration` in the config: null rejection, interval coverage and false calls on simulated data;
+# read by vignettes/Calibration_simulation.qmd next to inst/extdata/calibration_baseline.tsv (prolfqua 1.18.0)
+rule simulate_calibration:
+    input:
+        script="workflow/scripts/simulate_calibration.R",
+        common="workflow/scripts/common.R",
+        config=CONFIG_FILE,
+    output:
+        scores="inst/extdata/calibration_scores.tsv",
+    params:
+        packages=lambda w: {name: PACKAGES[name] for name in ["prolfqua", "prolfquabenchmark"]},
+    threads: 4
+    log:
+        "logs/simulate_calibration.log",
+    shell:
+        "Rscript {input.script} {input.config} {threads} {output.scores} > {log} 2>&1"
 
 
 rule timing_input:

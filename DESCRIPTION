@@ -1,7 +1,7 @@
 Package: prolfquabenchmark
 Type: Package
 Title: Benchmarking MSstats, proDA, msqrob and prolfqua
-Version: 0.3.15
+Version: 0.3.16
 Authors@R: c(person("Witold", "Wolski",
         email = c("wew@fgcz.ethz.ch", "wewolski@gmail.com"),
         role = c("aut", "cre"),
@@ -58,7 +58,8 @@ Suggests:
     roxygen2,
     SummarizedExperiment,
     testthat (>= 3.0.0),
-    vsn
+    vsn,
+    withr
 Remotes:
     fgcz/prolfqua@main,
     prolfqua/prolfquapp,

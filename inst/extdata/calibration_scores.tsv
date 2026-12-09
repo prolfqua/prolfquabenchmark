@@ -1,0 +1,439 @@
+scenario	description	seed	method	stratum	n	n_tested	n_null	null_p05	null_p01	n_ci	ci_covered	calls	false_calls	prolfqua
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	1	lm	complete	1344	1344	1070	60	14	1344	1270	280	14	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	1	lm	partly missing	656	646	522	30	7	646	610	121	7	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	1	lm_impute	complete	1344	1344	1070	58	13	1344	1272	281	14	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	1	lm_impute	partly missing	656	656	530	70	29	656	569	145	30	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	1	deqms	complete	1344	1344	1070	50	11	1344	1279	278	11	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	1	deqms	partly missing	656	646	522	26	3	646	613	114	3	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	1	limma	complete	1344	1344	1070	60	14	1344	1270	280	14	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	1	limma	partly missing	656	656	530	29	6	656	621	120	6	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	1	lm	complete	1325	1325	1063	62	10	1325	1251	258	9	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	1	lm	partly missing	675	663	528	35	7	663	618	126	7	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	1	lm_impute	complete	1325	1325	1063	61	11	1325	1252	265	13	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	1	lm_impute	partly missing	675	675	537	80	48	675	565	170	48	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	1	deqms	complete	1325	1325	1063	65	13	1325	1242	267	13	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	1	deqms	partly missing	675	663	528	25	2	663	632	120	2	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	1	limma	complete	1325	1325	1063	62	10	1325	1251	258	9	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	1	limma	partly missing	675	675	537	31	4	675	636	125	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm	partly missing	1104	1043	854	48	8	1043	980	125	7	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm	empty group, 1 observed	106	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm	complete	568	568	460	21	4	568	541	105	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm	empty group, 2 observed	58	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm	empty group, 3 observed	18	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm	both groups empty	132	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm	empty group, 4 observed	14	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute	partly missing	1104	1104	907	67	16	1104	1014	128	10	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute	empty group, 1 observed	106	106	74	6	1	106	74	1	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute	complete	568	568	460	20	4	568	542	107	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute	empty group, 2 observed	58	58	38	15	6	58	38	9	5	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute	empty group, 3 observed	18	18	10	9	5	18	7	11	5	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute	both groups empty	132	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute	empty group, 4 observed	14	14	2	2	2	14	3	13	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_posterior	partly missing	1104	1104	907	64	15	1104	1022	137	12	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_posterior	empty group, 1 observed	106	106	74	3	0	106	72	1	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_posterior	complete	568	568	460	20	4	568	542	107	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_posterior	empty group, 2 observed	58	58	38	15	9	58	31	10	6	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_posterior	empty group, 3 observed	18	18	10	9	7	18	9	14	7	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_posterior	both groups empty	132	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_posterior	empty group, 4 observed	14	14	2	2	2	14	3	13	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_tobit	partly missing	1104	1104	907	50	14	1104	1038	124	11	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_tobit	empty group, 1 observed	106	106	74	1	0	106	76	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_tobit	complete	568	568	460	16	3	568	550	103	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_tobit	empty group, 2 observed	58	58	38	13	5	58	35	6	3	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_tobit	empty group, 3 observed	18	18	10	9	6	18	9	10	5	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_tobit	both groups empty	132	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	lm_impute_tobit	empty group, 4 observed	14	14	2	2	2	14	3	13	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	limma_impute	partly missing	1104	1104	907	59	13	1104	1027	125	9	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	limma_impute	empty group, 1 observed	106	106	74	6	1	106	74	1	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	limma_impute	complete	568	568	460	21	4	568	541	105	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	limma_impute	empty group, 2 observed	58	58	38	15	6	58	38	8	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	limma_impute	empty group, 3 observed	18	18	10	9	5	18	7	11	5	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	limma_impute	both groups empty	132	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	limma_impute	empty group, 4 observed	14	14	2	2	2	14	3	13	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	rfit_impute	partly missing	1104	1104	907	12	2	1104	1065	76	1	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	rfit_impute	empty group, 1 observed	106	106	74	0	0	106	74	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	rfit_impute	complete	568	568	460	7	2	568	560	87	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	rfit_impute	empty group, 2 observed	58	58	38	1	0	58	38	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	rfit_impute	empty group, 3 observed	18	18	10	8	4	18	9	9	3	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	rfit_impute	both groups empty	132	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	1	rfit_impute	empty group, 4 observed	14	14	2	2	2	14	3	13	2	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm	partly missing	3381	3246	2807	154	25	3246	3059	309	9	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm	complete	1656	1656	1465	64	15	1656	1581	195	7	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm	empty group, 1 observed	364	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm	both groups empty	369	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm	empty group, 3 observed	66	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm	empty group, 2 observed	146	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm	empty group, 4 observed	18	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute	partly missing	3381	3381	2934	169	30	3381	3169	322	13	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute	complete	1656	1656	1465	62	14	1656	1583	195	7	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute	empty group, 1 observed	364	364	315	36	12	364	293	9	6	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute	both groups empty	369	120	105	0	0	120	105	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute	empty group, 3 observed	66	66	40	33	19	66	27	30	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute	empty group, 2 observed	146	146	117	50	17	146	88	11	3	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute	empty group, 4 observed	18	18	9	9	8	18	4	13	4	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_posterior	partly missing	3381	3381	2934	164	24	3381	3180	330	14	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_posterior	complete	1656	1656	1465	62	15	1656	1583	196	7	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_posterior	empty group, 1 observed	364	364	315	68	31	364	272	30	23	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_posterior	both groups empty	369	120	105	0	0	120	105	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_posterior	empty group, 3 observed	66	66	40	35	27	66	22	36	15	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_posterior	empty group, 2 observed	146	146	117	65	38	146	72	36	21	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_posterior	empty group, 4 observed	18	18	9	9	9	18	2	16	7	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_tobit	partly missing	3381	3381	2934	128	21	3381	3226	311	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_tobit	complete	1656	1656	1465	46	7	1656	1604	190	3	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_tobit	empty group, 1 observed	364	364	315	84	36	364	256	25	20	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_tobit	both groups empty	369	120	105	0	0	120	105	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_tobit	empty group, 3 observed	66	66	40	32	22	66	25	30	11	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_tobit	empty group, 2 observed	146	146	117	62	32	146	77	27	14	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	lm_impute_tobit	empty group, 4 observed	18	18	9	9	9	18	2	14	5	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	limma_impute	partly missing	3381	3381	2934	166	28	3381	3175	318	12	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	limma_impute	complete	1656	1656	1465	62	14	1656	1583	195	7	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	limma_impute	empty group, 1 observed	364	364	315	36	12	364	293	9	6	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	limma_impute	both groups empty	369	120	105	0	0	120	105	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	limma_impute	empty group, 3 observed	66	66	40	33	19	66	27	28	7	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	limma_impute	empty group, 2 observed	146	146	117	50	17	146	88	11	3	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	limma_impute	empty group, 4 observed	18	18	9	9	8	18	4	13	4	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	rfit_impute	partly missing	3381	3381	2934	95	19	3381	3241	268	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	rfit_impute	complete	1656	1656	1465	33	6	1656	1616	184	4	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	rfit_impute	empty group, 1 observed	364	364	315	0	0	364	315	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	rfit_impute	both groups empty	369	120	105	0	0	120	105	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	rfit_impute	empty group, 3 observed	66	66	40	31	25	66	27	33	11	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	rfit_impute	empty group, 2 observed	146	146	117	10	5	146	113	7	3	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	1	rfit_impute	empty group, 4 observed	18	18	9	9	9	18	5	14	5	1.18.0
+nested_rho0	S3, S4, nested methods: peptides, 2 x 4 samples, no protein x sample effect (independent peptides)	1	lmer_nested	complete	2000	2000	1600	68	15	2000	1915	415	15	1.18.0
+nested_rho0	S3, S4, nested methods: peptides, 2 x 4 samples, no protein x sample effect (independent peptides)	1	ropeca_nested	complete	2000	2000	1600	26	2	2000	1999	402	2	1.18.0
+nested_rho0	S3, S4, nested methods: peptides, 2 x 4 samples, no protein x sample effect (independent peptides)	1	ropecaV2_nested	complete	2000	2000	1600	92	19	2000	1885	421	21	1.18.0
+nested_rho05	S3, S4, nested methods: as above, protein x sample effect with half of the residual variance	1	lmer_nested	complete	2000	2000	1600	143	55	2000	1837	428	56	1.18.0
+nested_rho05	S3, S4, nested methods: as above, protein x sample effect with half of the residual variance	1	ropeca_nested	complete	2000	2000	1600	125	52	2000	1990	435	55	1.18.0
+nested_rho05	S3, S4, nested methods: as above, protein x sample effect with half of the residual variance	1	ropecaV2_nested	complete	2000	2000	1600	90	20	2000	1898	415	20	1.18.0
+nested_rho08	S3, S4, nested methods: as above, protein x sample effect with 80% of the residual variance	1	lmer_nested	complete	2000	2000	1600	143	63	2000	1819	197	43	1.18.0
+nested_rho08	S3, S4, nested methods: as above, protein x sample effect with 80% of the residual variance	1	ropeca_nested	complete	2000	2000	1600	191	100	2000	1971	339	93	1.18.0
+nested_rho08	S3, S4, nested methods: as above, protein x sample effect with 80% of the residual variance	1	ropecaV2_nested	complete	2000	2000	1600	85	15	2000	1894	168	7	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	medpolish_lm	partly missing	1393	1381	1112	58	9	1381	1299	248	9	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	medpolish_lm	complete	506	506	408	26	5	506	469	103	5	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	medpolish_lm	empty group, 2 observed	15	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	medpolish_lm	empty group, 4 observed	5	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	medpolish_lm	empty group, 1 observed	27	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	medpolish_lm	both groups empty	42	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	medpolish_lm	empty group, 3 observed	5	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	medpolish_lm	empty group, 6 observed	3	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	medpolish_lm	empty group, 5 observed	4	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_lm	partly missing	1393	1380	1112	70	16	1380	1281	231	16	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_lm	complete	506	506	408	14	0	506	490	97	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_lm	empty group, 2 observed	15	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_lm	empty group, 4 observed	5	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_lm	empty group, 1 observed	27	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_lm	both groups empty	42	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_lm	empty group, 3 observed	5	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_lm	empty group, 6 observed	3	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_lm	empty group, 5 observed	4	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_vsn_lm	partly missing	1393	1381	1112	70	14	1381	1260	216	13	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_vsn_lm	complete	506	506	408	28	6	506	466	101	4	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_vsn_lm	empty group, 2 observed	15	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_vsn_lm	empty group, 4 observed	5	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_vsn_lm	empty group, 1 observed	27	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_vsn_lm	both groups empty	42	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_vsn_lm	empty group, 3 observed	5	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_vsn_lm	empty group, 6 observed	3	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	1	topN_vsn_lm	empty group, 5 observed	4	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	1	limma	partly missing	1999	1999	1600	76	17	1999	1915	330	12	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	1	limma	empty group, 3 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	1	limma_voom	partly missing	1999	1999	1600	58	12	1999	1928	299	9	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	1	limma_voom	empty group, 3 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	1	deqms_voom	partly missing	1999	1919	1600	49	9	1919	1866	298	6	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	1	deqms_voom	empty group, 3 observed	1	0	0	0	0	0	0	0	0	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	2	lm	complete	1327	1327	1057	55	8	1327	1254	274	8	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	2	lm	partly missing	673	669	540	28	2	669	630	115	2	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	2	lm_impute	complete	1327	1327	1057	54	8	1327	1255	278	11	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	2	lm_impute	partly missing	673	673	543	66	38	673	589	154	39	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	2	deqms	complete	1327	1327	1057	59	12	1327	1254	277	11	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	2	deqms	partly missing	673	669	540	27	4	669	636	114	4	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	2	limma	complete	1327	1327	1057	55	8	1327	1254	274	8	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	2	limma	partly missing	673	673	543	26	2	673	638	116	2	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	2	lm	partly missing	667	656	535	262	165	656	338	313	216	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	2	lm	complete	1333	1333	1057	593	427	1333	575	757	528	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	2	lm_impute	partly missing	667	667	543	301	206	667	307	362	263	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	2	lm_impute	complete	1333	1333	1057	591	425	1333	578	763	532	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	2	deqms	partly missing	667	656	535	243	150	656	361	290	196	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	2	deqms	complete	1333	1333	1057	617	445	1333	548	770	540	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	2	limma	partly missing	667	666	542	40	6	666	616	125	6	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	2	limma	complete	1333	1333	1057	80	18	1333	1238	293	20	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm	partly missing	1111	1049	843	56	17	1049	985	161	14	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm	empty group, 3 observed	23	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm	complete	569	569	455	14	2	569	548	114	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm	empty group, 2 observed	42	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm	empty group, 4 observed	5	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm	both groups empty	131	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm	empty group, 1 observed	119	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute	partly missing	1111	1111	895	64	21	1111	1027	167	16	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute	empty group, 3 observed	23	23	10	7	4	23	13	15	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute	complete	569	569	455	13	2	569	549	114	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute	empty group, 2 observed	42	42	31	10	4	42	29	5	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute	empty group, 4 observed	5	5	1	1	1	5	0	5	1	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute	both groups empty	131	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute	empty group, 1 observed	119	119	104	9	2	119	102	3	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_posterior	partly missing	1111	1111	895	69	22	1111	1031	168	14	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_posterior	empty group, 3 observed	23	23	10	8	5	23	12	16	5	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_posterior	complete	569	569	455	14	2	569	548	114	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_posterior	empty group, 2 observed	42	42	31	10	4	42	29	5	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_posterior	empty group, 4 observed	5	5	1	1	1	5	0	4	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_posterior	both groups empty	131	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_posterior	empty group, 1 observed	119	119	104	6	1	119	99	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_tobit	partly missing	1111	1111	895	56	18	1111	1040	156	14	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_tobit	empty group, 3 observed	23	23	10	8	3	23	12	14	3	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_tobit	complete	569	569	455	9	1	569	555	111	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_tobit	empty group, 2 observed	42	42	31	9	4	42	30	5	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_tobit	empty group, 4 observed	5	5	1	1	0	5	0	4	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_tobit	both groups empty	131	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	lm_impute_tobit	empty group, 1 observed	119	119	104	2	0	119	104	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	limma_impute	partly missing	1111	1111	895	62	19	1111	1039	160	13	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	limma_impute	empty group, 3 observed	23	23	10	7	4	23	13	15	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	limma_impute	complete	569	569	455	14	2	569	548	114	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	limma_impute	empty group, 2 observed	42	42	31	10	4	42	29	5	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	limma_impute	empty group, 4 observed	5	5	1	1	1	5	0	5	1	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	limma_impute	both groups empty	131	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	limma_impute	empty group, 1 observed	119	119	104	9	2	119	102	3	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	rfit_impute	partly missing	1111	1111	895	20	1	1111	1063	89	1	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	rfit_impute	empty group, 3 observed	23	23	10	7	5	23	14	14	5	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	rfit_impute	complete	569	569	455	8	0	569	560	96	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	rfit_impute	empty group, 2 observed	42	42	31	1	0	42	31	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	rfit_impute	empty group, 4 observed	5	5	1	1	1	5	0	4	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	rfit_impute	both groups empty	131	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	2	rfit_impute	empty group, 1 observed	119	119	104	0	0	119	104	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm	empty group, 2 observed	189	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm	partly missing	3397	3287	2868	141	33	3287	3126	323	18	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm	complete	1599	1599	1411	63	17	1599	1527	194	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm	empty group, 3 observed	62	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm	empty group, 1 observed	332	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm	both groups empty	400	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm	empty group, 4 observed	21	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute	empty group, 2 observed	189	189	142	61	21	189	123	31	11	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute	partly missing	3397	3397	2973	172	47	3397	3204	330	24	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute	complete	1599	1599	1411	65	16	1599	1526	194	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute	empty group, 3 observed	62	62	36	30	20	62	25	31	14	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute	empty group, 1 observed	332	332	285	26	5	332	276	2	1	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute	both groups empty	400	124	109	0	0	124	109	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute	empty group, 4 observed	21	21	14	14	12	21	4	15	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_posterior	empty group, 2 observed	189	189	142	77	48	189	97	64	32	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_posterior	partly missing	3397	3397	2973	171	45	3397	3207	338	26	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_posterior	complete	1599	1599	1411	64	16	1599	1527	194	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_posterior	empty group, 3 observed	62	62	36	33	22	62	21	31	14	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_posterior	empty group, 1 observed	332	332	285	62	31	332	239	22	15	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_posterior	both groups empty	400	124	109	0	0	124	109	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_posterior	empty group, 4 observed	21	21	14	13	11	21	4	15	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_tobit	empty group, 2 observed	189	189	142	73	38	189	106	51	23	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_tobit	partly missing	3397	3397	2973	141	35	3397	3229	329	21	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_tobit	complete	1599	1599	1411	50	10	1599	1542	192	6	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_tobit	empty group, 3 observed	62	62	36	28	18	62	28	28	11	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_tobit	empty group, 1 observed	332	332	285	70	35	332	231	24	16	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_tobit	both groups empty	400	124	109	0	0	124	109	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	lm_impute_tobit	empty group, 4 observed	21	21	14	13	11	21	4	15	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	limma_impute	empty group, 2 observed	189	189	142	61	20	189	123	31	11	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	limma_impute	partly missing	3397	3397	2973	174	50	3397	3203	331	24	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	limma_impute	complete	1599	1599	1411	65	16	1599	1526	194	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	limma_impute	empty group, 3 observed	62	62	36	30	20	62	25	31	14	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	limma_impute	empty group, 1 observed	332	332	285	27	5	332	275	2	1	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	limma_impute	both groups empty	400	124	109	0	0	124	109	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	limma_impute	empty group, 4 observed	21	21	14	14	12	21	4	15	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	rfit_impute	empty group, 2 observed	189	189	142	11	3	189	139	9	2	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	rfit_impute	partly missing	3397	3397	2973	92	27	3397	3274	299	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	rfit_impute	complete	1599	1599	1411	41	8	1599	1554	183	4	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	rfit_impute	empty group, 3 observed	62	62	36	30	23	62	24	36	15	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	rfit_impute	empty group, 1 observed	332	332	285	0	0	332	285	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	rfit_impute	both groups empty	400	124	109	0	0	124	109	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	2	rfit_impute	empty group, 4 observed	21	21	14	14	14	21	3	18	11	1.18.0
+nested_rho0	S3, S4, nested methods: peptides, 2 x 4 samples, no protein x sample effect (independent peptides)	2	lmer_nested	complete	2000	2000	1600	56	18	2000	1934	418	18	1.18.0
+nested_rho0	S3, S4, nested methods: peptides, 2 x 4 samples, no protein x sample effect (independent peptides)	2	ropeca_nested	complete	2000	2000	1600	20	4	2000	2000	403	4	1.18.0
+nested_rho0	S3, S4, nested methods: peptides, 2 x 4 samples, no protein x sample effect (independent peptides)	2	ropecaV2_nested	complete	2000	2000	1600	84	20	2000	1900	422	22	1.18.0
+nested_rho05	S3, S4, nested methods: as above, protein x sample effect with half of the residual variance	2	lmer_nested	complete	2000	2000	1600	133	48	2000	1825	425	52	1.18.0
+nested_rho05	S3, S4, nested methods: as above, protein x sample effect with half of the residual variance	2	ropeca_nested	complete	2000	2000	1600	124	43	2000	1988	430	46	1.18.0
+nested_rho05	S3, S4, nested methods: as above, protein x sample effect with half of the residual variance	2	ropecaV2_nested	complete	2000	2000	1600	89	17	2000	1891	416	19	1.18.0
+nested_rho08	S3, S4, nested methods: as above, protein x sample effect with 80% of the residual variance	2	lmer_nested	complete	2000	2000	1600	137	69	2000	1828	238	56	1.18.0
+nested_rho08	S3, S4, nested methods: as above, protein x sample effect with 80% of the residual variance	2	ropeca_nested	complete	2000	2000	1600	184	81	2000	1963	325	74	1.18.0
+nested_rho08	S3, S4, nested methods: as above, protein x sample effect with 80% of the residual variance	2	ropecaV2_nested	complete	2000	2000	1600	79	14	2000	1900	170	6	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	medpolish_lm	partly missing	1414	1402	1114	51	12	1402	1336	270	9	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	medpolish_lm	complete	483	483	404	22	7	483	458	83	4	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	medpolish_lm	empty group, 2 observed	19	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	medpolish_lm	empty group, 1 observed	32	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	medpolish_lm	empty group, 9 observed	1	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	medpolish_lm	both groups empty	32	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	medpolish_lm	empty group, 3 observed	8	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	medpolish_lm	empty group, 7 observed	1	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	medpolish_lm	empty group, 4 observed	4	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	medpolish_lm	empty group, 5 observed	6	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_lm	partly missing	1414	1403	1115	62	15	1403	1312	240	11	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_lm	complete	483	483	404	14	2	483	466	80	2	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_lm	empty group, 2 observed	19	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_lm	empty group, 1 observed	32	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_lm	empty group, 9 observed	1	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_lm	both groups empty	32	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_lm	empty group, 3 observed	8	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_lm	empty group, 7 observed	1	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_lm	empty group, 4 observed	4	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_lm	empty group, 5 observed	6	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_vsn_lm	partly missing	1414	1404	1116	59	13	1404	1294	232	13	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_vsn_lm	complete	483	483	404	25	5	483	449	82	4	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_vsn_lm	empty group, 2 observed	19	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_vsn_lm	empty group, 1 observed	32	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_vsn_lm	empty group, 9 observed	1	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_vsn_lm	both groups empty	32	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_vsn_lm	empty group, 3 observed	8	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_vsn_lm	empty group, 7 observed	1	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_vsn_lm	empty group, 4 observed	4	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	2	topN_vsn_lm	empty group, 5 observed	6	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	2	limma	partly missing	1997	1997	1597	75	11	1997	1901	318	8	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	2	limma	empty group, 4 observed	2	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	2	limma	empty group, 3 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	2	limma_voom	partly missing	1997	1997	1597	58	10	1997	1918	284	10	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	2	limma_voom	empty group, 4 observed	2	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	2	limma_voom	empty group, 3 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	2	deqms_voom	partly missing	1997	1917	1597	61	9	1917	1839	297	6	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	2	deqms_voom	empty group, 4 observed	2	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	2	deqms_voom	empty group, 3 observed	1	0	0	0	0	0	0	0	0	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	3	lm	partly missing	674	671	536	129	57	671	512	179	69	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	3	lm	complete	1326	1326	1061	326	150	1326	912	439	198	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	3	lm_impute	partly missing	674	674	539	162	83	674	471	209	100	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	3	lm_impute	complete	1326	1326	1061	325	156	1326	915	444	202	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	3	deqms	partly missing	674	671	536	129	51	671	512	177	67	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	3	deqms	complete	1326	1326	1061	366	193	1326	866	487	243	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	3	limma	partly missing	674	674	539	31	6	674	640	126	6	1.18.0
+paired_subject_sd1	S1, paired design: 2 x 4 samples paired by subject, subject SD 1, 5% of the values lost at random	3	limma	complete	1326	1326	1061	56	10	1326	1258	269	10	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	3	lm	partly missing	669	660	532	258	171	660	354	324	217	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	3	lm	complete	1331	1331	1063	543	401	1331	637	706	482	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	3	lm_impute	partly missing	669	669	537	289	208	669	318	366	256	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	3	lm_impute	complete	1331	1331	1063	545	401	1331	636	708	483	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	3	deqms	partly missing	669	660	532	242	162	660	369	308	206	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	3	deqms	complete	1331	1331	1063	575	420	1331	599	730	500	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	3	limma	partly missing	669	669	537	27	5	669	633	118	5	1.18.0
+paired_subject_sd2	S1, paired design: as above with subject SD 2	3	limma	complete	1331	1331	1063	65	18	1331	1246	279	17	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm	empty group, 3 observed	27	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm	partly missing	1159	1103	883	52	7	1103	1035	165	3	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm	complete	506	506	410	22	13	506	480	101	11	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm	empty group, 1 observed	116	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm	both groups empty	129	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm	empty group, 4 observed	9	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm	empty group, 2 observed	54	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute	empty group, 3 observed	27	27	12	10	7	27	12	16	6	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute	partly missing	1159	1159	934	68	14	1159	1073	175	9	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute	complete	506	506	410	23	13	506	479	105	12	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute	empty group, 1 observed	116	116	95	7	4	116	98	8	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute	both groups empty	129	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute	empty group, 4 observed	9	9	7	7	6	9	0	8	6	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute	empty group, 2 observed	54	54	41	21	10	54	30	17	10	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_posterior	empty group, 3 observed	27	27	12	10	8	27	13	19	8	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_posterior	partly missing	1159	1159	934	63	9	1159	1078	172	7	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_posterior	complete	506	506	410	22	13	506	480	104	12	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_posterior	empty group, 1 observed	116	116	95	4	2	116	92	3	2	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_posterior	both groups empty	129	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_posterior	empty group, 4 observed	9	9	7	7	6	9	0	8	6	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_posterior	empty group, 2 observed	54	54	41	22	11	54	28	17	11	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_tobit	empty group, 3 observed	27	27	12	8	6	27	15	13	5	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_tobit	partly missing	1159	1159	934	36	6	1159	1113	142	6	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_tobit	complete	506	506	410	20	8	506	483	94	5	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_tobit	empty group, 1 observed	116	116	95	4	2	116	93	1	1	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_tobit	both groups empty	129	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_tobit	empty group, 4 observed	9	9	7	7	6	9	0	8	6	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	lm_impute_tobit	empty group, 2 observed	54	54	41	16	8	54	34	9	5	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	limma_impute	empty group, 3 observed	27	27	12	10	7	27	12	16	6	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	limma_impute	partly missing	1159	1159	934	61	10	1159	1081	170	6	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	limma_impute	complete	506	506	410	22	13	506	480	104	12	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	limma_impute	empty group, 1 observed	116	116	95	7	4	116	98	8	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	limma_impute	both groups empty	129	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	limma_impute	empty group, 4 observed	9	9	7	7	6	9	0	8	6	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	limma_impute	empty group, 2 observed	54	54	41	21	10	54	30	17	10	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	rfit_impute	empty group, 3 observed	27	27	12	10	7	27	13	14	4	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	rfit_impute	partly missing	1159	1159	934	18	2	1159	1120	122	1	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	rfit_impute	complete	506	506	410	11	1	506	494	85	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	rfit_impute	empty group, 1 observed	116	116	95	0	0	116	95	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	rfit_impute	both groups empty	129	0	0	0	0	0	0	0	0	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	rfit_impute	empty group, 4 observed	9	9	7	7	6	9	0	8	6	1.18.0
+lod_2x4	S2, LOD rescue: 2 x 4 samples, a quarter of the values censored at low intensity plus 5% at random, residual sd rising up to 3x at low intensity	3	rfit_impute	empty group, 2 observed	54	54	41	2	0	54	40	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm	partly missing	3327	3198	2753	150	36	3198	3024	308	14	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm	complete	1677	1677	1499	58	14	1677	1612	179	9	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm	empty group, 2 observed	142	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm	empty group, 1 observed	367	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm	both groups empty	416	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm	empty group, 4 observed	16	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm	empty group, 3 observed	55	0	0	0	0	0	0	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute	partly missing	3327	3327	2876	164	43	3327	3128	316	15	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute	complete	1677	1677	1499	57	13	1677	1613	179	9	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute	empty group, 2 observed	142	142	111	33	10	142	103	13	5	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute	empty group, 1 observed	367	367	311	27	10	367	307	6	4	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute	both groups empty	416	107	85	0	0	107	85	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute	empty group, 4 observed	16	16	7	7	7	16	4	11	3	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute	empty group, 3 observed	55	55	32	26	13	55	23	25	6	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_posterior	partly missing	3327	3327	2876	173	39	3327	3126	323	13	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_posterior	complete	1677	1677	1499	57	13	1677	1613	180	10	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_posterior	empty group, 2 observed	142	142	111	55	28	142	74	31	16	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_posterior	empty group, 1 observed	367	367	311	65	29	367	272	21	11	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_posterior	both groups empty	416	107	85	0	0	107	85	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_posterior	empty group, 4 observed	16	16	7	7	7	16	4	14	6	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_posterior	empty group, 3 observed	55	55	32	26	18	55	23	32	13	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_tobit	partly missing	3327	3327	2876	144	31	3327	3160	305	10	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_tobit	complete	1677	1677	1499	44	13	1677	1628	178	8	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_tobit	empty group, 2 observed	142	142	111	55	22	142	77	26	14	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_tobit	empty group, 1 observed	367	367	311	78	32	367	261	22	12	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_tobit	both groups empty	416	107	85	0	0	107	85	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_tobit	empty group, 4 observed	16	16	7	7	7	16	5	13	5	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	lm_impute_tobit	empty group, 3 observed	55	55	32	26	16	55	27	28	11	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	limma_impute	partly missing	3327	3327	2876	164	39	3327	3136	311	13	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	limma_impute	complete	1677	1677	1499	57	13	1677	1613	179	9	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	limma_impute	empty group, 2 observed	142	142	111	33	10	142	103	12	4	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	limma_impute	empty group, 1 observed	367	367	311	28	10	367	306	6	4	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	limma_impute	both groups empty	416	107	85	0	0	107	85	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	limma_impute	empty group, 4 observed	16	16	7	7	7	16	4	11	3	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	limma_impute	empty group, 3 observed	55	55	32	26	13	55	23	25	6	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	rfit_impute	partly missing	3327	3327	2876	101	22	3327	3182	247	6	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	rfit_impute	complete	1677	1677	1499	39	3	1677	1632	163	1	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	rfit_impute	empty group, 2 observed	142	142	111	8	3	142	111	4	2	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	rfit_impute	empty group, 1 observed	367	367	311	0	0	367	311	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	rfit_impute	both groups empty	416	107	85	0	0	107	85	0	0	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	rfit_impute	empty group, 4 observed	16	16	7	7	7	16	3	13	4	1.18.0
+lod_3x4	S2, LOD rescue: as above with 3 x 4 samples	3	rfit_impute	empty group, 3 observed	55	55	32	19	12	55	35	25	6	1.18.0
+nested_rho0	S3, S4, nested methods: peptides, 2 x 4 samples, no protein x sample effect (independent peptides)	3	lmer_nested	complete	2000	2000	1600	54	7	2000	1934	407	8	1.18.0
+nested_rho0	S3, S4, nested methods: peptides, 2 x 4 samples, no protein x sample effect (independent peptides)	3	ropeca_nested	complete	2000	2000	1600	19	4	2000	2000	404	4	1.18.0
+nested_rho0	S3, S4, nested methods: peptides, 2 x 4 samples, no protein x sample effect (independent peptides)	3	ropecaV2_nested	complete	2000	2000	1600	81	12	2000	1904	413	13	1.18.0
+nested_rho05	S3, S4, nested methods: as above, protein x sample effect with half of the residual variance	3	lmer_nested	complete	2000	2000	1600	139	56	2000	1823	429	58	1.18.0
+nested_rho05	S3, S4, nested methods: as above, protein x sample effect with half of the residual variance	3	ropeca_nested	complete	2000	2000	1600	124	51	2000	1991	425	53	1.18.0
+nested_rho05	S3, S4, nested methods: as above, protein x sample effect with half of the residual variance	3	ropecaV2_nested	complete	2000	2000	1600	90	14	2000	1893	411	15	1.18.0
+nested_rho08	S3, S4, nested methods: as above, protein x sample effect with 80% of the residual variance	3	lmer_nested	complete	2000	2000	1600	120	50	2000	1838	208	39	1.18.0
+nested_rho08	S3, S4, nested methods: as above, protein x sample effect with 80% of the residual variance	3	ropeca_nested	complete	2000	2000	1600	186	73	2000	1970	306	67	1.18.0
+nested_rho08	S3, S4, nested methods: as above, protein x sample effect with 80% of the residual variance	3	ropecaV2_nested	complete	2000	2000	1600	80	16	2000	1896	185	13	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	medpolish_lm	complete	449	449	360	19	5	449	425	94	5	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	medpolish_lm	partly missing	1446	1433	1155	46	8	1433	1373	266	8	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	medpolish_lm	empty group, 2 observed	17	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	medpolish_lm	empty group, 1 observed	33	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	medpolish_lm	both groups empty	42	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	medpolish_lm	empty group, 4 observed	3	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	medpolish_lm	empty group, 3 observed	6	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	medpolish_lm	empty group, 5 observed	3	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	medpolish_lm	empty group, 7 observed	1	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_lm	complete	449	449	360	8	2	449	437	90	1	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_lm	partly missing	1446	1433	1155	59	11	1433	1341	254	10	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_lm	empty group, 2 observed	17	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_lm	empty group, 1 observed	33	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_lm	both groups empty	42	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_lm	empty group, 4 observed	3	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_lm	empty group, 3 observed	6	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_lm	empty group, 5 observed	3	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_lm	empty group, 7 observed	1	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_vsn_lm	complete	449	449	360	18	5	449	416	93	4	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_vsn_lm	partly missing	1446	1433	1155	50	8	1433	1343	231	8	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_vsn_lm	empty group, 2 observed	17	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_vsn_lm	empty group, 1 observed	33	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_vsn_lm	both groups empty	42	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_vsn_lm	empty group, 4 observed	3	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_vsn_lm	empty group, 3 observed	6	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_vsn_lm	empty group, 5 observed	3	0	0	0	0	0	0	0	0	1.18.0
+topn	S14, topN: peptides, 2 x 4 samples, a quarter of the values censored at low intensity; topN and median polish aggregation	3	topN_vsn_lm	empty group, 7 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	3	limma	partly missing	1997	1997	1598	101	21	1997	1877	341	18	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	3	limma	empty group, 2 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	3	limma	empty group, 4 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	3	limma	empty group, 3 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	3	limma_voom	partly missing	1997	1997	1598	72	15	1997	1911	254	6	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	3	limma_voom	empty group, 2 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	3	limma_voom	empty group, 4 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	3	limma_voom	empty group, 3 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	3	deqms_voom	partly missing	1997	1916	1597	66	13	1916	1836	280	9	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	3	deqms_voom	empty group, 2 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	3	deqms_voom	empty group, 4 observed	1	0	0	0	0	0	0	0	0	1.18.0
+limma_edge	S9, S10, limma: no protein complete, 4% of the proteins with one value per group (no residual df), 10% lost at random	3	deqms_voom	empty group, 3 observed	1	0	0	0	0	0	0	0	0	1.18.0

@@ -1,0 +1,86 @@
+---
+title: "Calibration on simulated data"
+author: "Witold E. Wolski"
+date: today
+format:
+  fgczQuartoTemplate-html: default
+vignette: >
+  %\VignetteIndexEntry{Calibration on simulated data}
+  %\VignetteEngine{quarto::format}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, fig.width = 9, fig.height = 4)
+```
+
+```{r read}
+# The tables of the installed package: `make install` after the pipeline rule simulate_calibration
+extdata <- function(name) {
+  utils::read.delim(system.file("extdata", name, package = "prolfquabenchmark", mustWork = TRUE),
+    stringsAsFactors = FALSE)
+}
+current <- extdata("calibration_scores.tsv")
+baseline <- extdata("calibration_baseline.tsv")
+runs <- if (identical(unique(current$prolfqua), unique(baseline$prolfqua))) current else rbind(baseline, current)
+runs$version <- factor(paste("prolfqua", runs$prolfqua), levels = unique(paste("prolfqua", runs$prolfqua)))
+scenarios <- unique(runs[c("scenario", "description")])
+runs$scenario <- factor(runs$scenario, levels = scenarios$scenario)
+n_seeds <- length(unique(runs$seed))
+
+calibration <- function(x, by) {
+  dplyr::summarise(
+    x,
+    nulls = sum(.data$n_null),
+    `p < 0.05` = sum(.data$null_p05) / sum(.data$n_null),
+    `p < 0.01` = sum(.data$null_p01) / sum(.data$n_null),
+    coverage = sum(.data$ci_covered) / sum(.data$n_ci),
+    calls = sum(.data$calls),
+    FDP = sum(.data$false_calls) / max(sum(.data$calls), 1),
+    .by = dplyr::all_of(by)
+  )
+}
+percent <- function(x) dplyr::mutate(x, dplyr::across(c("p < 0.05", "p < 0.01", "coverage", "FDP"), \(v) round(100 * v, 1)))
+```
+
+Each of the `r nrow(scenarios)` scenarios simulates one problem that the review of prolfqua 1.17.1 found and runs the methods it concerns on simulated data with known fold changes, `r n_seeds` simulations per scenario. A method is calibrated when, among the true nulls, about 5% reach p < 0.05 and 1% p < 0.01, its 95% intervals cover the true fold change about 95% of the time, and at most about 5% of its calls at FDR < 0.05 are false. Versions: `r paste(levels(runs$version), collapse = ", ")`; `r levels(runs$version)[1]` is the version before the fixes.
+
+# Summary
+
+Rates in percent over all simulations, contrasts and strata.
+
+```{r summary}
+summary_table <- calibration(runs, c("scenario", "method", "version")) |> percent()
+knitr::kable(summary_table[order(summary_table$scenario, summary_table$method, summary_table$version), ], row.names = FALSE)
+```
+
+```{r summary-plot, fig.height = 6}
+ggplot2::ggplot(summary_table, ggplot2::aes(x = .data$`p < 0.05`, y = .data$method, colour = .data$version)) +
+  ggplot2::geom_vline(xintercept = 5, linetype = "dashed") +
+  ggplot2::geom_point(size = 2.5, position = ggplot2::position_dodge(width = 0.5)) +
+  ggplot2::facet_wrap(~scenario, scales = "free_y", ncol = 3) +
+  ggplot2::labs(x = "true nulls with p < 0.05 (%)", y = NULL, colour = NULL) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+# Simulation
+
+- Proteins: mean log2 abundance N(22, 1.5); residual sd from a scaled inverse chi-square (0.2, 8 df), in the LOD scenarios rising up to 3x at low intensity; 20% of the proteins change by ±1 in group A
+- Peptide scenarios: 2 to 12 peptides per protein, a peptide offset N(0, 1) drawn once per peptide, residual sd 0.25, and a protein × sample effect shared by the protein's peptides that takes the share rho of the residual variance
+- Paired scenarios: a subject effect per protein and subject, shared by the subject's samples in both groups
+- Loss: at random, and at low intensity with probability plogis((threshold − y) / 0.5), the threshold a quantile of all values
+- Fit weights: the number of peptides seen per sample, fewer at low intensity
+- Strata of protein × contrast: both groups observed in every sample; partly missing; one group without observations, by the number of observed values in the other group
+
+# Scenarios
+
+```{r scenarios, results = "asis"}
+for (s in levels(runs$scenario)) {
+  cat("\n## ", s, "\n\n", scenarios$description[scenarios$scenario == s], "\n\n", sep = "")
+  by_stratum <- calibration(runs[runs$scenario == s, ], c("stratum", "method", "version")) |> percent()
+  by_stratum <- by_stratum[order(by_stratum$stratum, by_stratum$method, by_stratum$version), ]
+  print(knitr::kable(by_stratum, row.names = FALSE))
+  cat("\n")
+}
+```

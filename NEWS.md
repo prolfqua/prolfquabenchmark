@@ -1,3 +1,8 @@
+# prolfquabenchmark 0.3.16
+
+- New vignette `Calibration_simulation` and pipeline rule `simulate_calibration`: nine simulated scenarios, one per problem of the prolfqua 1.17.1 review (paired designs, LOD rescue with 2 and 3 groups, nested peptide models with shared sample effects, topN aggregation, limma edge cases), 2000 proteins and 3 simulations each, with known fold changes. Per method and stratum (complete, partly missing, one group empty) it reports the true nulls with p < 0.05 and p < 0.01, the 95% interval coverage and the false discovery proportion at FDR 5%. `calibration_baseline.tsv` keeps the scores of prolfqua 1.18.0, before the fixes; the vignette shows it next to the current version.
+- Baseline, prolfqua 1.18.0, true nulls with p < 0.05: paired design with subject SD 1 `lm` 13.1%, `lm_impute` 15.3%, `deqms` 13.7%, `limma` 5.4%; with subject SD 2 `lm` 36.7% (`limma` 6.4%); LOD 2x4 `lm_impute` 8.0% (FDP 11.2%), 3x4 7.0%; nested peptides with shared sample share 0.8 `lmer_nested` 8.3%, `ropeca_nested` 11.7%, `ropecaV2_nested` 5.1%. topN and the limma edge cases are near 5%.
+
 # prolfquabenchmark 0.3.15
 
 - `Benchmark_results`: the Summary tab has one tab per group of methods, **All contrasts (impute)** (the methods that compute every protein and contrast pair, also where a group has no observations) and **Any contrasts** (the others). Each group has the tabs Rank (pAUC_10 per dataset with mean and rank within the group, the best value of each column in bold), FDR 5% and FDR 10% (true and false positives and the false discovery proportion at that FDR), and the pAUC_10 and pAUC_5 tables with the contrasts computed. Dataset names in the table headers wrap at their underscores, so the tables fit the page.
