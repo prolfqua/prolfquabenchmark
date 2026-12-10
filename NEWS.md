@@ -1,3 +1,12 @@
+# prolfquabenchmark 0.3.28
+
+- The IonStar and SingleCell_DIANN data are normalized with prolfqua's `robscale_lowcv`: medians and MADs from the half of the features observed in every sample with the lowest standard deviation, chosen without species labels, instead of robust scaling on the observed human proteins. The human medians were biased where a condition misses more human peptides. CPTAC_MaxQuant keeps `vsn`.
+- SingleCell_DIANN: human median log2 fold change of `prolfqua_lm` -0.122 before, -0.043 now; false discovery proportion at an FDR of 5% about halved for every method at about the same true positives: `prolfqua_lm` 34.7% to 13.8%, `prolfqua_lm_impute` 33.6% to 16.8%, `prolfqua_limma` 34.5% to 13.6%, `msqrob2_hurdle` 7.9% to 4.6%.
+- IonStar and CPTAC: true positives at an FDR of 5% 6–10% higher for every method on the IonStar datasets (`prolfqua_lm` 4913 to 5270, FDP 2.8% to 2.4%), CPTAC unchanged; pAUC_10 0.7 to 1 point lower.
+- Score history: an earlier prolfqua version fits the data prepared with the installed prolfqua, so only the models differ between versions; every version from 1.13.0 is rerun on the new normalization.
+- Benchmark, missingness and calibration simulations rerun with prolfqua 1.33.0, whose rescue takes a rescued protein's testable contrasts from its observed-data fit and no longer estimates contrasts that no observed value enters. `prolfqua_lm_impute`, spike-in datasets, FDR 5%: true positives 5092 to 5248 at a false discovery proportion of 2.8% and 2.9%, 2150 fewer contrasts, pAUC_10 76.0 to 78.5; the other `lm_impute` modes 2.3 to 2.4 points higher pAUC_10. `Calibration_simulation`, `lm_impute`, partly missing proteins in paired designs: true nulls with p < 0.05 10.6% and 13.5% before, 5.6% and 6.7% now (subject SD 1 and 2); the 351 contrasts between two empty groups are no longer tested.
+- `inst/extdata/prolfqua_changes.tsv` has the row for prolfqua 1.33.0.
+
 # prolfquabenchmark 0.3.27
 
 - `Score_history` is tabbed: Overview, Change by change (one tab per prolfqua change, in it one tab per FDR cutoff with TP, its change, FDP now and before as columns), Undocumented moves, TP and FDP (one tab per dataset, full page width) and Timings.

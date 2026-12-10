@@ -1,5 +1,5 @@
 # IonStar, MaxQuant peptides.txt: contaminants and decoys removed, proteins with at least 2 peptides, log2 and robust
-# scaling on the human proteins, median polish to proteins.
+# scaling on the low-CV features observed in every sample, median polish to proteins.
 #   Rscript workflow/scripts/prepare_ionstar_maxquant.R <out_dir>
 source("workflow/scripts/common.R")
 args <- script_args("out_dir")
@@ -18,7 +18,7 @@ lfq <- with_data_of(lfq, dplyr::filter(lfq$data_long(), !grepl("^REV__|^CON__", 
 lfq <- lfq$filter_proteins_by_peptide_count()
 lfq <- lfq$remove_small_intensities()
 
-normalized <- normalize_on_human(lfq)
+normalized <- normalize_lowcv(lfq)
 aggregator <- aggregator_of(normalized)
 aggregator$aggregate()
 save_prepared(args$out_dir, proteins = aggregator$lfq_agg, peptides = normalized)

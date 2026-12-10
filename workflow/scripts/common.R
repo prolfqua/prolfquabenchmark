@@ -71,9 +71,6 @@ create_mq_peptide_config <- function() {
   config
 }
 
-# prolfqua 1.10.0 replaced get_Transformer() with transform_lfqdata(); earlier releases run for the score history
-has_transform_lfqdata <- exists("transform_lfqdata", envir = asNamespace("prolfqua"))
-
 # prolfqua 1.11.0 renamed the LFQData getters to lowercase; earlier releases run for the score history
 has_lowercase_getters <- "get_aggregator" %in% names(prolfqua::LFQData$public_methods)
 aggregator_of <- function(lfq) if (has_lowercase_getters) lfq$get_aggregator() else lfq$get_Aggregator()
@@ -96,14 +93,10 @@ with_data_of <- function(lfq, data) {
   lfq
 }
 
-# log2, then robust scaling on the human proteins
-normalize_on_human <- function(lfq) {
-  human <- with_data_of(lfq$get_copy(), dplyr::filter(lfq$data_long(), grepl("HUMAN", .data$protein_Id)))
-  if (has_transform_lfqdata) {
-    return(prolfqua::transform_lfqdata(lfq, "robscale", reference = human))
-  }
-  human <- human$get_Transformer()$log2()$lfq
-  lfq$get_Transformer()$log2()$robscale_subset(lfqsubset = human)$lfq
+# log2, then robust scaling with the medians and MADs of the low-CV features observed in every sample, chosen
+# without species labels; the prepare scripts run with the installed prolfqua only, also for the score history
+normalize_lowcv <- function(lfq) {
+  prolfqua::transform_lfqdata(lfq, "robscale_lowcv")
 }
 
 # Saves the prepared data of a dataset: proteins; peptides unless the input is protein level; the protein table of
@@ -178,7 +171,7 @@ proteobench_species <- function(fasta_zip, md5) {
 # Prepares peptides of a spike-in dataset: `peptides` has one row per run and peptide with the columns raw.file,
 # protein_Id (ending in the species, e.g. _HUMAN), peptide, intensity, pep and the factor column that `factor` names
 # (c(<factor name> = <column>)). Proteins with at least 2 peptides, intensities below 4 removed, log2 and robust
-# scaling on the human proteins, median polish to proteins.
+# scaling on the low-CV features observed in every sample, median polish to proteins.
 prepare_peptides <- function(peptides, factor, out_dir) {
   config <- prolfqua::AnalysisConfiguration$new()
   config$file_name <- "raw.file"
@@ -194,7 +187,7 @@ prepare_peptides <- function(peptides, factor, out_dir) {
   lfq <- build_lfqdata_of(peptides, config)
   lfq <- lfq$filter_proteins_by_peptide_count()
   lfq <- lfq$remove_small_intensities()
-  normalized <- normalize_on_human(lfq)
+  normalized <- normalize_lowcv(lfq)
   aggregator <- aggregator_of(normalized)
   aggregator$aggregate()
   save_prepared(out_dir, proteins = aggregator$lfq_agg, peptides = normalized)

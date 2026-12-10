@@ -16,11 +16,7 @@ lfq <- build_lfqdata_of(peptides, config)
 lfq <- lfq$filter_proteins_by_peptide_count()
 lfq <- lfq$remove_small_intensities()
 
-normalized <- if (has_transform_lfqdata) {
-  prolfqua::transform_lfqdata(lfq, "vsn")
-} else {
-  lfq$get_Transformer()$intensity_matrix(vsn::justvsn)$lfq
-}
+normalized <- prolfqua::transform_lfqdata(lfq, "vsn")
 aggregator <- aggregator_of(normalized)
 aggregator$aggregate()
 save_prepared(args$out_dir, proteins = aggregator$lfq_agg, peptides = normalized)
