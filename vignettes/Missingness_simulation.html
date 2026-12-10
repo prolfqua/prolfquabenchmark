@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Witold E. Wolski">
-<meta name="dcterms.date" content="2026-12-09">
+<meta name="dcterms.date" content="2026-12-10">
 
 <title>Simulated missingness: lm_impute and limpa – prolfquabenchmark</title>
 <style>
@@ -4300,7 +4300,7 @@ font-family: inherit;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 9, 2026</p>
+      <p class="date">December 10, 2026</p>
     </div>
   </div>
   
@@ -4441,10 +4441,10 @@ font-family: inherit;
 </section>
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
-<p>All methods fit <code>~ group_</code> to the protein abundances. <code>lm_impute</code> enters missing values at the limit of detection (LOD), the 10% quantile of the observed values in the groups observed least often (prolfqua 1.14.0).</p>
+<p>All methods fit <code>~ group_</code> to the protein abundances. The limit of detection (LOD) of <code>lm_impute</code> is the 10% quantile of the observed values in the groups observed least often (prolfqua 1.14.0). The table <a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#where-the-modes-differ">Where the modes differ</a> of the prolfqua vignette compares the modes step by step.</p>
 <ul>
 <li><strong>prolfqua_lm_impute</strong>: a linear model on the observed values; only a protein whose fit fails, usually because a group has no observations, is refitted with its missing values at the LOD</li>
-<li><strong>prolfqua_lm_impute_detection</strong>: every protein with missing values is refitted, each missing value at the LOD with weight P; the observed values have weight 1</li>
+<li><strong>prolfqua_lm_impute_detection</strong>: every protein with missing values is refitted, each missing value at (LOD + N m) / (N + 1), with N and m the number and mean of the observed values of its group, with weight P; the observed values have weight 1</li>
 <li><strong>prolfqua_lm_impute_detection_p0_sample</strong>: as <code>prolfqua_lm_impute_detection</code>, with p0 per sample</li>
 <li><strong>prolfqua_lm_impute_tobit</strong>: a detection curve and p0 per sample; each missing value enters at the mean of the protein’s normal below its sample’s detection threshold instead of the LOD</li>
 <li><strong>prolfqua_lm_impute_posterior</strong>: a probit detection curve with a random-loss floor per sample; each missing value enters at its mean given that it is missing, counts as one observation in the estimate and by its information in the standard errors, and adds nothing to the residual variance</li>
@@ -4459,7 +4459,7 @@ font-family: inherit;
 <li>A cell in a group without observations has no x; it gets x = LOD and P = 1.</li>
 </ol>
 <p>Under pure random loss p0 equals the missing rate and P is about 0, so <code>prolfqua_lm_impute_detection</code> fits only the observed values. Under pure intensity-dependent loss p0 is about 0 and P is the curve.</p>
-<p>The value <code>prolfqua_lm_impute_tobit</code> enters is <code>x - σ φ(a) / Φ(a)</code>, with <code>a = (t_s - x) / σ</code>: the mean of a normal around x with the protein’s residual standard deviation σ, cut at the threshold t_s of the sample, where its curve less p0 crosses 1/2. A sample censored deeper has a higher t_s, so its missing values enter higher; at the one LOD of the other modes they would enter below their true values and pull their group’s mean down. The prolfqua vignette <a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html">lm_impute: the models for missing values</a> gives the formulas.</p>
+<p>The value <code>prolfqua_lm_impute_tobit</code> enters is <code>x - σ φ(a) / Φ(a)</code>, with <code>a = (t_s - x) / σ</code>: the mean of a normal around x with the protein’s residual standard deviation σ, cut at the threshold t_s of the sample, where its curve less p0 crosses 1/2. A sample censored deeper has a higher t_s, so its missing values enter higher; at the one LOD of <code>prolfqua_lm_impute</code> they would enter below their true values and pull their group’s mean down. The prolfqua vignette <a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html">lm_impute: the models for missing values</a> gives the formulas.</p>
 <p><code>prolfqua_lm_impute_posterior</code> asks, for each missing value, how likely it was censored rather than lost at random, given the protein’s mean, its noise and the sample’s detection curve. A value missing far above the sample’s threshold was most likely lost at random: it enters at the observed mean and carries no information. A value missing near the threshold enters below the mean and counts towards the standard error by the information it carries. The entered values add no residual, so they do not inflate the protein’s variance.</p>
 </section>
 <section id="scenarios" class="level2">
@@ -5507,10 +5507,10 @@ font-family: inherit;
 <span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="fu">## Methods</span></span>
 <span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>All methods fit <span class="in">`~ group_`</span> to the protein abundances. <span class="in">`lm_impute`</span> enters missing values at the limit of detection (LOD), the 10% quantile of the observed values in the groups observed least often (prolfqua 1.14.0).</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>All methods fit <span class="in">`~ group_`</span> to the protein abundances. The limit of detection (LOD) of <span class="in">`lm_impute`</span> is the 10% quantile of the observed values in the groups observed least often (prolfqua 1.14.0). The table <span class="co">[</span><span class="ot">Where the modes differ</span><span class="co">](https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#where-the-modes-differ)</span> of the prolfqua vignette compares the modes step by step.</span>
 <span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**prolfqua_lm_impute**: a linear model on the observed values; only a protein whose fit fails, usually because a group has no observations, is refitted with its missing values at the LOD</span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**prolfqua_lm_impute_detection**: every protein with missing values is refitted, each missing value at the LOD with weight P; the observed values have weight 1</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**prolfqua_lm_impute_detection**: every protein with missing values is refitted, each missing value at (LOD + N m) / (N + 1), with N and m the number and mean of the observed values of its group, with weight P; the observed values have weight 1</span>
 <span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**prolfqua_lm_impute_detection_p0_sample**: as <span class="in">`prolfqua_lm_impute_detection`</span>, with p0 per sample</span>
 <span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**prolfqua_lm_impute_tobit**: a detection curve and p0 per sample; each missing value enters at the mean of the protein&#39;s normal below its sample&#39;s detection threshold instead of the LOD</span>
 <span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**prolfqua_lm_impute_posterior**: a probit detection curve with a random-loss floor per sample; each missing value enters at its mean given that it is missing, counts as one observation in the estimate and by its information in the standard errors, and adds nothing to the residual variance</span>
@@ -5526,7 +5526,7 @@ font-family: inherit;
 <span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>Under pure random loss p0 equals the missing rate and P is about 0, so <span class="in">`prolfqua_lm_impute_detection`</span> fits only the observed values. Under pure intensity-dependent loss p0 is about 0 and P is the curve.</span>
 <span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>The value <span class="in">`prolfqua_lm_impute_tobit`</span> enters is <span class="in">`x - σ φ(a) / Φ(a)`</span>, with <span class="in">`a = (t_s - x) / σ`</span>: the mean of a normal around x with the protein&#39;s residual standard deviation σ, cut at the threshold t_s of the sample, where its curve less p0 crosses 1/2. A sample censored deeper has a higher t_s, so its missing values enter higher; at the one LOD of the other modes they would enter below their true values and pull their group&#39;s mean down. The prolfqua vignette <span class="co">[</span><span class="ot">lm_impute: the models for missing values</span><span class="co">](https://fgcz.github.io/prolfqua/articles/LMImputeModels.html)</span> gives the formulas.</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>The value <span class="in">`prolfqua_lm_impute_tobit`</span> enters is <span class="in">`x - σ φ(a) / Φ(a)`</span>, with <span class="in">`a = (t_s - x) / σ`</span>: the mean of a normal around x with the protein&#39;s residual standard deviation σ, cut at the threshold t_s of the sample, where its curve less p0 crosses 1/2. A sample censored deeper has a higher t_s, so its missing values enter higher; at the one LOD of <span class="in">`prolfqua_lm_impute`</span> they would enter below their true values and pull their group&#39;s mean down. The prolfqua vignette <span class="co">[</span><span class="ot">lm_impute: the models for missing values</span><span class="co">](https://fgcz.github.io/prolfqua/articles/LMImputeModels.html)</span> gives the formulas.</span>
 <span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a><span class="in">`prolfqua_lm_impute_posterior`</span> asks, for each missing value, how likely it was censored rather than lost at random, given the protein&#39;s mean, its noise and the sample&#39;s detection curve. A value missing far above the sample&#39;s threshold was most likely lost at random: it enters at the observed mean and carries no information. A value missing near the threshold enters below the mean and counts towards the standard error by the information it carries. The entered values add no residual, so they do not inflate the protein&#39;s variance.</span>
 <span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a></span>
