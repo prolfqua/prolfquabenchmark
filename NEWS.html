@@ -295,6 +295,15 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.26" class="level1">
+<h1>prolfquabenchmark 0.3.26</h1>
+<ul>
+<li>Scores also count true and false positives at an FDR of 25% (<code>TP_FDR_25</code>, <code>FP_FDR_25</code>); the score history keeps TP and FP at 5%, 10% and 25%.</li>
+<li>The score history holds every prolfqua version from 1.13.0 to 1.32.1 whose R code changed, 29 versions, each rerun on today’s datasets with the prolfqua of that version and the prolfquapp of its time (<code>inst/scripts/prolfqua_versions.sh</code>, <code>inst/scripts/score_history_releases.sh</code>); a release run leaves out the methods whose facade or arguments that version lacks. Earlier versions cannot run today’s scripts.</li>
+<li><code>Score_history</code> lists, for each prolfqua change in <code>inst/extdata/prolfqua_changes.tsv</code>, how TP and the false discovery proportion (FDP) at FDR 5%, 10% and 25% moved, with a link to its formulas in “Changes by version” of the prolfqua vignette <code>LMImputeModels</code>; it lists moves that no change explains (none) and plots TP and FDP across versions per dataset.</li>
+<li><code>prolfqua_lm_impute</code>, all datasets pooled, FDR 5%: 1.14.0 (LOD from rarely observed groups) +784 TP, FDP 11.4% to 19.4%; 1.20.0 (LOD term in the covariance) -1367 TP, FDP 19.8% to 8.5%; 1.31.0 (LOD term per protein) +319 TP, FDP 8.5% to 11.0%. <code>prolfqua_lm_impute_detection</code> 1.32.0 +507 TP, FDP 8.6% to 11.0%; <code>prolfqua_deqms_voom</code> 1.23.0 +634 TP, FDP 6.5% to 9.1%. The changes of 1.19.0, 1.21.0, 1.24.0 and 1.24.6 moved no benchmark result.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.25" class="level1">
 <h1>prolfquabenchmark 0.3.25</h1>
 <ul>

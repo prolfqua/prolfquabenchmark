@@ -301,219 +301,290 @@ ul.task-list li input[type="checkbox"] {
   
 
 
-</header><p><code>make score-history</code> runs the benchmark pipeline (<code>workflow/Snakefile</code>) with the installed prolfqua and appends its scores and step timings to <a href="https://github.com/prolfqua/prolfquabenchmark/blob/main/inst/extdata/score_history.tsv"><code>inst/extdata/score_history.tsv</code></a>, one block of rows per prolfqua release. This page shows the partial AUC pAUC_10 per release; the file holds every score (AUC, pAUC_10, pAUC_20, AP, pAP_50, pAP_80), per contrast and for all contrasts pooled. The current results with ROC curves are in the vignette <code>Benchmark_results</code>.</p>
+</header><p><code>make score-history</code> runs the benchmark pipeline (<code>workflow/Snakefile</code>) with the installed prolfqua and appends its scores to <a href="https://github.com/prolfqua/prolfquabenchmark/blob/main/inst/extdata/score_history.tsv"><code>inst/extdata/score_history.tsv</code></a>, one block of rows per prolfqua version. This page shows, per version, the true positives (TP) and the false discovery proportion FDP = FP / (TP + FP) among the proteins each method calls at an FDR of 5%, 10% and 25%, all contrasts of a dataset pooled. Every change of prolfqua’s models is described with its formulas in the section <a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#changes-by-version">Changes by version</a> of the prolfqua vignette “lm_impute: the models for missing values”; the section <a href="#change-by-change">Change by change</a> below links each change to it and lists how the methods it touches moved.</p>
 <ul>
-<li>Releases: 1.9.0 (2026-11-02), 1.9.5 (2026-11-24), 1.9.7 (2026-11-25), 1.9.9 (2026-11-25), 1.9.10 (2026-11-25)</li>
-<li>pAUC_10: partial area under the ROC curve up to a false positive rate of 0.1, on a 0 to 100 scale, all contrasts of a dataset pooled; ranking by fold change (<code>log_fc</code>), by p-value signed by the fold change (<code>scaled.p_value</code>) and by t statistic (<code>t_statistic</code>)</li>
-<li>Encoding: colour is the model family of the <a href="https://github.com/fgcz/prolfqua#readme">prolfqua factory figure</a>, point shape the model within its family; MSstats, proDA and msqrob2 are dark grey with open shapes. A model looks the same here and in <code>Benchmark_results</code>
-</li>
-<li>
-<code>tool_version</code> in the data: the software that fitted the model; MSstats, proDA and msqrob2 carry their own version, so their scores change with their releases, not with prolfqua’s</li>
-<li>History starts with prolfqua 1.9.0 (commit <code>f4dfb7f3</code>, 2026-11-02, before the rOpenSci self-review), rerun with the pipeline (<code>make score-history-release V=1.9.0 PROLFQUA=f4dfb7f3 PROLFQUAPP=18914707</code>); each tagged release adds a block: install it, then <code>make score-history</code>
+<li>Versions with TP and FDP: 1.13.0, 1.14.0, 1.15.0, 1.16.0, 1.17.0, 1.17.1, 1.18.0, 1.19.0, 1.20.0, 1.21.0, 1.22.0, 1.23.0, 1.24.0, 1.24.1, 1.24.2, 1.24.3, 1.24.4, 1.24.5, 1.24.6, 1.25.0, 1.25.1, 1.26.0, 1.26.1, 1.27.0, 1.28.0, 1.29.0, 1.29.1, 1.30.0, 1.31.0, 1.32.0, 1.32.1; the history also holds earlier versions with AUC-type scores only (1.9.0, 1.9.5, 1.9.7, 1.9.9, 1.9.10)</li>
+<li>Each version from 1.13.0 on is rerun on today’s datasets and scoring code with the prolfqua of that version and the prolfquapp of its time (<code>inst/scripts/score_history_releases.sh</code>, the versions in <code>inst/extdata/prolfqua_versions.tsv</code>); earlier versions cannot run today’s scripts</li>
+<li>MSstats, proDA and msqrob2 carry their own version and are shown at their latest recorded run only</li>
+<li>Encoding: colour is the model family of the <a href="https://github.com/fgcz/prolfqua#readme">prolfqua factory figure</a>, point shape the model within its family, as in <code>Benchmark_results</code>
 </li>
 </ul>
-<section id="pauc_10-across-releases" class="level1"><h1>pAUC_10 across releases</h1>
-<p>One figure and one table per dataset; the numbers of every release are in <a href="https://github.com/prolfqua/prolfquabenchmark/blob/main/inst/extdata/score_history.tsv"><code>score_history.tsv</code></a>. Lines join the releases of a prolfqua model; a model has no point at a release without its facade (<code>prolfqua_ropecaV2_nested</code> came with prolfqua 1.9.4); models removed from prolfqua are not shown, their rows stay in <code>score_history.tsv</code>. MSstats, proDA and msqrob2 are shown at their latest recorded run only.</p>
-<section id="cptac_maxquant" class="level2"><h2 class="anchored" data-anchor-id="cptac_maxquant">CPTAC_MaxQuant</h2>
-<div class="cell">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="Score_history_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="864"></p>
-<figcaption>pAUC_10 on CPTAC_MaxQuant per prolfqua release: partial area under the ROC curve up to a false positive rate of 0.1 (0 to 100), all contrasts pooled, separating UPS proteins (changed) from YEAST proteins (unchanged). Panels rank proteins by fold change (log_fc), by p-value signed by the fold change (scaled.p_value) and by t statistic. Lines join the releases of a prolfqua model. Colour: model family as in the prolfqua factory figure; shape: model within its family; grey open shapes: MSstats, proDA and msqrob2 at their latest recorded run.</figcaption></figure>
-</div>
-</div>
-</div>
+<section id="change-by-change" class="level1"><h1>Change by change</h1>
+<p>For each change, newest first: the methods it touches, on the datasets where their TP or FP moved against the version recorded before. A cell gives TP with its change, then FDP now with FDP before in parentheses.</p>
+<section id="detection-modes-missing-value-at-lod-n-m-n-1-of-its-group" class="level2"><h2 class="anchored" data-anchor-id="detection-modes-missing-value-at-lod-n-m-n-1-of-its-group">1.32.0: detection modes: missing value at (LOD + N m) / (N + 1) of its group</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-32-0">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.31.0: 12 of 12 method and dataset pairs moved.</p>
 <div style="overflow-x: auto;">
 <table class="table table-condensed">
 <caption>
-pAUC_10 on CPTAC_MaxQuant at the latest release of each model, all contrasts pooled, for ranking by fold change, scaled p-value and t statistic; sorted by scaled p-value. In parentheses: change from the model’s previous recorded release, where there is one. MSstats, proDA and msqrob2 labelled with their version. All scores, also per contrast: <a href="https://github.com/prolfqua/prolfquabenchmark/blob/main/inst/extdata/score_history.tsv">score_history.tsv</a>.
+TP and FDP at FDR 5%, 10% and 25%, 1.32.0 against 1.31.0.
 </caption>
 <thead><tr>
 <th style="text-align:left;">
-model
+method
 </th>
 <th style="text-align:left;">
-release
+dataset
 </th>
 <th style="text-align:left;">
-log_fc
+FDR 5%
 </th>
 <th style="text-align:left;">
-scaled.p_value
+FDR 10%
 </th>
 <th style="text-align:left;">
-t_statistic
+FDR 25%
 </th>
 </tr></thead>
 <tbody>
 <tr>
 <td style="text-align:left;">
-prolfqua_ropecaV2_nested
+prolfqua_lm_impute_detection
 </td>
 <td style="text-align:left;">
-1.9.10
+CPTAC_MaxQuant
 </td>
 <td style="text-align:left;">
-92.8
+17 (+1), FDP 10.5% (11.1%)
 </td>
 <td style="text-align:left;">
-91.0
+21 (+1), FDP 8.7% (9.1%)
 </td>
 <td style="text-align:left;">
-91.0
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_rlm
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-92.2
-</td>
-<td style="text-align:left;">
-85.9
-</td>
-<td style="text-align:left;">
-85.9
+26 (+1), FDP 18.8% (19.4%)
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-prolfqua_limma
+prolfqua_lm_impute_detection
 </td>
 <td style="text-align:left;">
-1.9.10
+IonStar_FragPipe_MSstats
 </td>
 <td style="text-align:left;">
-89.0
+1378 (+75), FDP 2.3% (1.7%)
 </td>
 <td style="text-align:left;">
-84.5
+1493 (+67), FDP 5.5% (4.7%)
 </td>
 <td style="text-align:left;">
-84.4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_lm
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-89.0
-</td>
-<td style="text-align:left;">
-84.0
-</td>
-<td style="text-align:left;">
-84.0
+1681 (+85), FDP 18.0% (16.0%)
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-prolfqua_deqms
+prolfqua_lm_impute_detection
 </td>
 <td style="text-align:left;">
-1.9.10
+IonStar_FragPipe_protein
 </td>
 <td style="text-align:left;">
-89.0
+1218 (+173), FDP 2.6% (1.2%)
 </td>
 <td style="text-align:left;">
-83.1
+1332 (+215), FDP 4.8% (2.5%)
 </td>
 <td style="text-align:left;">
-83.2
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_ropeca_nested
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-88.6
-</td>
-<td style="text-align:left;">
-82.6
-</td>
-<td style="text-align:left;">
-80.9
+1526 (+278), FDP 13.7% (8.4%)
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-prolfqua_limpa_nested
+prolfqua_lm_impute_detection
 </td>
 <td style="text-align:left;">
-1.9.10
+IonStar_MaxQuant
 </td>
 <td style="text-align:left;">
-86.8
+1165 (+27), FDP 4.2% (3.1%)
 </td>
 <td style="text-align:left;">
-81.2
+1322 (+47), FDP 7.6% (5.9%)
 </td>
 <td style="text-align:left;">
-81.3
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_lmer_nested
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-91.6
-</td>
-<td style="text-align:left;">
-77.8
-</td>
-<td style="text-align:left;">
-77.8
+1598 (+61), FDP 19.2% (16.3%)
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-prolfqua_deqms_voom
+prolfqua_lm_impute_detection
 </td>
 <td style="text-align:left;">
-1.9.10
+IonStar_MaxQuant_protein
 </td>
 <td style="text-align:left;">
-91.7
+964 (+127), FDP 4.5% (1.1%)
 </td>
 <td style="text-align:left;">
-76.8
+1114 (+190), FDP 10.7% (3.4%)
 </td>
 <td style="text-align:left;">
-76.8
+1389 (+314), FDP 25.8% (10.7%)
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-msqrob2_hurdle (msqrob2 1.20.0)
+prolfqua_lm_impute_detection
 </td>
 <td style="text-align:left;">
-1.9.10
+SingleCell_DIANN
 </td>
 <td style="text-align:left;">
-72.5
+1181 (+104), FDP 32.7% (28.5%)
 </td>
 <td style="text-align:left;">
-74.0
+1268 (+51), FDP 43.9% (40.7%)
 </td>
 <td style="text-align:left;">
-66.1
+1412 (+37), FDP 58.7% (57.4%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+17 (+1), FDP 10.5% (11.1%)
+</td>
+<td style="text-align:left;">
+21 (+1), FDP 8.7% (9.1%)
+</td>
+<td style="text-align:left;">
+26 (+1), FDP 18.8% (19.4%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1378 (+71), FDP 2.3% (1.7%)
+</td>
+<td style="text-align:left;">
+1493 (+66), FDP 5.5% (4.7%)
+</td>
+<td style="text-align:left;">
+1681 (+85), FDP 18.0% (16.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1218 (+172), FDP 2.6% (1.2%)
+</td>
+<td style="text-align:left;">
+1332 (+214), FDP 4.8% (2.5%)
+</td>
+<td style="text-align:left;">
+1526 (+277), FDP 13.7% (8.4%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1165 (+27), FDP 4.2% (3.1%)
+</td>
+<td style="text-align:left;">
+1322 (+47), FDP 7.6% (5.9%)
+</td>
+<td style="text-align:left;">
+1598 (+61), FDP 19.2% (16.3%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+965 (+130), FDP 4.5% (1.1%)
+</td>
+<td style="text-align:left;">
+1115 (+192), FDP 10.6% (3.5%)
+</td>
+<td style="text-align:left;">
+1389 (+314), FDP 25.8% (10.6%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1181 (+105), FDP 32.7% (28.5%)
+</td>
+<td style="text-align:left;">
+1268 (+51), FDP 43.9% (40.7%)
+</td>
+<td style="text-align:left;">
+1412 (+37), FDP 58.7% (57.4%)
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section><section id="lod-term-per-protein-tau_i-sqrttau-s_i" class="level2"><h2 class="anchored" data-anchor-id="lod-term-per-protein-tau_i-sqrttau-s_i">1.31.0: LOD term per protein, tau_i = sqrt(tau s_i)</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-31-0">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.30.0: 34 of 34 method and dataset pairs moved.</p>
+<div style="overflow-x: auto;">
+<table class="table table-condensed">
+<caption>
+TP and FDP at FDR 5%, 10% and 25%, 1.31.0 against 1.30.0.
+</caption>
+<thead><tr>
+<th style="text-align:left;">
+method
+</th>
+<th style="text-align:left;">
+dataset
+</th>
+<th style="text-align:left;">
+FDR 5%
+</th>
+<th style="text-align:left;">
+FDR 10%
+</th>
+<th style="text-align:left;">
+FDR 25%
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+18 (+0), FDP 5.3% (0.0%)
+</td>
+<td style="text-align:left;">
+20 (+1), FDP 4.8% (0.0%)
+</td>
+<td style="text-align:left;">
+23 (+0), FDP 8.0% (0.0%)
 </td>
 </tr>
 <tr>
@@ -521,50 +592,50 @@ msqrob2_hurdle (msqrob2 1.20.0)
 prolfqua_hurdle_nested
 </td>
 <td style="text-align:left;">
-1.9.10
+IonStar_FragPipe_MSstats
 </td>
 <td style="text-align:left;">
-72.5
+1163 (+1), FDP 0.8% (0.8%)
 </td>
 <td style="text-align:left;">
-73.2
+1279 (+2), FDP 1.5% (1.5%)
 </td>
 <td style="text-align:left;">
-67.1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_limpa
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-79.5
-</td>
-<td style="text-align:left;">
-69.4
-</td>
-<td style="text-align:left;">
-69.3
+1467 (+11), FDP 5.2% (5.0%)
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-msqrob2 1.20.0
+prolfqua_hurdle_nested
 </td>
 <td style="text-align:left;">
-1.9.10
+IonStar_MaxQuant
 </td>
 <td style="text-align:left;">
-72.5
+932 (+5), FDP 1.1% (0.9%)
 </td>
 <td style="text-align:left;">
-68.9
+1085 (+5), FDP 2.9% (2.6%)
 </td>
 <td style="text-align:left;">
-66.1
+1344 (+28), FDP 7.3% (6.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1289 (+337), FDP 19.5% (15.9%)
+</td>
+<td style="text-align:left;">
+1358 (+301), FDP 31.1% (28.6%)
+</td>
+<td style="text-align:left;">
+1463 (+194), FDP 50.5% (47.9%)
 </td>
 </tr>
 <tr>
@@ -572,959 +643,2391 @@ msqrob2 1.20.0
 prolfqua_lm_impute
 </td>
 <td style="text-align:left;">
-1.9.10
+CPTAC_MaxQuant
 </td>
 <td style="text-align:left;">
-72.5
+16 (+0), FDP 5.9% (0.0%)
 </td>
 <td style="text-align:left;">
-67.3
+20 (+0), FDP 9.1% (0.0%)
 </td>
 <td style="text-align:left;">
-67.1
+24 (+1), FDP 11.1% (0.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1370 (+0), FDP 2.1% (2.1%)
+</td>
+<td style="text-align:left;">
+1481 (+1), FDP 5.8% (5.7%)
+</td>
+<td style="text-align:left;">
+1677 (+19), FDP 18.3% (17.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1232 (+3), FDP 2.2% (1.6%)
+</td>
+<td style="text-align:left;">
+1341 (+24), FDP 4.8% (2.9%)
+</td>
+<td style="text-align:left;">
+1580 (+118), FDP 16.7% (10.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1158 (+6), FDP 3.9% (3.5%)
+</td>
+<td style="text-align:left;">
+1330 (+16), FDP 7.2% (6.7%)
+</td>
+<td style="text-align:left;">
+1595 (+26), FDP 18.1% (17.6%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+1007 (+30), FDP 4.7% (1.8%)
+</td>
+<td style="text-align:left;">
+1145 (+46), FDP 9.6% (4.8%)
+</td>
+<td style="text-align:left;">
+1433 (+153), FDP 24.3% (12.6%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1144 (+280), FDP 33.6% (32.3%)
+</td>
+<td style="text-align:left;">
+1257 (+363), FDP 45.2% (45.4%)
+</td>
+<td style="text-align:left;">
+1401 (+470), FDP 59.5% (63.7%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+16 (+5), FDP 11.1% (0.0%)
+</td>
+<td style="text-align:left;">
+20 (+6), FDP 9.1% (0.0%)
+</td>
+<td style="text-align:left;">
+25 (+5), FDP 19.4% (4.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1303 (+24), FDP 1.7% (1.5%)
+</td>
+<td style="text-align:left;">
+1426 (+32), FDP 4.7% (4.3%)
+</td>
+<td style="text-align:left;">
+1596 (+37), FDP 16.0% (15.1%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1045 (+43), FDP 1.2% (0.6%)
+</td>
+<td style="text-align:left;">
+1117 (+59), FDP 2.5% (1.4%)
+</td>
+<td style="text-align:left;">
+1248 (+102), FDP 8.4% (5.1%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1138 (+21), FDP 3.1% (1.9%)
+</td>
+<td style="text-align:left;">
+1275 (+27), FDP 5.9% (5.1%)
+</td>
+<td style="text-align:left;">
+1537 (+39), FDP 16.3% (15.2%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+837 (+14), FDP 1.1% (0.5%)
+</td>
+<td style="text-align:left;">
+924 (+21), FDP 3.4% (2.6%)
+</td>
+<td style="text-align:left;">
+1075 (+53), FDP 10.7% (7.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1077 (+329), FDP 28.5% (25.9%)
+</td>
+<td style="text-align:left;">
+1217 (+436), FDP 40.7% (41.5%)
+</td>
+<td style="text-align:left;">
+1375 (+510), FDP 57.4% (61.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+16 (+5), FDP 11.1% (0.0%)
+</td>
+<td style="text-align:left;">
+20 (+6), FDP 9.1% (0.0%)
+</td>
+<td style="text-align:left;">
+25 (+5), FDP 19.4% (4.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1307 (+23), FDP 1.7% (1.5%)
+</td>
+<td style="text-align:left;">
+1427 (+33), FDP 4.7% (4.3%)
+</td>
+<td style="text-align:left;">
+1596 (+36), FDP 16.0% (15.1%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1046 (+43), FDP 1.2% (0.6%)
+</td>
+<td style="text-align:left;">
+1118 (+60), FDP 2.5% (1.4%)
+</td>
+<td style="text-align:left;">
+1249 (+105), FDP 8.4% (5.1%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1138 (+21), FDP 3.1% (1.9%)
+</td>
+<td style="text-align:left;">
+1275 (+27), FDP 5.9% (5.1%)
+</td>
+<td style="text-align:left;">
+1537 (+40), FDP 16.3% (15.2%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+835 (+13), FDP 1.1% (0.5%)
+</td>
+<td style="text-align:left;">
+923 (+21), FDP 3.5% (2.6%)
+</td>
+<td style="text-align:left;">
+1075 (+53), FDP 10.6% (7.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1076 (+328), FDP 28.5% (25.9%)
+</td>
+<td style="text-align:left;">
+1217 (+436), FDP 40.7% (41.5%)
+</td>
+<td style="text-align:left;">
+1375 (+510), FDP 57.4% (61.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_posterior
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+17 (+0), FDP 5.6% (0.0%)
+</td>
+<td style="text-align:left;">
+22 (+0), FDP 8.3% (4.3%)
+</td>
+<td style="text-align:left;">
+25 (+0), FDP 19.4% (10.7%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_posterior
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1387 (+4), FDP 2.5% (2.3%)
+</td>
+<td style="text-align:left;">
+1498 (+6), FDP 6.2% (5.9%)
+</td>
+<td style="text-align:left;">
+1692 (+12), FDP 18.5% (17.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_posterior
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1316 (+24), FDP 3.7% (1.7%)
+</td>
+<td style="text-align:left;">
+1444 (+43), FDP 6.7% (3.4%)
+</td>
+<td style="text-align:left;">
+1643 (+85), FDP 17.6% (11.6%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_posterior
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1172 (+8), FDP 4.3% (3.7%)
+</td>
+<td style="text-align:left;">
+1324 (+6), FDP 7.5% (7.0%)
+</td>
+<td style="text-align:left;">
+1598 (+11), FDP 18.8% (18.2%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_posterior
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+1024 (+36), FDP 6.4% (2.3%)
+</td>
+<td style="text-align:left;">
+1175 (+51), FDP 12.5% (5.5%)
+</td>
+<td style="text-align:left;">
+1431 (+114), FDP 26.0% (13.4%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_posterior
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1157 (+271), FDP 33.0% (33.1%)
+</td>
+<td style="text-align:left;">
+1256 (+353), FDP 44.5% (46.2%)
+</td>
+<td style="text-align:left;">
+1400 (+456), FDP 59.0% (64.3%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+17 (+0), FDP 10.5% (5.6%)
+</td>
+<td style="text-align:left;">
+21 (+0), FDP 8.7% (4.5%)
+</td>
+<td style="text-align:left;">
+26 (+0), FDP 18.8% (10.3%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1315 (+3), FDP 1.7% (1.6%)
+</td>
+<td style="text-align:left;">
+1432 (+5), FDP 4.6% (4.5%)
+</td>
+<td style="text-align:left;">
+1606 (+9), FDP 15.9% (15.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1161 (+15), FDP 2.3% (1.5%)
+</td>
+<td style="text-align:left;">
+1241 (+19), FDP 3.9% (2.6%)
+</td>
+<td style="text-align:left;">
+1416 (+51), FDP 12.0% (8.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1164 (+5), FDP 3.9% (3.3%)
+</td>
+<td style="text-align:left;">
+1309 (+7), FDP 7.0% (6.5%)
+</td>
+<td style="text-align:left;">
+1578 (+10), FDP 17.7% (17.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+952 (+26), FDP 3.8% (1.9%)
+</td>
+<td style="text-align:left;">
+1087 (+36), FDP 8.7% (4.6%)
+</td>
+<td style="text-align:left;">
+1344 (+80), FDP 20.4% (11.4%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1137 (+252), FDP 30.4% (29.1%)
+</td>
+<td style="text-align:left;">
+1251 (+343), FDP 42.1% (43.2%)
+</td>
+<td style="text-align:left;">
+1390 (+447), FDP 58.1% (62.6%)
 </td>
 </tr>
 </tbody>
 </table>
+</div>
+</section><section id="rescue-each-refit-written-back-to-its-own-protein" class="level2"><h2 class="anchored" data-anchor-id="rescue-each-refit-written-back-to-its-own-protein">1.24.6: rescue: each refit written back to its own protein</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-24-6">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.24.5: 0 of 10 method and dataset pairs moved.</p>
+</section><section id="zeros-not-detected-in-detection-models-limpa-without-dpc_slope" class="level2"><h2 class="anchored" data-anchor-id="zeros-not-detected-in-detection-models-limpa-without-dpc_slope">1.24.0: zeros not detected in detection models; limpa without dpc_slope</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-24-0">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.23.0: 0 of 8 method and dataset pairs moved.</p>
+</section><section id="limma-contrasts-from-the-design-voom-trend-on-proteins-with-a-residual-variance" class="level2"><h2 class="anchored" data-anchor-id="limma-contrasts-from-the-design-voom-trend-on-proteins-with-a-residual-variance">1.23.0: limma contrasts from the design; voom trend on proteins with a residual variance</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-23-0">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.22.0: 6 of 28 method and dataset pairs moved.</p>
+<div style="overflow-x: auto;">
+<table class="table table-condensed">
+<caption>
+TP and FDP at FDR 5%, 10% and 25%, 1.23.0 against 1.22.0.
+</caption>
+<thead><tr>
+<th style="text-align:left;">
+method
+</th>
+<th style="text-align:left;">
+dataset
+</th>
+<th style="text-align:left;">
+FDR 5%
+</th>
+<th style="text-align:left;">
+FDR 10%
+</th>
+<th style="text-align:left;">
+FDR 25%
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+prolfqua_deqms_voom
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+15 (+10), FDP 0.0% (0.0%)
+</td>
+<td style="text-align:left;">
+19 (+12), FDP 0.0% (0.0%)
+</td>
+<td style="text-align:left;">
+21 (+9), FDP 4.5% (7.7%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_deqms_voom
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1358 (+20), FDP 2.2% (2.6%)
+</td>
+<td style="text-align:left;">
+1495 (+53), FDP 4.7% (4.6%)
+</td>
+<td style="text-align:left;">
+1690 (+56), FDP 15.8% (16.3%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_deqms_voom
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1342 (+228), FDP 1.5% (1.3%)
+</td>
+<td style="text-align:left;">
+1452 (+230), FDP 2.9% (2.8%)
+</td>
+<td style="text-align:left;">
+1604 (+201), FDP 10.5% (7.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_deqms_voom
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1144 (+212), FDP 1.7% (2.1%)
+</td>
+<td style="text-align:left;">
+1299 (+233), FDP 5.2% (4.1%)
+</td>
+<td style="text-align:left;">
+1509 (+226), FDP 15.2% (11.6%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_deqms_voom
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+1095 (+100), FDP 2.1% (2.0%)
+</td>
+<td style="text-align:left;">
+1203 (+100), FDP 5.2% (4.8%)
+</td>
+<td style="text-align:left;">
+1369 (+97), FDP 14.5% (12.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_deqms_voom
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+856 (+64), FDP 36.1% (25.3%)
+</td>
+<td style="text-align:left;">
+881 (+44), FDP 50.5% (39.2%)
+</td>
+<td style="text-align:left;">
+914 (+20), FDP 66.1% (57.9%)
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section><section id="lmer_nested-satterthwaite-tests-without-moderation" class="level2"><h2 class="anchored" data-anchor-id="lmer_nested-satterthwaite-tests-without-moderation">1.22.0: lmer_nested: Satterthwaite tests without moderation</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-22-0">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.21.0: 4 of 4 method and dataset pairs moved.</p>
+<div style="overflow-x: auto;">
+<table class="table table-condensed">
+<caption>
+TP and FDP at FDR 5%, 10% and 25%, 1.22.0 against 1.21.0.
+</caption>
+<thead><tr>
+<th style="text-align:left;">
+method
+</th>
+<th style="text-align:left;">
+dataset
+</th>
+<th style="text-align:left;">
+FDR 5%
+</th>
+<th style="text-align:left;">
+FDR 10%
+</th>
+<th style="text-align:left;">
+FDR 25%
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+prolfqua_lmer_nested
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+10 (-5), FDP 0.0% (0.0%)
+</td>
+<td style="text-align:left;">
+14 (-4), FDP 0.0% (0.0%)
+</td>
+<td style="text-align:left;">
+17 (-4), FDP 10.5% (0.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lmer_nested
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+938 (+37), FDP 1.7% (1.9%)
+</td>
+<td style="text-align:left;">
+1094 (+30), FDP 4.0% (4.1%)
+</td>
+<td style="text-align:left;">
+1325 (+0), FDP 12.1% (11.4%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lmer_nested
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+844 (+2), FDP 1.4% (1.2%)
+</td>
+<td style="text-align:left;">
+994 (-11), FDP 3.4% (4.1%)
+</td>
+<td style="text-align:left;">
+1263 (-22), FDP 9.5% (10.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lmer_nested
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+791 (-28), FDP 27.0% (29.8%)
+</td>
+<td style="text-align:left;">
+824 (-18), FDP 36.8% (39.9%)
+</td>
+<td style="text-align:left;">
+872 (-4), FDP 56.4% (58.6%)
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section><section id="limma-proteins-without-residual-variance-out-of-the-pooled-degrees-of-freedom" class="level2"><h2 class="anchored" data-anchor-id="limma-proteins-without-residual-variance-out-of-the-pooled-degrees-of-freedom">1.21.0: limma: proteins without residual variance out of the pooled degrees of freedom</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-21-0">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.20.0: 0 of 28 method and dataset pairs moved.</p>
+</section><section id="lod-term-tau2-a-a-borrowed-variance-without-degrees-of-freedom-rescue-weight-of-a-typical-observation" class="level2"><h2 class="anchored" data-anchor-id="lod-term-tau2-a-a-borrowed-variance-without-degrees-of-freedom-rescue-weight-of-a-typical-observation">1.20.0: LOD term tau^2 a a’, borrowed variance without degrees of freedom, rescue weight of a typical observation</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-20-0">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.19.0: 34 of 34 method and dataset pairs moved.</p>
+<div style="overflow-x: auto;">
+<table class="table table-condensed">
+<caption>
+TP and FDP at FDR 5%, 10% and 25%, 1.20.0 against 1.19.0.
+</caption>
+<thead><tr>
+<th style="text-align:left;">
+method
+</th>
+<th style="text-align:left;">
+dataset
+</th>
+<th style="text-align:left;">
+FDR 5%
+</th>
+<th style="text-align:left;">
+FDR 10%
+</th>
+<th style="text-align:left;">
+FDR 25%
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+18 (-3), FDP 0.0% (19.2%)
+</td>
+<td style="text-align:left;">
+19 (-5), FDP 0.0% (20.0%)
+</td>
+<td style="text-align:left;">
+23 (-8), FDP 0.0% (29.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1162 (-89), FDP 0.8% (2.6%)
+</td>
+<td style="text-align:left;">
+1277 (-107), FDP 1.5% (3.7%)
+</td>
+<td style="text-align:left;">
+1456 (-137), FDP 5.0% (8.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+927 (-66), FDP 0.9% (3.5%)
+</td>
+<td style="text-align:left;">
+1080 (-80), FDP 2.6% (5.7%)
+</td>
+<td style="text-align:left;">
+1316 (-111), FDP 6.8% (10.6%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+952 (-496), FDP 15.9% (23.5%)
+</td>
+<td style="text-align:left;">
+1057 (-415), FDP 28.6% (33.3%)
+</td>
+<td style="text-align:left;">
+1269 (-257), FDP 47.9% (50.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+16 (-2), FDP 0.0% (18.2%)
+</td>
+<td style="text-align:left;">
+20 (-5), FDP 0.0% (26.5%)
+</td>
+<td style="text-align:left;">
+23 (-7), FDP 0.0% (44.4%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1370 (-110), FDP 2.1% (4.3%)
+</td>
+<td style="text-align:left;">
+1480 (-121), FDP 5.7% (8.6%)
+</td>
+<td style="text-align:left;">
+1658 (-132), FDP 17.8% (20.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1229 (-338), FDP 1.6% (17.4%)
+</td>
+<td style="text-align:left;">
+1317 (-387), FDP 2.9% (21.9%)
+</td>
+<td style="text-align:left;">
+1462 (-418), FDP 10.5% (30.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1152 (-84), FDP 3.5% (6.4%)
+</td>
+<td style="text-align:left;">
+1314 (-97), FDP 6.7% (10.0%)
+</td>
+<td style="text-align:left;">
+1569 (-116), FDP 17.6% (20.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+977 (-267), FDP 1.8% (27.5%)
+</td>
+<td style="text-align:left;">
+1099 (-319), FDP 4.8% (31.9%)
+</td>
+<td style="text-align:left;">
+1280 (-406), FDP 12.6% (41.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+864 (-566), FDP 32.3% (34.8%)
+</td>
+<td style="text-align:left;">
+894 (-561), FDP 45.4% (45.1%)
+</td>
+<td style="text-align:left;">
+931 (-575), FDP 63.7% (59.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+11 (-10), FDP 0.0% (19.2%)
+</td>
+<td style="text-align:left;">
+14 (-12), FDP 0.0% (23.5%)
+</td>
+<td style="text-align:left;">
+20 (-10), FDP 4.8% (38.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1279 (-61), FDP 1.5% (2.9%)
+</td>
+<td style="text-align:left;">
+1394 (-62), FDP 4.3% (6.1%)
+</td>
+<td style="text-align:left;">
+1559 (-69), FDP 15.1% (17.2%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1002 (-147), FDP 0.6% (13.0%)
+</td>
+<td style="text-align:left;">
+1058 (-186), FDP 1.4% (16.1%)
+</td>
+<td style="text-align:left;">
+1146 (-254), FDP 5.1% (22.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1117 (-71), FDP 1.9% (6.2%)
+</td>
+<td style="text-align:left;">
+1248 (-87), FDP 5.1% (9.3%)
+</td>
+<td style="text-align:left;">
+1498 (-98), FDP 15.2% (19.6%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+823 (-94), FDP 0.5% (14.1%)
+</td>
+<td style="text-align:left;">
+903 (-131), FDP 2.6% (21.2%)
+</td>
+<td style="text-align:left;">
+1022 (-218), FDP 7.9% (32.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+748 (-669), FDP 25.9% (29.3%)
+</td>
+<td style="text-align:left;">
+781 (-675), FDP 41.5% (40.8%)
+</td>
+<td style="text-align:left;">
+865 (-640), FDP 61.9% (56.7%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+11 (-10), FDP 0.0% (19.2%)
+</td>
+<td style="text-align:left;">
+14 (-12), FDP 0.0% (23.5%)
+</td>
+<td style="text-align:left;">
+20 (-10), FDP 4.8% (38.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1284 (-56), FDP 1.5% (2.9%)
+</td>
+<td style="text-align:left;">
+1394 (-66), FDP 4.3% (6.1%)
+</td>
+<td style="text-align:left;">
+1560 (-68), FDP 15.1% (17.2%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1003 (-147), FDP 0.6% (12.9%)
+</td>
+<td style="text-align:left;">
+1058 (-186), FDP 1.4% (16.1%)
+</td>
+<td style="text-align:left;">
+1144 (-257), FDP 5.1% (22.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1117 (-71), FDP 1.9% (6.2%)
+</td>
+<td style="text-align:left;">
+1248 (-86), FDP 5.1% (9.3%)
+</td>
+<td style="text-align:left;">
+1497 (-98), FDP 15.2% (19.6%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+822 (-95), FDP 0.5% (14.1%)
+</td>
+<td style="text-align:left;">
+902 (-133), FDP 2.6% (21.2%)
+</td>
+<td style="text-align:left;">
+1022 (-218), FDP 7.9% (32.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+748 (-669), FDP 25.9% (29.3%)
+</td>
+<td style="text-align:left;">
+781 (-675), FDP 41.5% (40.8%)
+</td>
+<td style="text-align:left;">
+865 (-640), FDP 61.9% (56.7%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_posterior
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+17 (-4), FDP 0.0% (19.2%)
+</td>
+<td style="text-align:left;">
+22 (-5), FDP 4.3% (22.9%)
+</td>
+<td style="text-align:left;">
+25 (-5), FDP 10.7% (40.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_posterior
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1383 (-26), FDP 2.3% (4.3%)
+</td>
+<td style="text-align:left;">
+1492 (-37), FDP 5.9% (8.2%)
+</td>
+<td style="text-align:left;">
+1680 (-43), FDP 17.9% (19.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_posterior
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1292 (-182), FDP 1.7% (20.7%)
+</td>
+<td style="text-align:left;">
+1401 (-195), FDP 3.4% (23.3%)
+</td>
+<td style="text-align:left;">
+1558 (-221), FDP 11.6% (30.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_posterior
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1164 (-51), FDP 3.7% (8.2%)
+</td>
+<td style="text-align:left;">
+1318 (-57), FDP 7.0% (11.2%)
+</td>
+<td style="text-align:left;">
+1587 (-57), FDP 18.2% (21.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_posterior
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+988 (-241), FDP 2.3% (30.7%)
+</td>
+<td style="text-align:left;">
+1124 (-234), FDP 5.5% (34.1%)
+</td>
+<td style="text-align:left;">
+1317 (-272), FDP 13.4% (40.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_posterior
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+886 (-541), FDP 33.1% (33.0%)
+</td>
+<td style="text-align:left;">
+903 (-549), FDP 46.2% (43.7%)
+</td>
+<td style="text-align:left;">
+944 (-558), FDP 64.3% (58.3%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+17 (-4), FDP 5.6% (16.0%)
+</td>
+<td style="text-align:left;">
+21 (-5), FDP 4.5% (23.5%)
+</td>
+<td style="text-align:left;">
+26 (-4), FDP 10.3% (40.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1312 (-25), FDP 1.6% (3.0%)
+</td>
+<td style="text-align:left;">
+1427 (-26), FDP 4.5% (6.1%)
+</td>
+<td style="text-align:left;">
+1597 (-33), FDP 15.5% (16.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1146 (-154), FDP 1.5% (18.9%)
+</td>
+<td style="text-align:left;">
+1222 (-196), FDP 2.6% (22.7%)
+</td>
+<td style="text-align:left;">
+1365 (-230), FDP 8.8% (29.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1159 (-37), FDP 3.3% (6.9%)
+</td>
+<td style="text-align:left;">
+1302 (-42), FDP 6.5% (10.5%)
+</td>
+<td style="text-align:left;">
+1568 (-52), FDP 17.0% (20.6%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+926 (-236), FDP 1.9% (31.9%)
+</td>
+<td style="text-align:left;">
+1051 (-249), FDP 4.6% (34.4%)
+</td>
+<td style="text-align:left;">
+1264 (-279), FDP 11.4% (40.1%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+885 (-540), FDP 29.1% (30.5%)
+</td>
+<td style="text-align:left;">
+908 (-551), FDP 43.2% (41.7%)
+</td>
+<td style="text-align:left;">
+943 (-559), FDP 62.6% (57.2%)
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section><section id="level-means-from-the-reference-grid-of-the-design" class="level2"><h2 class="anchored" data-anchor-id="level-means-from-the-reference-grid-of-the-design">1.19.0: level means from the reference grid of the design</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-19-0">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.18.0: 0 of 86 method and dataset pairs moved.</p>
+</section><section id="rescue-observed-values-below-the-lod-stay" class="level2"><h2 class="anchored" data-anchor-id="rescue-observed-values-below-the-lod-stay">1.17.1: rescue: observed values below the LOD stay</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-17-1">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.17.0: 10 of 10 method and dataset pairs moved.</p>
+<div style="overflow-x: auto;">
+<table class="table table-condensed">
+<caption>
+TP and FDP at FDR 5%, 10% and 25%, 1.17.1 against 1.17.0.
+</caption>
+<thead><tr>
+<th style="text-align:left;">
+method
+</th>
+<th style="text-align:left;">
+dataset
+</th>
+<th style="text-align:left;">
+FDR 5%
+</th>
+<th style="text-align:left;">
+FDR 10%
+</th>
+<th style="text-align:left;">
+FDR 25%
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+21 (+0), FDP 19.2% (19.2%)
+</td>
+<td style="text-align:left;">
+24 (+1), FDP 20.0% (20.7%)
+</td>
+<td style="text-align:left;">
+31 (+0), FDP 29.5% (29.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1251 (+1), FDP 2.6% (2.6%)
+</td>
+<td style="text-align:left;">
+1384 (+1), FDP 3.7% (3.7%)
+</td>
+<td style="text-align:left;">
+1593 (-2), FDP 8.0% (7.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+993 (+0), FDP 3.5% (3.5%)
+</td>
+<td style="text-align:left;">
+1160 (+0), FDP 5.7% (5.6%)
+</td>
+<td style="text-align:left;">
+1427 (-1), FDP 10.6% (10.4%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1448 (+7), FDP 23.5% (23.2%)
+</td>
+<td style="text-align:left;">
+1472 (+8), FDP 33.3% (33.1%)
+</td>
+<td style="text-align:left;">
+1526 (+17), FDP 50.9% (50.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+18 (+1), FDP 18.2% (19.0%)
+</td>
+<td style="text-align:left;">
+25 (+1), FDP 26.5% (27.3%)
+</td>
+<td style="text-align:left;">
+30 (+0), FDP 44.4% (44.4%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1480 (+1), FDP 4.3% (4.2%)
+</td>
+<td style="text-align:left;">
+1601 (+1), FDP 8.6% (8.4%)
+</td>
+<td style="text-align:left;">
+1790 (-1), FDP 20.5% (20.6%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1567 (+6), FDP 17.4% (16.7%)
+</td>
+<td style="text-align:left;">
+1704 (+9), FDP 21.9% (21.1%)
+</td>
+<td style="text-align:left;">
+1880 (+8), FDP 30.9% (29.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1236 (+0), FDP 6.4% (6.3%)
+</td>
+<td style="text-align:left;">
+1411 (+0), FDP 10.0% (9.7%)
+</td>
+<td style="text-align:left;">
+1685 (+2), FDP 20.9% (20.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+1244 (+4), FDP 27.5% (26.8%)
+</td>
+<td style="text-align:left;">
+1418 (+5), FDP 31.9% (31.2%)
+</td>
+<td style="text-align:left;">
+1686 (+7), FDP 41.0% (40.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1430 (+12), FDP 34.8% (34.6%)
+</td>
+<td style="text-align:left;">
+1455 (+8), FDP 45.1% (45.0%)
+</td>
+<td style="text-align:left;">
+1506 (+15), FDP 59.0% (59.0%)
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section><section id="curve-modes-weight-of-a-typical-observation-new-mode-posterior" class="level2"><h2 class="anchored" data-anchor-id="curve-modes-weight-of-a-typical-observation-new-mode-posterior">1.17.0: curve modes: weight of a typical observation; new mode posterior</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-17-0">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.16.0: 18 of 18 method and dataset pairs moved.</p>
+<div style="overflow-x: auto;">
+<table class="table table-condensed">
+<caption>
+TP and FDP at FDR 5%, 10% and 25%, 1.17.0 against 1.16.0.
+</caption>
+<thead><tr>
+<th style="text-align:left;">
+method
+</th>
+<th style="text-align:left;">
+dataset
+</th>
+<th style="text-align:left;">
+FDR 5%
+</th>
+<th style="text-align:left;">
+FDR 10%
+</th>
+<th style="text-align:left;">
+FDR 25%
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+21 (+1), FDP 19.2% (16.7%)
+</td>
+<td style="text-align:left;">
+26 (+1), FDP 23.5% (24.2%)
+</td>
+<td style="text-align:left;">
+30 (+0), FDP 38.8% (40.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1340 (-12), FDP 2.9% (3.0%)
+</td>
+<td style="text-align:left;">
+1456 (-17), FDP 6.1% (6.2%)
+</td>
+<td style="text-align:left;">
+1628 (-16), FDP 17.2% (17.1%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1149 (-76), FDP 13.0% (12.5%)
+</td>
+<td style="text-align:left;">
+1244 (-100), FDP 16.1% (16.4%)
+</td>
+<td style="text-align:left;">
+1400 (-127), FDP 22.9% (23.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1188 (+0), FDP 6.2% (6.2%)
+</td>
+<td style="text-align:left;">
+1335 (-5), FDP 9.3% (9.3%)
+</td>
+<td style="text-align:left;">
+1596 (-3), FDP 19.6% (19.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+917 (-76), FDP 14.1% (21.7%)
+</td>
+<td style="text-align:left;">
+1034 (-109), FDP 21.2% (28.4%)
+</td>
+<td style="text-align:left;">
+1240 (-151), FDP 32.9% (37.2%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1417 (-7), FDP 29.3% (30.5%)
+</td>
+<td style="text-align:left;">
+1456 (+2), FDP 40.8% (41.8%)
+</td>
+<td style="text-align:left;">
+1505 (+0), FDP 56.7% (57.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+21 (+1), FDP 19.2% (16.7%)
+</td>
+<td style="text-align:left;">
+26 (+1), FDP 23.5% (24.2%)
+</td>
+<td style="text-align:left;">
+30 (+0), FDP 38.8% (40.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1340 (-12), FDP 2.9% (3.0%)
+</td>
+<td style="text-align:left;">
+1460 (-12), FDP 6.1% (6.2%)
+</td>
+<td style="text-align:left;">
+1628 (-16), FDP 17.2% (17.1%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1150 (-75), FDP 12.9% (12.5%)
+</td>
+<td style="text-align:left;">
+1244 (-100), FDP 16.1% (16.4%)
+</td>
+<td style="text-align:left;">
+1401 (-126), FDP 22.9% (23.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1188 (+0), FDP 6.2% (6.2%)
+</td>
+<td style="text-align:left;">
+1334 (-6), FDP 9.3% (9.3%)
+</td>
+<td style="text-align:left;">
+1595 (-4), FDP 19.6% (19.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+917 (-76), FDP 14.1% (21.7%)
+</td>
+<td style="text-align:left;">
+1035 (-110), FDP 21.2% (28.3%)
+</td>
+<td style="text-align:left;">
+1240 (-151), FDP 32.9% (37.2%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection_p0_sample
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1417 (-7), FDP 29.3% (30.5%)
+</td>
+<td style="text-align:left;">
+1456 (+2), FDP 40.8% (41.7%)
+</td>
+<td style="text-align:left;">
+1505 (+0), FDP 56.7% (57.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+21 (+1), FDP 16.0% (16.7%)
+</td>
+<td style="text-align:left;">
+26 (+2), FDP 23.5% (25.0%)
+</td>
+<td style="text-align:left;">
+30 (+0), FDP 40.0% (40.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1337 (-10), FDP 3.0% (3.0%)
+</td>
+<td style="text-align:left;">
+1453 (-16), FDP 6.1% (6.2%)
+</td>
+<td style="text-align:left;">
+1630 (-13), FDP 16.8% (16.9%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1300 (-39), FDP 18.9% (16.5%)
+</td>
+<td style="text-align:left;">
+1418 (-44), FDP 22.7% (20.5%)
+</td>
+<td style="text-align:left;">
+1595 (-54), FDP 29.5% (27.4%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1196 (-4), FDP 6.9% (7.0%)
+</td>
+<td style="text-align:left;">
+1344 (-10), FDP 10.5% (10.5%)
+</td>
+<td style="text-align:left;">
+1620 (-3), FDP 20.6% (20.6%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+1162 (-9), FDP 31.9% (31.4%)
+</td>
+<td style="text-align:left;">
+1300 (-43), FDP 34.4% (34.3%)
+</td>
+<td style="text-align:left;">
+1543 (-31), FDP 40.1% (41.4%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_tobit
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1425 (-3), FDP 30.5% (31.0%)
+</td>
+<td style="text-align:left;">
+1459 (+1), FDP 41.7% (42.3%)
+</td>
+<td style="text-align:left;">
+1502 (-1), FDP 57.2% (57.2%)
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section><section id="new-modes-tobit-and-detection_p0_sample" class="level2"><h2 class="anchored" data-anchor-id="new-modes-tobit-and-detection_p0_sample">1.16.0: new modes tobit and detection_p0_sample</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-16-0">Formulas</a> in the prolfqua vignette.</p>
+<p>No recorded version before 1.16.0 with these methods, or 1.16.0 not recorded.</p>
+</section><section id="detection-random-loss-out-of-the-weight-p" class="level2"><h2 class="anchored" data-anchor-id="detection-random-loss-out-of-the-weight-p">1.15.0: detection: random loss out of the weight P</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-15-0">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.14.0: 6 of 6 method and dataset pairs moved.</p>
+<div style="overflow-x: auto;">
+<table class="table table-condensed">
+<caption>
+TP and FDP at FDR 5%, 10% and 25%, 1.15.0 against 1.14.0.
+</caption>
+<thead><tr>
+<th style="text-align:left;">
+method
+</th>
+<th style="text-align:left;">
+dataset
+</th>
+<th style="text-align:left;">
+FDR 5%
+</th>
+<th style="text-align:left;">
+FDR 10%
+</th>
+<th style="text-align:left;">
+FDR 25%
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+20 (+0), FDP 16.7% (16.7%)
+</td>
+<td style="text-align:left;">
+25 (+0), FDP 24.2% (24.2%)
+</td>
+<td style="text-align:left;">
+30 (+0), FDP 40.0% (38.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1352 (+1), FDP 3.0% (3.0%)
+</td>
+<td style="text-align:left;">
+1473 (+4), FDP 6.2% (6.2%)
+</td>
+<td style="text-align:left;">
+1644 (+1), FDP 17.1% (17.1%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1225 (+6), FDP 12.5% (12.4%)
+</td>
+<td style="text-align:left;">
+1344 (+4), FDP 16.4% (16.2%)
+</td>
+<td style="text-align:left;">
+1527 (+5), FDP 23.5% (23.4%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1188 (+0), FDP 6.2% (6.2%)
+</td>
+<td style="text-align:left;">
+1340 (+1), FDP 9.3% (9.3%)
+</td>
+<td style="text-align:left;">
+1599 (+1), FDP 19.5% (19.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+993 (+2), FDP 21.7% (21.8%)
+</td>
+<td style="text-align:left;">
+1143 (+1), FDP 28.4% (28.3%)
+</td>
+<td style="text-align:left;">
+1391 (+2), FDP 37.2% (37.2%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1424 (+1), FDP 30.5% (30.5%)
+</td>
+<td style="text-align:left;">
+1454 (+1), FDP 41.8% (41.6%)
+</td>
+<td style="text-align:left;">
+1505 (+0), FDP 57.0% (57.0%)
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section><section id="lod-10-quantile-of-the-values-of-rarely-observed-groups" class="level2"><h2 class="anchored" data-anchor-id="lod-10-quantile-of-the-values-of-rarely-observed-groups">1.14.0: LOD: 10% quantile of the values of rarely observed groups</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-14-0">Formulas</a> in the prolfqua vignette.</p>
+<p>Against 1.13.0: 16 of 16 method and dataset pairs moved.</p>
+<div style="overflow-x: auto;">
+<table class="table table-condensed">
+<caption>
+TP and FDP at FDR 5%, 10% and 25%, 1.14.0 against 1.13.0.
+</caption>
+<thead><tr>
+<th style="text-align:left;">
+method
+</th>
+<th style="text-align:left;">
+dataset
+</th>
+<th style="text-align:left;">
+FDR 5%
+</th>
+<th style="text-align:left;">
+FDR 10%
+</th>
+<th style="text-align:left;">
+FDR 25%
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+21 (+3), FDP 19.2% (0.0%)
+</td>
+<td style="text-align:left;">
+23 (+3), FDP 20.7% (4.8%)
+</td>
+<td style="text-align:left;">
+31 (+7), FDP 29.5% (7.7%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1250 (+58), FDP 2.6% (1.4%)
+</td>
+<td style="text-align:left;">
+1383 (+65), FDP 3.7% (2.0%)
+</td>
+<td style="text-align:left;">
+1595 (+83), FDP 7.9% (5.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+993 (+56), FDP 3.5% (1.2%)
+</td>
+<td style="text-align:left;">
+1160 (+65), FDP 5.6% (3.2%)
+</td>
+<td style="text-align:left;">
+1428 (+80), FDP 10.4% (7.7%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_hurdle_nested
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1441 (+244), FDP 23.2% (19.4%)
+</td>
+<td style="text-align:left;">
+1464 (+218), FDP 33.1% (29.8%)
+</td>
+<td style="text-align:left;">
+1509 (+159), FDP 50.8% (49.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+17 (+1), FDP 19.0% (11.1%)
+</td>
+<td style="text-align:left;">
+24 (+3), FDP 27.3% (8.7%)
+</td>
+<td style="text-align:left;">
+30 (+6), FDP 44.4% (14.3%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1479 (+63), FDP 4.2% (2.9%)
+</td>
+<td style="text-align:left;">
+1600 (+66), FDP 8.4% (6.4%)
+</td>
+<td style="text-align:left;">
+1791 (+72), FDP 20.6% (18.5%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1561 (+181), FDP 16.7% (5.3%)
+</td>
+<td style="text-align:left;">
+1695 (+187), FDP 21.1% (8.9%)
+</td>
+<td style="text-align:left;">
+1872 (+197), FDP 29.8% (17.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1236 (+70), FDP 6.3% (4.0%)
+</td>
+<td style="text-align:left;">
+1411 (+75), FDP 9.7% (7.3%)
+</td>
+<td style="text-align:left;">
+1683 (+88), FDP 20.8% (18.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+1240 (+173), FDP 26.8% (8.2%)
+</td>
+<td style="text-align:left;">
+1413 (+213), FDP 31.2% (12.5%)
+</td>
+<td style="text-align:left;">
+1679 (+254), FDP 40.0% (21.7%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1418 (+296), FDP 34.6% (32.1%)
+</td>
+<td style="text-align:left;">
+1447 (+284), FDP 45.0% (44.2%)
+</td>
+<td style="text-align:left;">
+1491 (+264), FDP 59.0% (60.0%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+CPTAC_MaxQuant
+</td>
+<td style="text-align:left;">
+20 (+6), FDP 16.7% (6.7%)
+</td>
+<td style="text-align:left;">
+25 (+6), FDP 24.2% (17.4%)
+</td>
+<td style="text-align:left;">
+30 (+6), FDP 38.8% (27.3%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_MSstats
+</td>
+<td style="text-align:left;">
+1351 (+4), FDP 3.0% (2.0%)
+</td>
+<td style="text-align:left;">
+1469 (+14), FDP 6.2% (5.4%)
+</td>
+<td style="text-align:left;">
+1643 (-3), FDP 17.1% (17.1%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_FragPipe_protein
+</td>
+<td style="text-align:left;">
+1219 (+23), FDP 12.4% (7.5%)
+</td>
+<td style="text-align:left;">
+1340 (+10), FDP 16.2% (12.3%)
+</td>
+<td style="text-align:left;">
+1522 (-7), FDP 23.4% (21.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant
+</td>
+<td style="text-align:left;">
+1188 (+46), FDP 6.2% (3.5%)
+</td>
+<td style="text-align:left;">
+1339 (+48), FDP 9.3% (6.7%)
+</td>
+<td style="text-align:left;">
+1598 (+51), FDP 19.5% (18.1%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+IonStar_MaxQuant_protein
+</td>
+<td style="text-align:left;">
+991 (-1), FDP 21.8% (12.0%)
+</td>
+<td style="text-align:left;">
+1142 (-4), FDP 28.3% (16.5%)
+</td>
+<td style="text-align:left;">
+1389 (+18), FDP 37.2% (27.8%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+prolfqua_lm_impute_detection
+</td>
+<td style="text-align:left;">
+SingleCell_DIANN
+</td>
+<td style="text-align:left;">
+1423 (+264), FDP 30.5% (30.8%)
+</td>
+<td style="text-align:left;">
+1453 (+232), FDP 41.6% (42.8%)
+</td>
+<td style="text-align:left;">
+1505 (+181), FDP 57.0% (58.7%)
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section><section id="lod_weight-new-mode-detection" class="level2"><h2 class="anchored" data-anchor-id="lod_weight-new-mode-detection">1.13.0: lod_weight; new mode detection</h2>
+<p><a href="https://fgcz.github.io/prolfqua/articles/LMImputeModels.html#change-1-13-0">Formulas</a> in the prolfqua vignette.</p>
+<p>No recorded version before 1.13.0 with these methods, or 1.13.0 not recorded.</p>
+</section></section><section id="moves-without-a-documented-change" class="level1"><h1>Moves without a documented change</h1>
+<p>Method and dataset pairs whose TP or FP moved in a version whose changes do not name the method: either a change is missing from the vignette, or a change touched more methods than listed.</p>
+<p>None.</p>
+</section><section id="tp-and-fdp-across-versions" class="level1"><h1>TP and FDP across versions</h1>
+<p>One figure per dataset: TP (left) and FDP (right) at FDR 5%, 10% and 25% (rows); the dashed line marks the nominal FDR.</p>
+<section id="cptac_maxquant" class="level2"><h2 class="anchored" data-anchor-id="cptac_maxquant">CPTAC_MaxQuant</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="Score_history_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="864"></p>
+<figcaption>CPTAC_MaxQuant: true positives and false discovery proportion among the proteins called at an FDR of 5%, 10% and 25%, all contrasts pooled, per prolfqua version. Lines join the versions of a prolfqua model; MSstats, proDA and msqrob2 at their latest recorded run.</figcaption></figure>
+</div>
+</div>
 </div>
 </section><section id="ionstar_fragpipe_msstats" class="level2"><h2 class="anchored" data-anchor-id="ionstar_fragpipe_msstats">IonStar_FragPipe_MSstats</h2>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="Score_history_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="864"></p>
-<figcaption>pAUC_10 on IonStar_FragPipe_MSstats per prolfqua release: partial area under the ROC curve up to a false positive rate of 0.1 (0 to 100), all contrasts pooled, separating ECOLI proteins (changed) from HUMAN proteins (unchanged). Panels rank proteins by fold change (log_fc), by p-value signed by the fold change (scaled.p_value) and by t statistic. Lines join the releases of a prolfqua model. Colour: model family as in the prolfqua factory figure; shape: model within its family; grey open shapes: MSstats, proDA and msqrob2 at their latest recorded run.</figcaption></figure>
+<figure class="figure"><p><img src="Score_history_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="864"></p>
+<figcaption>IonStar_FragPipe_MSstats: true positives and false discovery proportion among the proteins called at an FDR of 5%, 10% and 25%, all contrasts pooled, per prolfqua version. Lines join the versions of a prolfqua model; MSstats, proDA and msqrob2 at their latest recorded run.</figcaption></figure>
 </div>
 </div>
-</div>
-<div style="overflow-x: auto;">
-<table class="table table-condensed">
-<caption>
-pAUC_10 on IonStar_FragPipe_MSstats at the latest release of each model, all contrasts pooled, for ranking by fold change, scaled p-value and t statistic; sorted by scaled p-value. In parentheses: change from the model’s previous recorded release, where there is one. MSstats, proDA and msqrob2 labelled with their version. All scores, also per contrast: <a href="https://github.com/prolfqua/prolfquabenchmark/blob/main/inst/extdata/score_history.tsv">score_history.tsv</a>.
-</caption>
-<thead><tr>
-<th style="text-align:left;">
-model
-</th>
-<th style="text-align:left;">
-release
-</th>
-<th style="text-align:left;">
-log_fc
-</th>
-<th style="text-align:left;">
-scaled.p_value
-</th>
-<th style="text-align:left;">
-t_statistic
-</th>
-</tr></thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-prolfqua_ropecaV2_nested
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-76.5
-</td>
-<td style="text-align:left;">
-91.6
-</td>
-<td style="text-align:left;">
-92.0
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_ropeca_nested
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-75.4
-</td>
-<td style="text-align:left;">
-90.2
-</td>
-<td style="text-align:left;">
-90.0
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_rlm
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-80.2
-</td>
-<td style="text-align:left;">
-87.1
-</td>
-<td style="text-align:left;">
-86.7
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_deqms_voom
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-77.7
-</td>
-<td style="text-align:left;">
-86.2
-</td>
-<td style="text-align:left;">
-86.3
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_lm
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-77.7
-</td>
-<td style="text-align:left;">
-86.2
-</td>
-<td style="text-align:left;">
-86.2
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_limma
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-77.7
-</td>
-<td style="text-align:left;">
-86.2
-</td>
-<td style="text-align:left;">
-86.2
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_deqms
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-77.7
-</td>
-<td style="text-align:left;">
-86.2
-</td>
-<td style="text-align:left;">
-86.2
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_lm_impute
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-75.3
-</td>
-<td style="text-align:left;">
-84.1
-</td>
-<td style="text-align:left;">
-84.1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-msqrob2_hurdle (msqrob2 1.20.0)
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-77.3
-</td>
-<td style="text-align:left;">
-83.9
-</td>
-<td style="text-align:left;">
-83.1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_hurdle_nested
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-75.3
-</td>
-<td style="text-align:left;">
-83.9
-</td>
-<td style="text-align:left;">
-84.1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-msqrob2 1.20.0
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-77.3
-</td>
-<td style="text-align:left;">
-83.4
-</td>
-<td style="text-align:left;">
-83.1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_limpa
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-77.6
-</td>
-<td style="text-align:left;">
-82.9
-</td>
-<td style="text-align:left;">
-82.9
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-MSstats 4.20.0
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-74.5
-</td>
-<td style="text-align:left;">
-81.5
-</td>
-<td style="text-align:left;">
-81.5
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_lmer_nested
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-74.5
-</td>
-<td style="text-align:left;">
-80.6
-</td>
-<td style="text-align:left;">
-80.8
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_limpa_nested
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-75.2
-</td>
-<td style="text-align:left;">
-79.0
-</td>
-<td style="text-align:left;">
-79.0
-</td>
-</tr>
-</tbody>
-</table>
 </div>
 </section><section id="ionstar_fragpipe_protein" class="level2"><h2 class="anchored" data-anchor-id="ionstar_fragpipe_protein">IonStar_FragPipe_protein</h2>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="Score_history_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="864"></p>
-<figcaption>pAUC_10 on IonStar_FragPipe_protein per prolfqua release: partial area under the ROC curve up to a false positive rate of 0.1 (0 to 100), all contrasts pooled, separating ECOLI proteins (changed) from HUMAN proteins (unchanged). Panels rank proteins by fold change (log_fc), by p-value signed by the fold change (scaled.p_value) and by t statistic. Lines join the releases of a prolfqua model. Colour: model family as in the prolfqua factory figure; shape: model within its family; grey open shapes: MSstats, proDA and msqrob2 at their latest recorded run.</figcaption></figure>
+<figure class="figure"><p><img src="Score_history_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="864"></p>
+<figcaption>IonStar_FragPipe_protein: true positives and false discovery proportion among the proteins called at an FDR of 5%, 10% and 25%, all contrasts pooled, per prolfqua version. Lines join the versions of a prolfqua model; MSstats, proDA and msqrob2 at their latest recorded run.</figcaption></figure>
 </div>
 </div>
-</div>
-<div style="overflow-x: auto;">
-<table class="table table-condensed">
-<caption>
-pAUC_10 on IonStar_FragPipe_protein at the latest release of each model, all contrasts pooled, for ranking by fold change, scaled p-value and t statistic; sorted by scaled p-value. In parentheses: change from the model’s previous recorded release, where there is one. MSstats, proDA and msqrob2 labelled with their version. All scores, also per contrast: <a href="https://github.com/prolfqua/prolfquabenchmark/blob/main/inst/extdata/score_history.tsv">score_history.tsv</a>.
-</caption>
-<thead><tr>
-<th style="text-align:left;">
-model
-</th>
-<th style="text-align:left;">
-release
-</th>
-<th style="text-align:left;">
-log_fc
-</th>
-<th style="text-align:left;">
-scaled.p_value
-</th>
-<th style="text-align:left;">
-t_statistic
-</th>
-</tr></thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-msqrob2_protein (msqrob2 1.20.0)
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-86.6
-</td>
-<td style="text-align:left;">
-96.1
-</td>
-<td style="text-align:left;">
-95.8
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_lm
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-80.1
-</td>
-<td style="text-align:left;">
-91.8
-</td>
-<td style="text-align:left;">
-91.7
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_deqms
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-80.1
-</td>
-<td style="text-align:left;">
-91.6
-</td>
-<td style="text-align:left;">
-91.7
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_limma
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-80.1
-</td>
-<td style="text-align:left;">
-91.5
-</td>
-<td style="text-align:left;">
-91.1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_rlm
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-81.1
-</td>
-<td style="text-align:left;">
-91.1
-</td>
-<td style="text-align:left;">
-90.3
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_deqms_voom
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-80.1
-</td>
-<td style="text-align:left;">
-89.1
-</td>
-<td style="text-align:left;">
-89.2
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_lm_impute
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-70.1
-</td>
-<td style="text-align:left;">
-80.4
-</td>
-<td style="text-align:left;">
-79.4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-proDA 1.26.0
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-61.7
-</td>
-<td style="text-align:left;">
-80.0
-</td>
-<td style="text-align:left;">
-80.0
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_limpa
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-75.6
-</td>
-<td style="text-align:left;">
-75.6
-</td>
-<td style="text-align:left;">
-75.7
-</td>
-</tr>
-</tbody>
-</table>
 </div>
 </section><section id="ionstar_maxquant" class="level2"><h2 class="anchored" data-anchor-id="ionstar_maxquant">IonStar_MaxQuant</h2>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="Score_history_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="864"></p>
-<figcaption>pAUC_10 on IonStar_MaxQuant per prolfqua release: partial area under the ROC curve up to a false positive rate of 0.1 (0 to 100), all contrasts pooled, separating ECOLI proteins (changed) from HUMAN proteins (unchanged). Panels rank proteins by fold change (log_fc), by p-value signed by the fold change (scaled.p_value) and by t statistic. Lines join the releases of a prolfqua model. Colour: model family as in the prolfqua factory figure; shape: model within its family; grey open shapes: MSstats, proDA and msqrob2 at their latest recorded run.</figcaption></figure>
+<figure class="figure"><p><img src="Score_history_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="864"></p>
+<figcaption>IonStar_MaxQuant: true positives and false discovery proportion among the proteins called at an FDR of 5%, 10% and 25%, all contrasts pooled, per prolfqua version. Lines join the versions of a prolfqua model; MSstats, proDA and msqrob2 at their latest recorded run.</figcaption></figure>
 </div>
 </div>
-</div>
-<div style="overflow-x: auto;">
-<table class="table table-condensed">
-<caption>
-pAUC_10 on IonStar_MaxQuant at the latest release of each model, all contrasts pooled, for ranking by fold change, scaled p-value and t statistic; sorted by scaled p-value. In parentheses: change from the model’s previous recorded release, where there is one. MSstats, proDA and msqrob2 labelled with their version. All scores, also per contrast: <a href="https://github.com/prolfqua/prolfquabenchmark/blob/main/inst/extdata/score_history.tsv">score_history.tsv</a>.
-</caption>
-<thead><tr>
-<th style="text-align:left;">
-model
-</th>
-<th style="text-align:left;">
-release
-</th>
-<th style="text-align:left;">
-log_fc
-</th>
-<th style="text-align:left;">
-scaled.p_value
-</th>
-<th style="text-align:left;">
-t_statistic
-</th>
-</tr></thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-prolfqua_ropecaV2_nested
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-64.0
-</td>
-<td style="text-align:left;">
-77.9
-</td>
-<td style="text-align:left;">
-77.9
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_ropeca_nested
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-63.0
-</td>
-<td style="text-align:left;">
-77.1
-</td>
-<td style="text-align:left;">
-75.8
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_lm
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-67.1
-</td>
-<td style="text-align:left;">
-75.6
-</td>
-<td style="text-align:left;">
-75.6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_limma
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-67.1
-</td>
-<td style="text-align:left;">
-75.6
-</td>
-<td style="text-align:left;">
-75.5
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_deqms
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-67.1
-</td>
-<td style="text-align:left;">
-75.4
-</td>
-<td style="text-align:left;">
-75.4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_rlm
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-69.1
-</td>
-<td style="text-align:left;">
-75.2
-</td>
-<td style="text-align:left;">
-74.9
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_lm_impute
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-66.4
-</td>
-<td style="text-align:left;">
-73.9
-</td>
-<td style="text-align:left;">
-73.9
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-msqrob2_hurdle (msqrob2 1.20.0)
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-66.2
-</td>
-<td style="text-align:left;">
-73.6
-</td>
-<td style="text-align:left;">
-72.9
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_hurdle_nested
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-66.4
-</td>
-<td style="text-align:left;">
-73.4
-</td>
-<td style="text-align:left;">
-73.9
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_lmer_nested
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-66.3
-</td>
-<td style="text-align:left;">
-73.2
-</td>
-<td style="text-align:left;">
-73.4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-msqrob2 1.20.0
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-66.2
-</td>
-<td style="text-align:left;">
-73.1
-</td>
-<td style="text-align:left;">
-72.9
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_limpa
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-69.3
-</td>
-<td style="text-align:left;">
-72.9
-</td>
-<td style="text-align:left;">
-72.9
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_limpa_nested
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-63.4
-</td>
-<td style="text-align:left;">
-72.5
-</td>
-<td style="text-align:left;">
-72.5
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_deqms_voom
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-67.0
-</td>
-<td style="text-align:left;">
-71.3
-</td>
-<td style="text-align:left;">
-71.3
-</td>
-</tr>
-</tbody>
-</table>
 </div>
 </section><section id="ionstar_maxquant_protein" class="level2"><h2 class="anchored" data-anchor-id="ionstar_maxquant_protein">IonStar_MaxQuant_protein</h2>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="Score_history_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="864"></p>
-<figcaption>pAUC_10 on IonStar_MaxQuant_protein per prolfqua release: partial area under the ROC curve up to a false positive rate of 0.1 (0 to 100), all contrasts pooled, separating ECOLI proteins (changed) from HUMAN proteins (unchanged). Panels rank proteins by fold change (log_fc), by p-value signed by the fold change (scaled.p_value) and by t statistic. Lines join the releases of a prolfqua model. Colour: model family as in the prolfqua factory figure; shape: model within its family; grey open shapes: MSstats, proDA and msqrob2 at their latest recorded run.</figcaption></figure>
+<figure class="figure"><p><img src="Score_history_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="864"></p>
+<figcaption>IonStar_MaxQuant_protein: true positives and false discovery proportion among the proteins called at an FDR of 5%, 10% and 25%, all contrasts pooled, per prolfqua version. Lines join the versions of a prolfqua model; MSstats, proDA and msqrob2 at their latest recorded run.</figcaption></figure>
 </div>
 </div>
 </div>
-<div style="overflow-x: auto;">
-<table class="table table-condensed">
-<caption>
-pAUC_10 on IonStar_MaxQuant_protein at the latest release of each model, all contrasts pooled, for ranking by fold change, scaled p-value and t statistic; sorted by scaled p-value. In parentheses: change from the model’s previous recorded release, where there is one. MSstats, proDA and msqrob2 labelled with their version. All scores, also per contrast: <a href="https://github.com/prolfqua/prolfquabenchmark/blob/main/inst/extdata/score_history.tsv">score_history.tsv</a>.
-</caption>
-<thead><tr>
-<th style="text-align:left;">
-model
-</th>
-<th style="text-align:left;">
-release
-</th>
-<th style="text-align:left;">
-log_fc
-</th>
-<th style="text-align:left;">
-scaled.p_value
-</th>
-<th style="text-align:left;">
-t_statistic
-</th>
-</tr></thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-msqrob2_protein (msqrob2 1.20.0)
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-86.9
-</td>
-<td style="text-align:left;">
-88.0
-</td>
-<td style="text-align:left;">
-87.9
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_rlm
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-81.1
-</td>
-<td style="text-align:left;">
-83.2
-</td>
-<td style="text-align:left;">
-82.8
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_deqms
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-81.2
-</td>
-<td style="text-align:left;">
-82.5
-</td>
-<td style="text-align:left;">
-82.6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_lm
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-81.2
-</td>
-<td style="text-align:left;">
-82.2
-</td>
-<td style="text-align:left;">
-82.3
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_limma
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-81.2
-</td>
-<td style="text-align:left;">
-81.9
-</td>
-<td style="text-align:left;">
-81.8
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_deqms_voom
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-81.2
-</td>
-<td style="text-align:left;">
-81.0
-</td>
-<td style="text-align:left;">
-81.1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_lm_impute
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-63.8
-</td>
-<td style="text-align:left;">
-65.9
-</td>
-<td style="text-align:left;">
-65.4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-proDA 1.26.0
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-49.7
-</td>
-<td style="text-align:left;">
-65.8
-</td>
-<td style="text-align:left;">
-65.8
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-prolfqua_limpa
-</td>
-<td style="text-align:left;">
-1.9.10
-</td>
-<td style="text-align:left;">
-66.3
-</td>
-<td style="text-align:left;">
-63.3
-</td>
-<td style="text-align:left;">
-63.3
-</td>
-</tr>
-</tbody>
-</table>
+</section><section id="singlecell_diann" class="level2"><h2 class="anchored" data-anchor-id="singlecell_diann">SingleCell_DIANN</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="Score_history_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="864"></p>
+<figcaption>SingleCell_DIANN: true positives and false discovery proportion among the proteins called at an FDR of 5%, 10% and 25%, all contrasts pooled, per prolfqua version. Lines join the versions of a prolfqua model; MSstats, proDA and msqrob2 at their latest recorded run.</figcaption></figure>
+</div>
+</div>
 </div>
 </section></section><section id="timings" class="level1"><h1>Timings</h1>
 <p>Median elapsed seconds over 3 repetitions, IonStar MaxQuant peptides, all proteins with at least 2 peptides. Timings compare only within one machine: R 4.6.2 aarch64-apple-darwin23.</p>
@@ -1557,9 +3060,6 @@ release
 aggregate
 </th>
 <th style="text-align:right;">
-contrasts_lm
-</th>
-<th style="text-align:right;">
 facade_limma
 </th>
 <th style="text-align:right;">
@@ -1585,9 +3085,6 @@ transform
 </td>
 <td style="text-align:right;">
 15.70
-</td>
-<td style="text-align:right;">
-10.06
 </td>
 <td style="text-align:right;">
 0.16
@@ -1616,9 +3113,6 @@ transform
 5.45
 </td>
 <td style="text-align:right;">
-2.49
-</td>
-<td style="text-align:right;">
 0.16
 </td>
 <td style="text-align:right;">
@@ -1643,9 +3137,6 @@ transform
 </td>
 <td style="text-align:right;">
 5.11
-</td>
-<td style="text-align:right;">
-2.64
 </td>
 <td style="text-align:right;">
 0.26
@@ -1674,9 +3165,6 @@ transform
 5.11
 </td>
 <td style="text-align:right;">
-2.30
-</td>
-<td style="text-align:right;">
 0.26
 </td>
 <td style="text-align:right;">
@@ -1703,9 +3191,6 @@ transform
 5.15
 </td>
 <td style="text-align:right;">
-2.44
-</td>
-<td style="text-align:right;">
 0.25
 </td>
 <td style="text-align:right;">
@@ -1722,6 +3207,812 @@ transform
 </td>
 <td style="text-align:right;">
 0.18
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.13.0
+</td>
+<td style="text-align:right;">
+5.17
+</td>
+<td style="text-align:right;">
+0.26
+</td>
+<td style="text-align:right;">
+4.47
+</td>
+<td style="text-align:right;">
+4.39
+</td>
+<td style="text-align:right;">
+6.94
+</td>
+<td style="text-align:right;">
+1.80
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.14.0
+</td>
+<td style="text-align:right;">
+5.25
+</td>
+<td style="text-align:right;">
+0.28
+</td>
+<td style="text-align:right;">
+4.47
+</td>
+<td style="text-align:right;">
+4.76
+</td>
+<td style="text-align:right;">
+7.36
+</td>
+<td style="text-align:right;">
+1.83
+</td>
+<td style="text-align:right;">
+0.20
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.15.0
+</td>
+<td style="text-align:right;">
+5.26
+</td>
+<td style="text-align:right;">
+0.26
+</td>
+<td style="text-align:right;">
+4.53
+</td>
+<td style="text-align:right;">
+4.63
+</td>
+<td style="text-align:right;">
+6.73
+</td>
+<td style="text-align:right;">
+1.83
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.16.0
+</td>
+<td style="text-align:right;">
+5.29
+</td>
+<td style="text-align:right;">
+0.26
+</td>
+<td style="text-align:right;">
+4.49
+</td>
+<td style="text-align:right;">
+4.64
+</td>
+<td style="text-align:right;">
+7.12
+</td>
+<td style="text-align:right;">
+1.86
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.17.0
+</td>
+<td style="text-align:right;">
+6.24
+</td>
+<td style="text-align:right;">
+0.27
+</td>
+<td style="text-align:right;">
+4.66
+</td>
+<td style="text-align:right;">
+4.87
+</td>
+<td style="text-align:right;">
+6.82
+</td>
+<td style="text-align:right;">
+2.25
+</td>
+<td style="text-align:right;">
+0.20
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.17.1
+</td>
+<td style="text-align:right;">
+5.54
+</td>
+<td style="text-align:right;">
+0.27
+</td>
+<td style="text-align:right;">
+4.64
+</td>
+<td style="text-align:right;">
+4.83
+</td>
+<td style="text-align:right;">
+6.90
+</td>
+<td style="text-align:right;">
+1.98
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.18.0
+</td>
+<td style="text-align:right;">
+5.23
+</td>
+<td style="text-align:right;">
+0.26
+</td>
+<td style="text-align:right;">
+4.46
+</td>
+<td style="text-align:right;">
+4.60
+</td>
+<td style="text-align:right;">
+6.97
+</td>
+<td style="text-align:right;">
+1.82
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.19.0
+</td>
+<td style="text-align:right;">
+5.19
+</td>
+<td style="text-align:right;">
+0.24
+</td>
+<td style="text-align:right;">
+4.53
+</td>
+<td style="text-align:right;">
+4.43
+</td>
+<td style="text-align:right;">
+6.94
+</td>
+<td style="text-align:right;">
+1.80
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.20.0
+</td>
+<td style="text-align:right;">
+5.25
+</td>
+<td style="text-align:right;">
+0.24
+</td>
+<td style="text-align:right;">
+4.50
+</td>
+<td style="text-align:right;">
+4.80
+</td>
+<td style="text-align:right;">
+6.96
+</td>
+<td style="text-align:right;">
+1.92
+</td>
+<td style="text-align:right;">
+0.20
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.21.0
+</td>
+<td style="text-align:right;">
+5.29
+</td>
+<td style="text-align:right;">
+0.25
+</td>
+<td style="text-align:right;">
+4.99
+</td>
+<td style="text-align:right;">
+4.68
+</td>
+<td style="text-align:right;">
+6.85
+</td>
+<td style="text-align:right;">
+1.89
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.22.0
+</td>
+<td style="text-align:right;">
+5.30
+</td>
+<td style="text-align:right;">
+0.30
+</td>
+<td style="text-align:right;">
+4.50
+</td>
+<td style="text-align:right;">
+4.69
+</td>
+<td style="text-align:right;">
+7.12
+</td>
+<td style="text-align:right;">
+1.80
+</td>
+<td style="text-align:right;">
+0.20
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.23.0
+</td>
+<td style="text-align:right;">
+5.14
+</td>
+<td style="text-align:right;">
+0.24
+</td>
+<td style="text-align:right;">
+4.41
+</td>
+<td style="text-align:right;">
+4.60
+</td>
+<td style="text-align:right;">
+6.83
+</td>
+<td style="text-align:right;">
+1.77
+</td>
+<td style="text-align:right;">
+0.18
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.24.0
+</td>
+<td style="text-align:right;">
+5.37
+</td>
+<td style="text-align:right;">
+0.26
+</td>
+<td style="text-align:right;">
+4.69
+</td>
+<td style="text-align:right;">
+4.75
+</td>
+<td style="text-align:right;">
+7.17
+</td>
+<td style="text-align:right;">
+1.90
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.24.1
+</td>
+<td style="text-align:right;">
+5.26
+</td>
+<td style="text-align:right;">
+0.25
+</td>
+<td style="text-align:right;">
+3.64
+</td>
+<td style="text-align:right;">
+4.43
+</td>
+<td style="text-align:right;">
+6.02
+</td>
+<td style="text-align:right;">
+1.85
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.24.2
+</td>
+<td style="text-align:right;">
+5.22
+</td>
+<td style="text-align:right;">
+0.26
+</td>
+<td style="text-align:right;">
+3.48
+</td>
+<td style="text-align:right;">
+4.29
+</td>
+<td style="text-align:right;">
+6.10
+</td>
+<td style="text-align:right;">
+1.80
+</td>
+<td style="text-align:right;">
+0.20
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.24.3
+</td>
+<td style="text-align:right;">
+5.35
+</td>
+<td style="text-align:right;">
+0.26
+</td>
+<td style="text-align:right;">
+3.68
+</td>
+<td style="text-align:right;">
+4.32
+</td>
+<td style="text-align:right;">
+6.02
+</td>
+<td style="text-align:right;">
+1.83
+</td>
+<td style="text-align:right;">
+0.18
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.24.4
+</td>
+<td style="text-align:right;">
+5.17
+</td>
+<td style="text-align:right;">
+0.25
+</td>
+<td style="text-align:right;">
+3.61
+</td>
+<td style="text-align:right;">
+4.26
+</td>
+<td style="text-align:right;">
+5.93
+</td>
+<td style="text-align:right;">
+1.85
+</td>
+<td style="text-align:right;">
+0.20
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.24.5
+</td>
+<td style="text-align:right;">
+5.22
+</td>
+<td style="text-align:right;">
+0.18
+</td>
+<td style="text-align:right;">
+3.54
+</td>
+<td style="text-align:right;">
+4.35
+</td>
+<td style="text-align:right;">
+6.39
+</td>
+<td style="text-align:right;">
+1.84
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.24.6
+</td>
+<td style="text-align:right;">
+5.18
+</td>
+<td style="text-align:right;">
+0.17
+</td>
+<td style="text-align:right;">
+3.52
+</td>
+<td style="text-align:right;">
+4.38
+</td>
+<td style="text-align:right;">
+5.97
+</td>
+<td style="text-align:right;">
+1.85
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.25.0
+</td>
+<td style="text-align:right;">
+5.15
+</td>
+<td style="text-align:right;">
+0.17
+</td>
+<td style="text-align:right;">
+3.47
+</td>
+<td style="text-align:right;">
+4.26
+</td>
+<td style="text-align:right;">
+5.91
+</td>
+<td style="text-align:right;">
+1.79
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.25.1
+</td>
+<td style="text-align:right;">
+4.74
+</td>
+<td style="text-align:right;">
+0.25
+</td>
+<td style="text-align:right;">
+2.53
+</td>
+<td style="text-align:right;">
+3.16
+</td>
+<td style="text-align:right;">
+4.99
+</td>
+<td style="text-align:right;">
+1.31
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.26.0
+</td>
+<td style="text-align:right;">
+4.71
+</td>
+<td style="text-align:right;">
+0.26
+</td>
+<td style="text-align:right;">
+2.55
+</td>
+<td style="text-align:right;">
+3.15
+</td>
+<td style="text-align:right;">
+5.01
+</td>
+<td style="text-align:right;">
+1.32
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.26.1
+</td>
+<td style="text-align:right;">
+4.73
+</td>
+<td style="text-align:right;">
+0.25
+</td>
+<td style="text-align:right;">
+2.63
+</td>
+<td style="text-align:right;">
+3.16
+</td>
+<td style="text-align:right;">
+5.04
+</td>
+<td style="text-align:right;">
+1.37
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.27.0
+</td>
+<td style="text-align:right;">
+4.70
+</td>
+<td style="text-align:right;">
+0.26
+</td>
+<td style="text-align:right;">
+2.55
+</td>
+<td style="text-align:right;">
+3.19
+</td>
+<td style="text-align:right;">
+5.56
+</td>
+<td style="text-align:right;">
+1.34
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.28.0
+</td>
+<td style="text-align:right;">
+4.89
+</td>
+<td style="text-align:right;">
+0.27
+</td>
+<td style="text-align:right;">
+2.65
+</td>
+<td style="text-align:right;">
+3.23
+</td>
+<td style="text-align:right;">
+5.34
+</td>
+<td style="text-align:right;">
+1.41
+</td>
+<td style="text-align:right;">
+0.20
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.29.0
+</td>
+<td style="text-align:right;">
+4.70
+</td>
+<td style="text-align:right;">
+0.27
+</td>
+<td style="text-align:right;">
+2.60
+</td>
+<td style="text-align:right;">
+3.16
+</td>
+<td style="text-align:right;">
+5.16
+</td>
+<td style="text-align:right;">
+1.34
+</td>
+<td style="text-align:right;">
+0.20
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.29.1
+</td>
+<td style="text-align:right;">
+4.87
+</td>
+<td style="text-align:right;">
+0.25
+</td>
+<td style="text-align:right;">
+2.64
+</td>
+<td style="text-align:right;">
+3.18
+</td>
+<td style="text-align:right;">
+5.14
+</td>
+<td style="text-align:right;">
+1.35
+</td>
+<td style="text-align:right;">
+0.20
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.30.0
+</td>
+<td style="text-align:right;">
+4.70
+</td>
+<td style="text-align:right;">
+0.26
+</td>
+<td style="text-align:right;">
+2.56
+</td>
+<td style="text-align:right;">
+3.16
+</td>
+<td style="text-align:right;">
+5.19
+</td>
+<td style="text-align:right;">
+1.32
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.31.0
+</td>
+<td style="text-align:right;">
+4.82
+</td>
+<td style="text-align:right;">
+0.27
+</td>
+<td style="text-align:right;">
+2.59
+</td>
+<td style="text-align:right;">
+3.29
+</td>
+<td style="text-align:right;">
+5.12
+</td>
+<td style="text-align:right;">
+1.41
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.32.0
+</td>
+<td style="text-align:right;">
+4.78
+</td>
+<td style="text-align:right;">
+0.26
+</td>
+<td style="text-align:right;">
+2.56
+</td>
+<td style="text-align:right;">
+3.15
+</td>
+<td style="text-align:right;">
+5.03
+</td>
+<td style="text-align:right;">
+1.32
+</td>
+<td style="text-align:right;">
+0.19
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+1.32.1
+</td>
+<td style="text-align:right;">
+4.84
+</td>
+<td style="text-align:right;">
+0.27
+</td>
+<td style="text-align:right;">
+2.59
+</td>
+<td style="text-align:right;">
+3.38
+</td>
+<td style="text-align:right;">
+5.17
+</td>
+<td style="text-align:right;">
+1.41
+</td>
+<td style="text-align:right;">
+0.19
 </td>
 </tr>
 </tbody>
