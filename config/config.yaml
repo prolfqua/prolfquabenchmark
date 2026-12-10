@@ -155,7 +155,7 @@ methods:
     facade: lm_impute
     input: [proteins]
     level: protein
-    description: "lm with imputed group means where a group has no observations"
+    description: "lm_impute, rescue: only proteins whose fit fails, usually because a group has no observations, are refitted, every missing value at the LOD with weight 1"
   prolfqua_lm_impute_detection:
     tool: prolfqua
     script: fit_prolfqua.R
@@ -163,7 +163,7 @@ methods:
     args: {lod_weight: detection}
     input: [proteins]
     level: protein
-    description: "lm_impute with every missing value at the LOD, weighted by the missing rate at the protein's mean above the random-loss rate"
+    description: "lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate"
   prolfqua_lm_impute_detection_p0_sample:
     tool: prolfqua
     script: fit_prolfqua.R
@@ -171,7 +171,7 @@ methods:
     args: {lod_weight: detection_p0_sample}
     input: [proteins]
     level: protein
-    description: "lm_impute with every missing value at the LOD, weighted by the missing rate at the protein's mean above the random-loss rate of its sample"
+    description: "lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate of its sample"
   prolfqua_lm_impute_tobit:
     tool: prolfqua
     script: fit_prolfqua.R

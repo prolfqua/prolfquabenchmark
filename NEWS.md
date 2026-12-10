@@ -1,3 +1,8 @@
+# prolfquabenchmark 0.3.25
+
+- Benchmark, missingness and calibration simulations rerun with prolfqua 1.32.1, which changes only documentation and the `settings()` text of the `lm_impute` detection modes; every score is the same as with 1.32.0.
+- The method descriptions of `prolfqua_lm_impute`, `prolfqua_lm_impute_detection` and `prolfqua_lm_impute_detection_p0_sample` say where they enter missing values: the rescue at the LOD, only in proteins whose fit fails; the detection modes at (LOD + N mean) / (N + 1) of the group, between the LOD and its observed mean. `Missingness_simulation` describes the detection value and links to the table of the prolfqua vignette that compares the `lm_impute` modes step by step.
+
 # prolfquabenchmark 0.3.24
 
 - Benchmark, missingness and calibration simulations rerun with prolfqua 1.32.0, whose `lm_impute` detection modes enter a missing value at (LOD + N m) / (N + 1) of its group instead of the LOD; the other methods give the same results as with 1.31.0.
