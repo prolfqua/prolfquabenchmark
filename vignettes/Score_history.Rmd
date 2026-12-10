@@ -62,7 +62,8 @@ release_plot <- function(data, y) {
     ggplot2::geom_point(size = 2.5) +
     ggplot2::scale_x_discrete(drop = FALSE) +
     ggplot2::labs(x = "prolfqua release", y = y) +
-    ggplot2::theme_bw()
+    ggplot2::theme_bw() +
+    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90, vjust = 0.5, hjust = 1))
 }
 
 # Prints a plot from inside a results = "asis" loop, in order with the text, with its own height and caption
@@ -74,74 +75,158 @@ print_with_height <- function(plot, height, caption) {
 }
 ```
 
-`make score-history` runs the benchmark pipeline (`workflow/Snakefile`) with the installed prolfqua and appends its scores and step timings to [`inst/extdata/score_history.tsv`](`r history_url`), one block of rows per prolfqua release. This page shows the partial AUC pAUC_10 per release; the file holds every score (AUC, pAUC_10, pAUC_20, AP, pAP_50, pAP_80), per contrast and for all contrasts pooled. The current results with ROC curves are in the vignette `Benchmark_results`.
-
-- Releases: `r paste0(release_dates$prolfqua_version, " (", release_dates$date, ")", collapse = ", ")`
-- pAUC_10: partial area under the ROC curve up to a false positive rate of 0.1, on a 0 to 100 scale, all contrasts of a dataset pooled; ranking by fold change (`log_fc`), by p-value signed by the fold change (`scaled.p_value`) and by t statistic (`t_statistic`)
-- Encoding: colour is the model family of the [prolfqua factory figure](https://github.com/fgcz/prolfqua#readme), point shape the model within its family; MSstats, proDA and msqrob2 are dark grey with open shapes. A model looks the same here and in `Benchmark_results`
-- `tool_version` in the data: the software that fitted the model; MSstats, proDA and msqrob2 carry their own version, so their scores change with their releases, not with prolfqua's
-- History starts with prolfqua 1.9.0 (commit `f4dfb7f3`, 2026-11-02, before the rOpenSci self-review), rerun with the pipeline (`make score-history-release V=1.9.0 PROLFQUA=f4dfb7f3 PROLFQUAPP=18914707`); each tagged release adds a block: install it, then `make score-history`
-
-# pAUC_10 across releases
-
-One figure and one table per dataset; the numbers of every release are in [`score_history.tsv`](`r history_url`). Lines join the releases of a prolfqua model; a model has no point at a release without its facade (`prolfqua_ropecaV2_nested` came with prolfqua 1.9.4); models removed from prolfqua are not shown, their rows stay in `score_history.tsv`. MSstats, proDA and msqrob2 are shown at their latest recorded run only.
-
-```{r pauc, results = "asis"}
-pauc <- history |>
-  dplyr::filter(contrast == "all", metric == "pAUC_10") |>
+```{r fdrHits}
+math_url <- "https://fgcz.github.io/prolfqua/articles/LMImputeModels.html"
+changes <- utils::read.delim(
+  system.file("extdata", "prolfqua_changes.tsv", package = "prolfquabenchmark", mustWork = TRUE),
+  stringsAsFactors = FALSE,
+  colClasses = c(version = "character")
+)
+versions <- utils::read.delim(
+  system.file("extdata", "prolfqua_versions.tsv", package = "prolfquabenchmark", mustWork = TRUE),
+  stringsAsFactors = FALSE,
+  colClasses = c(version = "character")
+)
+# true and false positives at each FDR cutoff, all contrasts pooled; the same for every ranking score
+hits <- history |>
+  dplyr::filter(contrast == "all", grepl("^(TP|FP)_FDR_", metric)) |>
+  dplyr::distinct(prolfqua_version, dataset, method, metric, .keep_all = TRUE) |>
+  dplyr::mutate(kind = sub("_FDR_.*", "", metric), cutoff = as.integer(sub(".*_FDR_", "", metric))) |>
+  tidyr::pivot_wider(
+    id_cols = c("prolfqua_version", "dataset", "method", "external", "cutoff"),
+    names_from = "kind",
+    values_from = "value"
+  ) |>
+  dplyr::mutate(FDP = 100 * FP / pmax(TP + FP, 1))
+hits <- hits |>
   dplyr::group_by(dataset, method) |>
   dplyr::filter(!external | as.integer(prolfqua_version) == max(as.integer(prolfqua_version))) |>
-  dplyr::ungroup() |>
-  dplyr::mutate(model = dplyr::case_when(
-    !external ~ method,
-    startsWith(tool_version, paste0(method, " ")) ~ tool_version,
-    .default = paste0(method, " (", tool_version, ")")
-  ))
-for (dataset_name in sort(unique(pauc$dataset))) {
+  dplyr::ungroup()
+hit_versions <- levels(droplevels(hits$prolfqua_version))
+hits$prolfqua_version <- factor(as.character(hits$prolfqua_version), levels = hit_versions)
+# each prolfqua model against the version recorded before it
+steps <- hits |>
+  dplyr::filter(!external) |>
+  dplyr::arrange(prolfqua_version) |>
+  dplyr::mutate(
+    previous = dplyr::lag(as.character(prolfqua_version)),
+    TP_before = dplyr::lag(TP),
+    FDP_before = dplyr::lag(FDP),
+    FP_before = dplyr::lag(FP),
+    .by = c("dataset", "method", "cutoff")
+  ) |>
+  dplyr::filter(!is.na(TP_before))
+moved <- steps |>
+  dplyr::filter(TP != TP_before | FP != FP_before) |>
+  dplyr::distinct(prolfqua_version, dataset, method)
+change_methods <- changes |>
+  dplyr::mutate(method = strsplit(methods, " ")) |>
+  tidyr::unnest(method)
+prolfqua_methods <- unique(hits$method[!hits$external])
+change_methods <- dplyr::bind_rows(
+  dplyr::filter(change_methods, method != "all"),
+  tidyr::crossing(dplyr::filter(change_methods, method == "all") |> dplyr::select(-method), method = prolfqua_methods)
+)
+# one cell per cutoff: TP (change), FDP now (before)
+step_cells <- function(rows) {
+  rows |>
+    dplyr::mutate(cell = sprintf("%.0f (%+.0f), FDP %.1f%% (%.1f%%)", TP, TP - TP_before, FDP, FDP_before)) |>
+    dplyr::select(method, dataset, cutoff, cell) |>
+    tidyr::pivot_wider(names_from = "cutoff", values_from = "cell", names_prefix = "FDR ", names_sort = TRUE) |>
+    dplyr::rename_with(~ paste0(.x, "%"), dplyr::starts_with("FDR ")) |>
+    dplyr::arrange(method, dataset)
+}
+```
+
+`make score-history` runs the benchmark pipeline (`workflow/Snakefile`) with the installed prolfqua and appends its scores to [`inst/extdata/score_history.tsv`](`r history_url`), one block of rows per prolfqua version. This page shows, per version, the true positives (TP) and the false discovery proportion FDP = FP / (TP + FP) among the proteins each method calls at an FDR of 5%, 10% and 25%, all contrasts of a dataset pooled. Every change of prolfqua's models is described with its formulas in the section [Changes by version](`r math_url`#changes-by-version) of the prolfqua vignette "lm_impute: the models for missing values"; the section [Change by change] below links each change to it and lists how the methods it touches moved.
+
+- Versions with TP and FDP: `r paste(hit_versions, collapse = ", ")`; the history also holds earlier versions with AUC-type scores only (`r paste(setdiff(releases, hit_versions), collapse = ", ")`)
+- Each version from 1.13.0 on is rerun on today's datasets and scoring code with the prolfqua of that version and the prolfquapp of its time (`inst/scripts/score_history_releases.sh`, the versions in `inst/extdata/prolfqua_versions.tsv`); earlier versions cannot run today's scripts
+- MSstats, proDA and msqrob2 carry their own version and are shown at their latest recorded run only
+- Encoding: colour is the model family of the [prolfqua factory figure](https://github.com/fgcz/prolfqua#readme), point shape the model within its family, as in `Benchmark_results`
+
+# Change by change
+
+For each change, newest first: the methods it touches, on the datasets where their TP or FP moved against the version recorded before. A cell gives TP with its change, then FDP now with FDP before in parentheses.
+
+```{r changeByChange, results = "asis"}
+for (i in seq_len(nrow(changes))) {
+  change <- changes[i, ]
+  cat("\n\n## ", change$version, ": ", change$change, "\n\n", sep = "")
+  cat("[Formulas](", math_url, "#", change$anchor, ") in the prolfqua vignette.\n\n", sep = "")
+  touched <- change_methods$method[change_methods$version == change$version]
+  rows <- dplyr::filter(steps, prolfqua_version == change$version, method %in% touched)
+  if (nrow(rows) == 0) {
+    cat("No recorded version before ", change$version, " with these methods, or ", change$version,
+      " not recorded.\n\n", sep = "")
+    next
+  }
+  changed <- dplyr::semi_join(rows, moved, by = c("prolfqua_version", "dataset", "method"))
+  pairs <- dplyr::n_distinct(rows$method, rows$dataset)
+  cat("Against ", unique(rows$previous)[1], ": ", dplyr::n_distinct(changed$method, changed$dataset), " of ", pairs,
+    " method and dataset pairs moved.\n\n", sep = "")
+  if (nrow(changed) > 0) {
+    wide_table(step_cells(changed), caption = paste0("TP and FDP at FDR 5%, 10% and 25%, ", change$version,
+      " against ", unique(rows$previous)[1], "."), digits = 0)
+  }
+}
+```
+
+# Moves without a documented change
+
+Method and dataset pairs whose TP or FP moved in a version whose changes do not name the method: either a change is missing from the vignette, or a change touched more methods than listed.
+
+```{r undocumented, results = "asis"}
+undocumented <- moved |>
+  dplyr::mutate(version = as.character(prolfqua_version)) |>
+  dplyr::anti_join(change_methods, by = c("version", "method"))
+if (nrow(undocumented) == 0) {
+  cat("None.\n")
+} else {
+  steps |>
+    dplyr::semi_join(undocumented, by = c("prolfqua_version", "dataset", "method")) |>
+    dplyr::mutate(version = as.character(prolfqua_version)) |>
+    split(~version) |>
+    lapply(function(rows) dplyr::mutate(step_cells(rows), version = rows$version[1], .before = 1)) |>
+    dplyr::bind_rows() |>
+    wide_table(caption = "TP and FDP at FDR 5%, 10% and 25% where no documented change names the method.", digits = 0)
+}
+```
+
+# TP and FDP across versions
+
+One figure per dataset: TP (left) and FDP (right) at FDR 5%, 10% and 25% (rows); the dashed line marks the nominal FDR.
+
+```{r fdrFigures, results = "asis"}
+fdr_plot <- function(data) {
+  long <- data |>
+    dplyr::select(prolfqua_version, method, cutoff, TP, FDP) |>
+    tidyr::pivot_longer(c("TP", "FDP"), names_to = "measure", values_to = "value") |>
+    dplyr::mutate(
+      measure = factor(ifelse(measure == "TP", "TP", "FDP (%)"), levels = c("TP", "FDP (%)")),
+      cutoff = factor(paste0("FDR ", cutoff, "%"), levels = paste0("FDR ", c(5, 10, 25), "%"))
+    )
+  nominal <- data.frame(
+    measure = factor("FDP (%)", levels = c("TP", "FDP (%)")),
+    cutoff = factor(paste0("FDR ", c(5, 10, 25), "%"), levels = paste0("FDR ", c(5, 10, 25), "%")),
+    value = c(5, 10, 25)
+  )
+  release_plot(long, NULL) +
+    ggplot2::geom_hline(data = nominal, ggplot2::aes(yintercept = value), linetype = "dashed") +
+    ggplot2::facet_wrap(cutoff ~ measure, ncol = 2, scales = "free_y") +
+    prolfquabenchmark::method_scales(data$method)
+}
+for (dataset_name in sort(unique(hits$dataset))) {
   cat("\n\n## ", dataset_name, "\n\n", sep = "")
-  scores <- dplyr::filter(pauc, dataset == dataset_name)
-  positive <- datasets$positive[datasets$dataset == dataset_name]
-  negative <- datasets$negative[datasets$dataset == dataset_name]
   print_with_height(
-    release_plot(scores, "pAUC_10, all contrasts pooled") +
-      ggplot2::facet_wrap(~score) +
-      prolfquabenchmark::method_scales(scores$method),
-    height = 5,
+    fdr_plot(dplyr::filter(hits, dataset == dataset_name)),
+    height = 9,
     caption = paste0(
-      "pAUC_10 on ", dataset_name, " per prolfqua release: partial area under the ROC curve up to a false ",
-      "positive rate of 0.1 (0 to 100), all contrasts pooled, separating ", positive, " proteins (changed) from ",
-      negative, " proteins (unchanged). Panels rank proteins by fold change (log_fc), by p-value signed by the ",
-      "fold change (scaled.p_value) and by t statistic. Lines join the releases of a prolfqua model. Colour: model ",
-      "family as in the prolfqua factory figure; shape: model within its family; grey open shapes: MSstats, proDA ",
-      "and msqrob2 at their latest recorded run."
+      dataset_name, ": true positives and false discovery proportion among the proteins called at an FDR of 5%, ",
+      "10% and 25%, all contrasts pooled, per prolfqua version. Lines join the versions of a prolfqua model; ",
+      "MSstats, proDA and msqrob2 at their latest recorded run."
     )
   )
-  latest <- scores |>
-    dplyr::arrange(prolfqua_version) |>
-    dplyr::mutate(change = round(value - dplyr::lag(value), 1), .by = c("method", "score")) |>
-    dplyr::filter(prolfqua_version == dplyr::last(prolfqua_version), .by = "method")
-  ranked <- latest |>
-    dplyr::filter(score == "scaled.p_value") |>
-    dplyr::arrange(dplyr::desc(value))
-  latest |>
-    dplyr::mutate(value = dplyr::if_else(
-      is.na(change) | change == 0,
-      sprintf("%.1f", value),
-      sprintf("%.1f (%+.1f)", value, change)
-    )) |>
-    dplyr::select(model, release = prolfqua_version, score, value) |>
-    tidyr::pivot_wider(names_from = "score", values_from = "value") |>
-    dplyr::arrange(match(model, ranked$model)) |>
-    dplyr::select(model, release, dplyr::any_of(c("log_fc", "scaled.p_value", "t_statistic"))) |>
-    wide_table(
-      caption = paste0(
-        "pAUC_10 on ", dataset_name, " at the latest release of each model, all contrasts pooled, for ranking by ",
-        "fold change, scaled p-value and t statistic; sorted by scaled p-value. In parentheses: change from the ",
-        "model's previous recorded release, where there is one. MSstats, proDA and msqrob2 labelled with their ",
-        "version. All scores, also per contrast: <a href=\"", history_url, "\">score_history.tsv</a>."
-      ),
-      digits = 1
-    )
 }
 ```
 

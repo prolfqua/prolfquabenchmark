@@ -1,8 +1,8 @@
 # Scores one result directory: the summary table of Benchmark$to_summary_table() (AUC, pAUC, AP per contrast and
 # ranking score) plus the partial AUC up to a false positive rate of 0.05 (pAUC_5) and the true and false positives at
-# an FDR of 0.05 and 0.1 (TP_FDR_5, FP_FDR_5, TP_FDR_10, FP_FDR_10), and the curves of the pooled
-# contrast on fixed grids (TPR at FPR 0 to 0.2 by 0.002 per ranking score; false discovery proportion at nominal FDR
-# 0 to 0.25 by 0.0025), rounded to 4 digits.
+# an FDR of 0.05, 0.1 and 0.25 (TP_FDR_5, FP_FDR_5, TP_FDR_10, FP_FDR_10, TP_FDR_25, FP_FDR_25), and the curves of the
+# pooled contrast on fixed grids (TPR at FPR 0 to 0.2 by 0.002 per ranking score; false discovery proportion at
+# nominal FDR 0 to 0.25 by 0.0025), rounded to 4 digits.
 #   Rscript workflow/scripts/score.R <contrast_dir> <scores.tsv> <curves.tsv>
 source("workflow/scripts/common.R")
 args <- script_args(c("contrast_dir", "scores", "curves"))
@@ -14,7 +14,8 @@ roc <- bench$get_confusion_benchmark()
 pauc_5 <- roc |>
   dplyr::summarize(pAUC_5 = prolfquabenchmark::ms_bench_auc(.data$FPR, .data$TPR, 0.05), .by = c("contrast", "what")) |>
   dplyr::rename(score = "what")
-# true and false positives among the proteins with FDR <= 0.05 and <= 0.1, per contrast; the same for every ranking score
+# true and false positives among the proteins with FDR <= 0.05, 0.1 and 0.25, per contrast; the same for every
+# ranking score
 fdr_confusion <- bench$get_confusion_FDRvsFDP()
 hits_at <- function(hits, fdr, cutoff) if (any(fdr <= cutoff)) max(hits[fdr <= cutoff]) else 0
 fdr_hits <- fdr_confusion |>
@@ -23,6 +24,8 @@ fdr_hits <- fdr_confusion |>
     FP_FDR_5 = hits_at(.data$FP_hits, .data$scorecol, 0.05),
     TP_FDR_10 = hits_at(.data$TP_hits, .data$scorecol, 0.1),
     FP_FDR_10 = hits_at(.data$FP_hits, .data$scorecol, 0.1),
+    TP_FDR_25 = hits_at(.data$TP_hits, .data$scorecol, 0.25),
+    FP_FDR_25 = hits_at(.data$FP_hits, .data$scorecol, 0.25),
     .by = "contrast"
   )
 scores <- bench$to_summary_table(dataset = metadata$dataset) |>

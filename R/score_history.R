@@ -27,14 +27,21 @@
   "n_TP",
   "n_TN",
   "n_total",
-  "n_missing_contrasts"
+  "n_missing_contrasts",
+  "TP_FDR_5",
+  "FP_FDR_5",
+  "TP_FDR_10",
+  "FP_FDR_10",
+  "TP_FDR_25",
+  "FP_FDR_25"
 )
 
 
 #' Score history rows of one prolfqua version
 #'
-#' Reads the score tables of the pipeline (`Benchmark$to_summary_table()` plus `level` and `tool_version`, one per
-#' dataset and method) and tables already in the history format (step timings).
+#' Reads the score tables of the pipeline (`Benchmark$to_summary_table()` plus the true and false positives at an FDR
+#' of 5%, 10% and 25%, `level` and `tool_version`, one per dataset and method) and tables already in the history
+#' format (step timings).
 #' @param score_files score tables written by workflow/scripts/score.R
 #' @param row_files tables with the history columns except `prolfqua_version`, `date` and `level`
 #' @param prolfqua_version prolfqua version recorded with the rows

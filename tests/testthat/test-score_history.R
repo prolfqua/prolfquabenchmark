@@ -23,6 +23,11 @@ write_fixture_scores <- function(dir, method) {
   contrast_dir <- file.path(dir, method)
   suppressMessages(write_contrast_results(data, contrast_dir, metadata))
   scores <- benchmark_from_file(contrast_dir)$to_summary_table(dataset = "test_dataset")
+  # the true and false positives at each FDR cutoff, as workflow/scripts/score.R adds them
+  for (cutoff in c(5, 10, 25)) {
+    scores[[paste0("TP_FDR_", cutoff)]] <- 2
+    scores[[paste0("FP_FDR_", cutoff)]] <- 0
+  }
   scores$level <- "protein"
   scores$tool_version <- "tool 1.0"
   path <- file.path(dir, paste0(method, "_scores.tsv"))
@@ -64,6 +69,7 @@ test_that(".score_history_rows reads the score tables and the timing rows", {
   expect_equal(unique(rows$date), "2025-11-09")
   expect_setequal(unique(rows$method), c("method_a", "method_b", "aggregate", "fit_lm"))
   expect_true(all(c("AUC", "pAUC_10", "AP", "n_missing_contrasts", "elapsed_s") %in% rows$metric))
+  expect_true(all(paste0(c("TP_FDR_", "FP_FDR_"), rep(c(5, 10, 25), each = 2)) %in% rows$metric))
   expect_equal(unique(rows$level[rows$method == "method_a"]), "protein")
   expect_true(all(is.na(rows$level[rows$metric == "elapsed_s"])))
   expect_type(rows$value, "double")

@@ -41,24 +41,34 @@ def installed_packages(packages):
 
 
 if RELEASE:
-    # one line per facade: its name, then its parameters (listed from prolfqua 1.13.0 on)
+    # one line per facade: its name, then its parameters (listed from prolfqua 1.13.0 on), each as `name=choices`
+    # with the values a parameter chosen by match.arg() accepts, separated by |, and nothing after = otherwise
     FACADE_PARAMS = {
-        fields[0]: set(fields[1:])
+        fields[0]: dict(field.split("=", 1) for field in fields[1:])
         for fields in (
             line.split("\t")
             for line in run_r(
                 "f <- prolfqua::list_facades(); "
-                "for (n in names(f)) cat(paste(c(n, names(f[[n]]$params)), collapse = '\\t'), '\\n', sep = '')"
+                "choices <- function(d) { e <- parse(text = d)[[1]]; v <- as.list(e)[-1]; "
+                " if (is.call(e) && identical(e[[1]], as.name('c')) && length(v) > 1 && all(vapply(v, is.character, TRUE)))"
+                " paste(unlist(v), collapse = '|') else '' }; "
+                "for (n in names(f)) { p <- f[[n]]$params; "
+                " cat(paste(c(n, paste0(names(p), '=', vapply(p, choices, ''))), collapse = '\\t'), '\\n', sep = '') }"
             ).strip().splitlines()
         )
     }
-    METHODS = {
-        m: s
-        for m, s in METHODS.items()
-        if s["tool"] == "prolfqua"
-        and s["facade"] in FACADE_PARAMS
-        and set(s.get("args", {})) <= FACADE_PARAMS[s["facade"]]
-    }
+
+    def release_accepts(spec):
+        """The release has the method's facade, every parameter of its `args`, and each choice it makes."""
+        params = FACADE_PARAMS.get(spec["facade"])
+        if params is None:
+            return False
+        return all(
+            name in params and (not params[name] or str(value) in params[name].split("|"))
+            for name, value in spec.get("args", {}).items()
+        )
+
+    METHODS = {m: s for m, s in METHODS.items() if s["tool"] == "prolfqua" and release_accepts(s)}
 
 
 TOOL_PACKAGES = {"prolfqua": ["prolfqua"]}

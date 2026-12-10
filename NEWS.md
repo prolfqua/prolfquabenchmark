@@ -1,3 +1,10 @@
+# prolfquabenchmark 0.3.26
+
+- Scores also count true and false positives at an FDR of 25% (`TP_FDR_25`, `FP_FDR_25`); the score history keeps TP and FP at 5%, 10% and 25%.
+- The score history holds every prolfqua version from 1.13.0 to 1.32.1 whose R code changed, 29 versions, each rerun on today's datasets with the prolfqua of that version and the prolfquapp of its time (`inst/scripts/prolfqua_versions.sh`, `inst/scripts/score_history_releases.sh`); a release run leaves out the methods whose facade or arguments that version lacks. Earlier versions cannot run today's scripts.
+- `Score_history` lists, for each prolfqua change in `inst/extdata/prolfqua_changes.tsv`, how TP and the false discovery proportion (FDP) at FDR 5%, 10% and 25% moved, with a link to its formulas in "Changes by version" of the prolfqua vignette `LMImputeModels`; it lists moves that no change explains (none) and plots TP and FDP across versions per dataset.
+- `prolfqua_lm_impute`, all datasets pooled, FDR 5%: 1.14.0 (LOD from rarely observed groups) +784 TP, FDP 11.4% to 19.4%; 1.20.0 (LOD term in the covariance) -1367 TP, FDP 19.8% to 8.5%; 1.31.0 (LOD term per protein) +319 TP, FDP 8.5% to 11.0%. `prolfqua_lm_impute_detection` 1.32.0 +507 TP, FDP 8.6% to 11.0%; `prolfqua_deqms_voom` 1.23.0 +634 TP, FDP 6.5% to 9.1%. The changes of 1.19.0, 1.21.0, 1.24.0 and 1.24.6 moved no benchmark result.
+
 # prolfquabenchmark 0.3.25
 
 - Benchmark, missingness and calibration simulations rerun with prolfqua 1.32.1, which changes only documentation and the `settings()` text of the `lm_impute` detection modes; every score is the same as with 1.32.0.

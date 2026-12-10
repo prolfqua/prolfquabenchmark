@@ -32,7 +32,9 @@ make site                # altdoc site into docs/ (deployed by .github/workflows
 - Add a method: an entry under `methods` in `config/config.yaml` with the `input` it needs; it runs on every dataset whose `inputs` contain all of them; a prolfqua facade needs no new script; prolfqua methods are named `prolfqua_<facade>`
 - External tools take only their own input (feature table, peptides, the search software's `protein_table`), never the `proteins` prolfqua aggregated
 - Add a dataset: one input file; an entry under `datasets` with its `inputs` and a `workflow/scripts/prepare_<dataset>.R` writing `proteins.rds` (and `peptides.rds` if it provides peptides, `protein_table.rds` if the search software reports proteins)
-- Score history: starts at prolfqua 1.9.0; after each prolfqua tag, install it and run `make score-history`; an earlier release runs from `results/releases/<version>/lib` (fit and prepare scripts must not load prolfquabenchmark, which needs today's prolfqua)
+- Score history: TP and FDP at FDR 5%, 10% and 25% for every prolfqua version from 1.13.0 on (earlier versions cannot run today's scripts; 1.9.x rows hold AUC-type scores only). An earlier version runs from `results/releases/<version>/lib` (fit and prepare scripts must not load prolfquabenchmark, which needs today's prolfqua)
+- After each prolfqua version: `inst/scripts/prolfqua_versions.sh 1.13.0`, `inst/scripts/score_history_releases.sh` for versions not installed, `make score-history` for the installed one (it also records MSstats, proDA and msqrob2)
+- A prolfqua change that can move a benchmark result gets a row in `inst/extdata/prolfqua_changes.tsv`: version, the anchor of its subsection in "Changes by version" of prolfqua's `LMImputeModels` vignette, one line, the benchmark methods it touches; `Score_history` lists its effect and links to the formulas, and lists moves no row explains
 - One name per dataset and method, used in the results, the exported tables and the score history; never a second label for the same input
 - Python dependencies (snakemake) in the uv environment (`pyproject.toml`, `uv.lock`); R packages are the installed ones, declared in `DESCRIPTION`
 
