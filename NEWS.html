@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-44f7b187718e43abfea0560aa82c1a71.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-564dc524ab3cb7df09cf0dfcbec49bb2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -295,6 +295,17 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.28" class="level1">
+<h1>prolfquabenchmark 0.3.28</h1>
+<ul>
+<li>The IonStar and SingleCell_DIANN data are normalized with prolfqua’s <code>robscale_lowcv</code>: medians and MADs from the half of the features observed in every sample with the lowest standard deviation, chosen without species labels, instead of robust scaling on the observed human proteins. The human medians were biased where a condition misses more human peptides. CPTAC_MaxQuant keeps <code>vsn</code>.</li>
+<li>SingleCell_DIANN: human median log2 fold change of <code>prolfqua_lm</code> -0.122 before, -0.043 now; false discovery proportion at an FDR of 5% about halved for every method at about the same true positives: <code>prolfqua_lm</code> 34.7% to 13.8%, <code>prolfqua_lm_impute</code> 33.6% to 16.8%, <code>prolfqua_limma</code> 34.5% to 13.6%, <code>msqrob2_hurdle</code> 7.9% to 4.6%.</li>
+<li>IonStar and CPTAC: true positives at an FDR of 5% 6–10% higher for every method on the IonStar datasets (<code>prolfqua_lm</code> 4913 to 5270, FDP 2.8% to 2.4%), CPTAC unchanged; pAUC_10 0.7 to 1 point lower.</li>
+<li>Score history: an earlier prolfqua version fits the data prepared with the installed prolfqua, so only the models differ between versions; every version from 1.13.0 is rerun on the new normalization.</li>
+<li>Benchmark, missingness and calibration simulations rerun with prolfqua 1.33.0, whose rescue takes a rescued protein’s testable contrasts from its observed-data fit and no longer estimates contrasts that no observed value enters. <code>prolfqua_lm_impute</code>, spike-in datasets, FDR 5%: true positives 5092 to 5248 at a false discovery proportion of 2.8% and 2.9%, 2150 fewer contrasts, pAUC_10 76.0 to 78.5; the other <code>lm_impute</code> modes 2.3 to 2.4 points higher pAUC_10. <code>Calibration_simulation</code>, <code>lm_impute</code>, partly missing proteins in paired designs: true nulls with p &lt; 0.05 10.6% and 13.5% before, 5.6% and 6.7% now (subject SD 1 and 2); the 351 contrasts between two empty groups are no longer tested.</li>
+<li><code>inst/extdata/prolfqua_changes.tsv</code> has the row for prolfqua 1.33.0.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.27" class="level1">
 <h1>prolfquabenchmark 0.3.27</h1>
 <ul>
