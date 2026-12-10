@@ -1,23 +1,17 @@
 ---
 title: "Benchmark scores across prolfqua releases"
 author: "Witold E. Wolski"
-date: "`r Sys.Date()`"
-output:
-  html_document:
-    toc: true
-    toc_depth: 2
-    toc_float:
-      toc_collapsed: true
+date: today
+format:
+  fgczQuartoTemplate-html: default
 vignette: >
   %\VignetteIndexEntry{Benchmark scores across prolfqua releases}
+  %\VignetteEngine{quarto::format}
   %\VignetteEncoding{UTF-8}
-  %\VignetteEngine{knitr::rmarkdown}
-editor_options:
-  chunk_output_type: console
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, fig.width = 9, fig.height = 6)
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, fig.width = 9, fig.height = 6, out.width = "100%")
 options(knitr.kable.NA = "")
 ```
 
@@ -69,7 +63,7 @@ release_plot <- function(data, y) {
 # Prints a plot from inside a results = "asis" loop, in order with the text, with its own height and caption
 print_with_height <- function(plot, height, caption) {
   header <- paste0(
-    "```{r, fig.height = ", height, ", fig.cap = ", paste(deparse(caption, width.cutoff = 500L), collapse = ""), "}"
+    "```{r, fig.width = 12, fig.height = ", height, ", fig.cap = ", paste(deparse(caption, width.cutoff = 500L), collapse = ""), "}"
   )
   cat(knitr::knit_child(text = c(header, "print(plot)", "```"), envir = environment(), quiet = TRUE))
 }
@@ -127,18 +121,35 @@ change_methods <- dplyr::bind_rows(
   dplyr::filter(change_methods, method != "all"),
   tidyr::crossing(dplyr::filter(change_methods, method == "all") |> dplyr::select(-method), method = prolfqua_methods)
 )
-# one cell per cutoff: TP (change), FDP now (before)
-step_cells <- function(rows) {
-  rows |>
-    dplyr::mutate(cell = sprintf("%.0f (%+.0f), FDP %.1f%% (%.1f%%)", TP, TP - TP_before, FDP, FDP_before)) |>
-    dplyr::select(method, dataset, cutoff, cell) |>
-    tidyr::pivot_wider(names_from = "cutoff", values_from = "cell", names_prefix = "FDR ", names_sort = TRUE) |>
-    dplyr::rename_with(~ paste0(.x, "%"), dplyr::starts_with("FDR ")) |>
-    dplyr::arrange(method, dataset)
+# one tab per FDR cutoff, each a table: TP and its change, FDP now and before; a version column if `rows` has one
+cutoff_tabs <- function(rows, caption) {
+  cat("\n\n::: {.panel-tabset}\n\n")
+  for (fdr in c(5, 10, 25)) {
+    cat("\n\n### FDR ", fdr, "%\n\n", sep = "")
+    rows |>
+      dplyr::filter(cutoff == fdr) |>
+      dplyr::arrange(dplyr::across(dplyr::any_of("version")), method, dataset) |>
+      dplyr::transmute(
+        dplyr::across(dplyr::any_of("version")),
+        method,
+        dataset,
+        TP = as.integer(TP),
+        `TP change` = sprintf("%+.0f", TP - TP_before),
+        `FDP (%)` = FDP,
+        `FDP before (%)` = FDP_before
+      ) |>
+      knitr::kable(digits = 1, caption = paste0(caption, ", FDR ", fdr, "%.")) |>
+      cat(sep = "\n")
+  }
+  cat("\n\n:::\n\n")
 }
 ```
 
-`make score-history` runs the benchmark pipeline (`workflow/Snakefile`) with the installed prolfqua and appends its scores to [`inst/extdata/score_history.tsv`](`r history_url`), one block of rows per prolfqua version. This page shows, per version, the true positives (TP) and the false discovery proportion FDP = FP / (TP + FP) among the proteins each method calls at an FDR of 5%, 10% and 25%, all contrasts of a dataset pooled. Every change of prolfqua's models is described with its formulas in the section [Changes by version](`r math_url`#changes-by-version) of the prolfqua vignette "lm_impute: the models for missing values"; the section [Change by change] below links each change to it and lists how the methods it touches moved.
+::::: {.panel-tabset}
+
+# Overview
+
+`make score-history` runs the benchmark pipeline (`workflow/Snakefile`) with the installed prolfqua and appends its scores to [`inst/extdata/score_history.tsv`](`r history_url`), one block of rows per prolfqua version. This page shows, per version, the true positives (TP) and the false discovery proportion FDP = FP / (TP + FP) among the proteins each method calls at an FDR of 5%, 10% and 25%, all contrasts of a dataset pooled. Every change of prolfqua's models is described with its formulas in the section [Changes by version](`r math_url`#changes-by-version) of the prolfqua vignette "lm_impute: the models for missing values"; the tab **Change by change** links each change to it and lists how the methods it touches moved, the tab **TP and FDP** plots them across versions per dataset.
 
 - Versions with TP and FDP: `r paste(hit_versions, collapse = ", ")`; the history also holds earlier versions with AUC-type scores only (`r paste(setdiff(releases, hit_versions), collapse = ", ")`)
 - Each version from 1.13.0 on is rerun on today's datasets and scoring code with the prolfqua of that version and the prolfquapp of its time (`inst/scripts/score_history_releases.sh`, the versions in `inst/extdata/prolfqua_versions.tsv`); earlier versions cannot run today's scripts
@@ -147,13 +158,15 @@ step_cells <- function(rows) {
 
 # Change by change
 
-For each change, newest first: the methods it touches, on the datasets where their TP or FP moved against the version recorded before. A cell gives TP with its change, then FDP now with FDP before in parentheses.
+One tab per change, newest first; in it, one tab per FDR cutoff with the methods the change touches, on the datasets where their TP or FP moved against the version recorded before: TP and its change, FDP now and before.
+
+:::: {.panel-tabset}
 
 ```{r changeByChange, results = "asis"}
 for (i in seq_len(nrow(changes))) {
   change <- changes[i, ]
-  cat("\n\n## ", change$version, ": ", change$change, "\n\n", sep = "")
-  cat("[Formulas](", math_url, "#", change$anchor, ") in the prolfqua vignette.\n\n", sep = "")
+  cat("\n\n## ", change$version, "\n\n", sep = "")
+  cat("**", change$change, "**. [Formulas](", math_url, "#", change$anchor, ") in the prolfqua vignette.\n\n", sep = "")
   touched <- change_methods$method[change_methods$version == change$version]
   rows <- dplyr::filter(steps, prolfqua_version == change$version, method %in% touched)
   if (nrow(rows) == 0) {
@@ -162,17 +175,18 @@ for (i in seq_len(nrow(changes))) {
     next
   }
   changed <- dplyr::semi_join(rows, moved, by = c("prolfqua_version", "dataset", "method"))
-  pairs <- dplyr::n_distinct(rows$method, rows$dataset)
-  cat("Against ", unique(rows$previous)[1], ": ", dplyr::n_distinct(changed$method, changed$dataset), " of ", pairs,
-    " method and dataset pairs moved.\n\n", sep = "")
+  previous <- unique(rows$previous)[1]
+  cat("Against ", previous, ": ", dplyr::n_distinct(changed$method, changed$dataset), " of ",
+    dplyr::n_distinct(rows$method, rows$dataset), " method and dataset pairs moved.\n\n", sep = "")
   if (nrow(changed) > 0) {
-    wide_table(step_cells(changed), caption = paste0("TP and FDP at FDR 5%, 10% and 25%, ", change$version,
-      " against ", unique(rows$previous)[1], "."), digits = 0)
+    cutoff_tabs(changed, caption = paste0(change$version, " against ", previous))
   }
 }
 ```
 
-# Moves without a documented change
+::::
+
+# Undocumented moves
 
 Method and dataset pairs whose TP or FP moved in a version whose changes do not name the method: either a change is missing from the vignette, or a change touched more methods than listed.
 
@@ -186,16 +200,15 @@ if (nrow(undocumented) == 0) {
   steps |>
     dplyr::semi_join(undocumented, by = c("prolfqua_version", "dataset", "method")) |>
     dplyr::mutate(version = as.character(prolfqua_version)) |>
-    split(~version) |>
-    lapply(function(rows) dplyr::mutate(step_cells(rows), version = rows$version[1], .before = 1)) |>
-    dplyr::bind_rows() |>
-    wide_table(caption = "TP and FDP at FDR 5%, 10% and 25% where no documented change names the method.", digits = 0)
+    cutoff_tabs(caption = "Moves no documented change names, against the version recorded before")
 }
 ```
 
-# TP and FDP across versions
+# TP and FDP
 
-One figure per dataset: TP (left) and FDP (right) at FDR 5%, 10% and 25% (rows); the dashed line marks the nominal FDR.
+One tab per dataset: TP (left) and FDP (right) at FDR 5%, 10% and 25% (rows); the dashed line marks the nominal FDR.
+
+:::: {.panel-tabset}
 
 ```{r fdrFigures, results = "asis"}
 fdr_plot <- function(data) {
@@ -230,11 +243,17 @@ for (dataset_name in sort(unique(hits$dataset))) {
 }
 ```
 
+::::
+
 # Timings
 
 Median elapsed seconds over 3 repetitions, IonStar MaxQuant peptides, all proteins with at least 2 peptides. Timings compare only within one machine: `r paste(unique(history$tool_version[history$metric == "elapsed_s"]), collapse = ", ")`.
 
-```{r timingsFacades, fig.height = 4, fig.cap = "Elapsed seconds of build_contrast_analysis() per prolfqua release, fit and contrasts, for the methods lm, limma, lm_impute and rlm (rows facade_lm, facade_limma, facade_lm_impute and facade_rlm of score_history.tsv), median of 3 runs on the IonStar MaxQuant peptides. Colour and shape as in the pAUC_10 figures."}
+:::: {.panel-tabset}
+
+## Facades
+
+```{r timingsFacades, fig.height = 4, fig.cap = "Elapsed seconds of build_contrast_analysis() per prolfqua release, fit and contrasts, for the methods lm, limma, lm_impute and rlm (rows facade_lm, facade_limma, facade_lm_impute and facade_rlm of score_history.tsv), median of 3 runs on the IonStar MaxQuant peptides. Colour and shape as in the TP and FDP figures."}
 facade_timings <- history |>
   dplyr::filter(metric == "elapsed_s", startsWith(method, "facade_")) |>
   dplyr::mutate(method = sub("^facade_", "prolfqua_", method))
@@ -242,9 +261,13 @@ release_plot(facade_timings, "elapsed seconds (median of 3)") +
   prolfquabenchmark::method_scales(facade_timings$method)
 ```
 
+## Steps
+
 ```{r timingsSteps, fig.height = 4, fig.cap = "Elapsed seconds of the core prolfqua steps per release, median of 3 runs on the IonStar MaxQuant peptides. transform: log2 and robust scaling on the human proteins; aggregate: median polish to proteins; fit_lm: one lm per protein; contrasts_lm: Wald contrasts with variance moderation."}
 release_plot(dplyr::filter(history, metric == "elapsed_s", !startsWith(method, "facade_")), "elapsed seconds (median of 3)")
 ```
+
+## Table
 
 ```{r timings, results = "asis"}
 history |>
@@ -255,3 +278,7 @@ history |>
   dplyr::arrange(release) |>
   wide_table(caption = "Elapsed seconds per step and release.", digits = 2)
 ```
+
+::::
+
+:::::

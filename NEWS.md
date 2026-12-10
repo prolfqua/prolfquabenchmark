@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.27
+
+- `Score_history` is tabbed: Overview, Change by change (one tab per prolfqua change, in it one tab per FDR cutoff with TP, its change, FDP now and before as columns), Undocumented moves, TP and FDP (one tab per dataset, full page width) and Timings.
+
 # prolfquabenchmark 0.3.26
 
 - Scores also count true and false positives at an FDR of 25% (`TP_FDR_25`, `FP_FDR_25`); the score history keeps TP and FP at 5%, 10% and 25%.

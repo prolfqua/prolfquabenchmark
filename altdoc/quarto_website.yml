@@ -23,7 +23,7 @@ website:
           - text: Benchmark results
             file: vignettes/Benchmark_results.qmd
           - text: Scores across prolfqua releases
-            file: vignettes/Score_history.Rmd
+            file: vignettes/Score_history.qmd
           - text: Simulated missingness
             file: vignettes/Missingness_simulation.qmd
           - text: Calibration on simulated data

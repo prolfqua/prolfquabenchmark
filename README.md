@@ -7,7 +7,7 @@ Benchmark of differential expression methods for label-free proteomics — the *
 Rendered results: **https://prolfqua.github.io/prolfquabenchmark/**
 
 - [Benchmark results](https://prolfqua.github.io/prolfquabenchmark/vignettes/Benchmark_results.html): current scores, ROC and FDP-vs-FDR curves per dataset and method
-- [Benchmark scores across prolfqua releases](https://prolfqua.github.io/prolfquabenchmark/vignettes/Score_history.html): pAUC_10 and step timings per release
+- [Benchmark scores across prolfqua releases](https://prolfqua.github.io/prolfquabenchmark/vignettes/Score_history.html): TP and FDP at FDR 5%, 10% and 25% per prolfqua change, step timings per release
 
 ## The benchmark pipeline
 
