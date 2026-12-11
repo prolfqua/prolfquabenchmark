@@ -233,3 +233,23 @@ proteobench_diann_peptides <- function(file) {
     pep = diann$PEP
   )
 }
+
+# Spectronaut report of a ProteoBench submission as peptides, read with prolfquapp's BGS reader: precursor quantities
+# summed to peptides (PEP.GroupingKey), the smallest precursor q-value; the report holds precursors and protein groups
+# at 1% q-value only
+proteobench_spectronaut_peptides <- function(file) {
+  bgs <- prolfquapp::read_BGS(file) |>
+    dplyr::filter(!is.na(.data$FG.Quantity)) |>
+    dplyr::summarise(
+      intensity = sum(.data$FG.Quantity),
+      pep = min(.data$FG.Qvalue),
+      .by = c("R.FileName", "PG.ProteinGroups", "PEP.GroupingKey")
+    )
+  tibble::tibble(
+    raw.file = bgs$R.FileName,
+    protein = bgs$PG.ProteinGroups,
+    peptide = bgs$PEP.GroupingKey,
+    intensity = bgs$intensity,
+    pep = bgs$pep
+  )
+}

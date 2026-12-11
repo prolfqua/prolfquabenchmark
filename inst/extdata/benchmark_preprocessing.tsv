@@ -36,3 +36,43 @@ SingleCell_DIANN	Intensities below 4 (zeros) removed
 SingleCell_DIANN	log2, robust scaling on the low-CV features observed in every sample
 SingleCell_DIANN	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 SingleCell_DIANN	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
+Astral_DIANN	Protein groups at 1% q-value (library and run)
+Astral_DIANN	Precursor quantities summed to stripped sequences
+Astral_DIANN	Protein groups of one species (ProteoBench FASTA); contaminants removed
+Astral_DIANN	Proteins with at least 2 peptides
+Astral_DIANN	Intensities below 4 (zeros) removed
+Astral_DIANN	log2, robust scaling on the low-CV features observed in every sample
+Astral_DIANN	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
+Astral_DIANN	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
+Astral_Spectronaut	Precursors and protein groups at 1% q-value (as exported)
+Astral_Spectronaut	Precursor quantities summed to peptides (PEP.GroupingKey)
+Astral_Spectronaut	Protein groups of one species (ProteoBench FASTA); contaminants removed
+Astral_Spectronaut	Proteins with at least 2 peptides
+Astral_Spectronaut	Intensities below 4 (zeros) removed
+Astral_Spectronaut	log2, robust scaling on the low-CV features observed in every sample
+Astral_Spectronaut	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
+Astral_Spectronaut	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
+AstralDDA_DIANN	Protein groups at 1% q-value (library and run)
+AstralDDA_DIANN	Precursor quantities summed to stripped sequences
+AstralDDA_DIANN	Protein groups of one species (ProteoBench FASTA); contaminants removed
+AstralDDA_DIANN	Proteins with at least 2 peptides
+AstralDDA_DIANN	Intensities below 4 (zeros) removed
+AstralDDA_DIANN	log2, robust scaling on the low-CV features observed in every sample
+AstralDDA_DIANN	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
+AstralDDA_DIANN	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
+diaPASEF_Spectronaut	Precursors and protein groups at 1% q-value (as exported)
+diaPASEF_Spectronaut	Precursor quantities summed to peptides (PEP.GroupingKey)
+diaPASEF_Spectronaut	Protein groups of one species (ProteoBench FASTA); contaminants removed
+diaPASEF_Spectronaut	Proteins with at least 2 peptides
+diaPASEF_Spectronaut	Intensities below 4 (zeros) removed
+diaPASEF_Spectronaut	log2, robust scaling on the low-CV features observed in every sample
+diaPASEF_Spectronaut	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
+diaPASEF_Spectronaut	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
+Plasma_DIANN	Protein groups at 1% q-value (library and run)
+Plasma_DIANN	Precursor quantities summed to stripped sequences
+Plasma_DIANN	Protein groups of one species (ProteoBench FASTA); contaminants removed
+Plasma_DIANN	Proteins with at least 2 peptides
+Plasma_DIANN	Intensities below 4 (zeros) removed
+Plasma_DIANN	log2, robust scaling on the low-CV features observed in every sample
+Plasma_DIANN	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
+Plasma_DIANN	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)

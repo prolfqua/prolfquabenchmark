@@ -1,4 +1,5 @@
 version	anchor	change	methods
+1.33.1	change-1-33-1	tobit: residual SD 0 replaced by the median residual SD	prolfqua_lm_impute_tobit
 1.33.0	change-1-33-0	rescue: contrasts the observed-data fit tests come from it; contrasts without observed values not estimated	prolfqua_lm_impute prolfqua_lm_impute_detection prolfqua_lm_impute_detection_p0_sample prolfqua_lm_impute_tobit prolfqua_lm_impute_posterior prolfqua_hurdle_nested
 1.32.0	change-1-32-0	detection modes: missing value at (LOD + N m) / (N + 1) of its group	prolfqua_lm_impute_detection prolfqua_lm_impute_detection_p0_sample
 1.31.0	change-1-31-0	LOD term per protein, tau_i = sqrt(tau s_i)	prolfqua_lm_impute prolfqua_lm_impute_detection prolfqua_lm_impute_detection_p0_sample prolfqua_lm_impute_tobit prolfqua_lm_impute_posterior prolfqua_hurdle_nested

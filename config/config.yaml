@@ -127,6 +127,73 @@ datasets:
       id_column: protein_id
       positive: {label: YEAST, pattern: _YEAST}
       negative: {label: HUMAN, pattern: _HUMAN}
+  Astral_DIANN:
+    prepare: prepare_astral_diann.R
+    inputs: [peptides, proteins]
+    input_file: "ProteoBench DIA Astral submission 78996bf5833df4d475ad895da3ed60fdc38b3213 (DIA-NN 2.5.0)"
+    description: "ProteoBench DIA Astral (Orbitrap Astral, human/yeast/E. coli; yeast 2x down, E. coli 4x up), DIA-NN 2.5.0 report"
+    preprocessing: &proteobench_diann
+      - "Protein groups at 1% q-value (library and run)"
+      - "Precursor quantities summed to stripped sequences"
+      - "Protein groups of one species (ProteoBench FASTA); contaminants removed"
+      - "Proteins with at least 2 peptides"
+      - "Intensities below 4 (zeros) removed"
+      - "log2, robust scaling on the low-CV features observed in every sample"
+      - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
+      - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
+    formula: "~ group."
+    contrasts: proteobench
+    ground_truth: &hye_ground_truth
+      id_column: protein_id
+      positive: {label: YEAST_ECOLI, pattern: _YEAST|_ECOLI, down: _YEAST}
+      negative: {label: HUMAN, pattern: _HUMAN}
+  Astral_Spectronaut:
+    prepare: prepare_astral_spectronaut.R
+    inputs: [peptides, proteins]
+    input_file: "ProteoBench DIA Astral submission a7faaa71f772271b86fad397a7c0e8632322b8a3 (Spectronaut 21.0)"
+    description: "ProteoBench DIA Astral (Orbitrap Astral, human/yeast/E. coli; yeast 2x down, E. coli 4x up), Spectronaut 21.0 report"
+    preprocessing: &proteobench_spectronaut
+      - "Precursors and protein groups at 1% q-value (as exported)"
+      - "Precursor quantities summed to peptides (PEP.GroupingKey)"
+      - "Protein groups of one species (ProteoBench FASTA); contaminants removed"
+      - "Proteins with at least 2 peptides"
+      - "Intensities below 4 (zeros) removed"
+      - "log2, robust scaling on the low-CV features observed in every sample"
+      - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
+      - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
+    formula: "~ group."
+    contrasts: proteobench
+    ground_truth: *hye_ground_truth
+  AstralDDA_DIANN:
+    prepare: prepare_astral_dda_diann.R
+    inputs: [peptides, proteins]
+    input_file: "ProteoBench DDA Astral submission b6b29b7502d7909980b81427ad6c9b7dc3ee61c2 (DIA-NN 2.6.0, match-between-runs)"
+    description: "ProteoBench DDA Astral (Orbitrap Astral DDA, human/yeast/E. coli; yeast 2x down, E. coli 4x up), DIA-NN 2.6.0 report"
+    preprocessing: *proteobench_diann
+    formula: "~ group."
+    contrasts: proteobench
+    ground_truth: *hye_ground_truth
+  diaPASEF_Spectronaut:
+    prepare: prepare_diapasef_spectronaut.R
+    inputs: [peptides, proteins]
+    input_file: "ProteoBench DIA diaPASEF submission e0b85747554042cf392ea706aee617abcf70901f (Spectronaut 21.0)"
+    description: "ProteoBench DIA diaPASEF (timsTOF, human/yeast/E. coli; yeast 2x down, E. coli 4x up), Spectronaut 21.0 report"
+    preprocessing: *proteobench_spectronaut
+    formula: "~ group."
+    contrasts: proteobench
+    ground_truth: *hye_ground_truth
+  Plasma_DIANN:
+    prepare: prepare_plasma_diann.R
+    inputs: [peptides, proteins]
+    input_file: "ProteoBench DIA plasma submission 06d9780a25e8cb1d3584fbd0b39233bf5c63ca9e (DIA-NN 2.5.0)"
+    description: "ProteoBench DIA plasma (timsTOF, human plasma with yeast and E. coli spiked in; yeast 3x up, E. coli 2x down), DIA-NN 2.5.0 report"
+    preprocessing: *proteobench_diann
+    formula: "~ group."
+    contrasts: proteobench
+    ground_truth:
+      id_column: protein_id
+      positive: {label: YEAST_ECOLI, pattern: _YEAST|_ECOLI, down: _ECOLI}
+      negative: {label: HUMAN, pattern: _HUMAN}
 
 # Every method runs on every dataset that provides all of its inputs.
 # tool: prolfqua (fitted with build_contrast_analysis(), method = facade) or an external tool

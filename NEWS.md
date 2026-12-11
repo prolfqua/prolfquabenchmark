@@ -1,3 +1,11 @@
+# prolfquabenchmark 0.3.29
+
+- Five ProteoBench datasets with human, yeast and E. coli, one submission each from the ProteoBench server (MD5 pinned), species from the ProteoBench FASTA: `Astral_DIANN` (DIA Astral, DIA-NN 2.5.0, no match-between-runs), `Astral_Spectronaut` (DIA Astral, Spectronaut 21.0, default settings), `AstralDDA_DIANN` (DDA Astral, same samples, DIA-NN 2.6.0 with match-between-runs, the module's only DIA-NN submission with a full report), `diaPASEF_Spectronaut` (diaPASEF, Spectronaut 21.0) and `Plasma_DIANN` (human plasma with yeast and E. coli spiked in, timsTOF, DIA-NN 2.5.0, 6 runs per group). Spectronaut reports are read with prolfquapp's BGS reader, precursors summed to peptides. ProteoBench has no Spectronaut submission in its DDA modules.
+- The ground truth can name positives expected to decrease (`positive$down` in `config.yaml`); their fold change and t statistic are negated before scoring, so yeast (down in the three-species sets, up in plasma) and E. coli (up, down in plasma) are scored together as `YEAST_ECOLI`.
+- FDR 5%, `prolfqua_lm`, true positives and false discovery proportion: Astral_DIANN 2296, 10.0%; Astral_Spectronaut 2748, 4.4%; AstralDDA_DIANN 1735, 12.9%; diaPASEF_Spectronaut 3163, 4.3%; Plasma_DIANN 1191, 16.4%. In plasma the low-CV reference includes E. coli peptides (941 of 3329), so human proteins end at median log2 fold change +0.22 instead of 0.
+- Benchmark rerun with prolfqua 1.33.1, which fixes `lm_impute` with `lod_weight = "tobit"` on proteins whose residual SD is exactly 0 (it failed on AstralDDA_DIANN); the results of the other datasets are unchanged. Score history: prolfqua 1.33.1 recorded on all 11 datasets; `inst/extdata/prolfqua_changes.tsv` has its row.
+- `Benchmark_results`: the TP-against-FDP figure grows with the number of datasets.
+
 # prolfquabenchmark 0.3.28
 
 - The IonStar and SingleCell_DIANN data are normalized with prolfqua's `robscale_lowcv`: medians and MADs from the half of the features observed in every sample with the lowest standard deviation, chosen without species labels, instead of robust scaling on the observed human proteins. The human medians were biased where a condition misses more human peptides. CPTAC_MaxQuant keeps `vsn`.

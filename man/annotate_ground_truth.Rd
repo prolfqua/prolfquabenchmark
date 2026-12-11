@@ -10,7 +10,8 @@ annotate_ground_truth(data, ground_truth)
 \item{data}{data.frame with contrast results}
 
 \item{ground_truth}{list with \code{id_column}, \code{positive} (list with
-\code{label} and \code{pattern}), and \code{negative} (list with
+\code{label}, \code{pattern} and optionally \code{down}, a pattern of the
+positives expected to decrease), and \code{negative} (list with
 \code{label} and \code{pattern})}
 }
 \value{
@@ -18,6 +19,10 @@ data.frame with added \code{species} and \code{TP} columns, filtered
   to remove rows matching neither positive nor negative pattern
 }
 \description{
-Annotate ground truth species and TP columns
+Positives expected to decrease are named by \code{positive$down}; their
+\code{log_fc} and \code{t_statistic} are negated, so that the benchmark
+scores, which rank by these signed statistics (and \code{scaled.p_value},
+which takes the sign of \code{log_fc}), rank them like the positives that
+increase.
 }
 \keyword{internal}
