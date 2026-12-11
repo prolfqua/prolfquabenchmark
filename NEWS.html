@@ -301,6 +301,12 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.33" class="level1">
+<h1>prolfquabenchmark 0.3.33</h1>
+<ul>
+<li><code>Benchmark_results</code>, Summary: <strong>All contrasts (impute)</strong> counts a method as computing every pair when it computes 99.5% of the protein and contrast pairs with an observed value in at least one compared group (<code>n_observed</code>, new column of <code>benchmark_datasets.tsv</code>), not of the most pairs any method computes. Since prolfqua 1.33.0 <code>lm_impute</code> does not estimate pairs without any observation, which limpa and proDA estimate from their priors, so the <code>lm_impute</code> modes had dropped out of the group (IonStar_MaxQuant_protein: 15130 of 16940 pairs). <code>prolfqua_lm_impute_detection</code>, <code>_detection_p0_sample</code>, <code>_tobit</code> and <code>_posterior</code> are in it again; <code>prolfqua_lm_impute</code> is not, as it gives no p-value for 77 of 10707 pairs on Astral_DIANN (proteins with a residual standard deviation of 0).</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.32" class="level1">
 <h1>prolfquabenchmark 0.3.32</h1>
 <ul>
