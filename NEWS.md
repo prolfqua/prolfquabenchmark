@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.33
+
+- `Benchmark_results`, Summary: **All contrasts (impute)** counts a method as computing every pair when it computes 99.5% of the protein and contrast pairs with an observed value in at least one compared group (`n_observed`, new column of `benchmark_datasets.tsv`), not of the most pairs any method computes. Since prolfqua 1.33.0 `lm_impute` does not estimate pairs without any observation, which limpa and proDA estimate from their priors, so the `lm_impute` modes had dropped out of the group (IonStar_MaxQuant_protein: 15130 of 16940 pairs). `prolfqua_lm_impute_detection`, `_detection_p0_sample`, `_tobit` and `_posterior` are in it again; `prolfqua_lm_impute` is not, as it gives no p-value for 77 of 10707 pairs on Astral_DIANN (proteins with a residual standard deviation of 0).
+
 # prolfquabenchmark 0.3.32
 
 - `Benchmark_results`, each dataset: tab **Added pairs**, the calls at an FDR of 5% on the protein and contrast pairs that each larger Pareto-front set of the Same contrasts figure adds (true positives, false negatives, false positives per method), from the new `added_pairs_calls()` and the exported table `benchmark_added_pairs.tsv`. IonStar_MaxQuant, the 198 pairs `prolfqua_lm_impute_posterior` adds over `prolfqua_limma` (62 E. coli, 136 human): the curve modes of `lm_impute` call 5 E. coli and 6 to 7 human pairs, `prolfqua_lm_impute` 2 and 4, msqrob2 and limpa none.

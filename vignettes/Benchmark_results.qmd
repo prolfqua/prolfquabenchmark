@@ -146,7 +146,7 @@ sessionInfo()
 
 # Summary
 
-Methods that compute every protein and contrast pair, also where a group has no observations, are compared under **All contrasts (impute)**; **Any contrasts** compares all methods, also those that compute only some pairs. A method computes every pair if, on every dataset it ran on, it computes at least 99.5% of the most pairs any method computes there.
+Methods that compute every protein and contrast pair, also where a group has no observations, are compared under **All contrasts (impute)**; **Any contrasts** compares all methods, also those that compute only some pairs. A method computes every pair if, on every dataset it ran on, it computes at least 99.5% of the pairs with an observed value in at least one of the two compared groups. Pairs without any observed value are not counted: limpa and proDA estimate them from their priors, lm_impute (prolfqua 1.33.0 on) does not estimate them.
 
 ```{r summary, results = "asis"}
 # per group of methods: pAUC_10 with mean and rank, true and false positives at an FDR of 5% and 10%, and pAUC_10 and
@@ -154,7 +154,8 @@ Methods that compute every protein and contrast pair, also where a group has no 
 summary_datasets <- intersect(datasets$dataset, scores$dataset)
 pooled <- dplyr::filter(scores, .data$contrast == "all", .data$score == "scaled.p_value")
 coverage <- pooled |>
-  dplyr::mutate(coverage = .data$n_total / max(.data$n_total), .by = "dataset") |>
+  dplyr::left_join(dplyr::select(datasets, "dataset", "n_observed"), by = "dataset") |>
+  dplyr::mutate(coverage = .data$n_total / .data$n_observed) |>
   dplyr::summarize(all_contrasts = all(.data$coverage >= 0.995), .by = "model_name")
 groups <- list(
   `All contrasts (impute)` = coverage$model_name[coverage$all_contrasts],

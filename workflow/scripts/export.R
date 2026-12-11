@@ -1,8 +1,9 @@
 # Exports the current benchmark for the display vignettes (vignettes/Benchmark_results.Rmd): scores, curves, the
 # scores on the pairs of the Pareto-front methods (results/same_pairs/<dataset>.tsv) and the calls on the pairs each
 # larger front set adds (results/added_pairs/<dataset>.tsv), a methods table (tool version,
-# level, input, fit time), a datasets table (with the labels of the changed and unchanged proteins) and their
-# preprocessing steps, as TSV files in <out_dir>. The score
+# level, input, fit time), a datasets table (with the labels of the changed and unchanged proteins and n_observed, the
+# protein and contrast pairs with an observed value in at least one compared group, from results/prepared/<dataset>)
+# and their preprocessing steps, as TSV files in <out_dir>. The score
 # files (results/scores/<dataset>/<method>.tsv) name the jobs; the Snakefile passes them.
 #   Rscript workflow/scripts/export.R <config> <out_dir> <score files...>
 source("workflow/scripts/common.R")
@@ -53,13 +54,42 @@ methods <- dplyr::bind_rows(lapply(seq_len(nrow(jobs)), function(i) {
 }))
 write_tsv(methods, "benchmark_methods.tsv")
 
+# Protein and contrast pairs with an observed value in at least one compared group, among the proteins the scores keep
+# (positive or negative pattern of the ground truth): the pairs a method can estimate from the data, without a prior;
+# `lfq`: the prepared proteins, `contrasts`: differences of factor levels, e.g. "dilution.e - dilution.d"
+observed_pairs <- function(lfq, contrasts, ground_truth) {
+  lfq_config <- lfq$get_config()
+  data <- lfq$data_long()
+  protein <- data[[lfq_config$hierarchy_keys()[1]]]
+  scored <- grepl(ground_truth$positive$pattern, protein) | grepl(ground_truth$negative$pattern, protein)
+  observed <- scored & !is.na(data[[lfq_config$get_response()]])
+  levels <- lapply(names(lfq_config$factors), function(factor) paste0(factor, data[[factor]]))
+  sum(vapply(
+    contrasts,
+    function(contrast) {
+      in_contrast <- Reduce(`|`, lapply(levels, function(level) level %in% all.vars(str2lang(contrast))))
+      length(unique(protein[observed & in_contrast]))
+    },
+    numeric(1)
+  ))
+}
+
 write_tsv(
   data.frame(
     dataset = names(config$datasets),
     input_file = vapply(config$datasets, function(d) d$input_file, ""),
     description = vapply(config$datasets, function(d) d$description, ""),
     positive = vapply(config$datasets, function(d) d$ground_truth$positive$label, ""),
-    negative = vapply(config$datasets, function(d) d$ground_truth$negative$label, "")
+    negative = vapply(config$datasets, function(d) d$ground_truth$negative$label, ""),
+    n_observed = vapply(
+      names(config$datasets),
+      function(name) {
+        d <- config$datasets[[name]]
+        lfq <- readRDS(file.path("results/prepared", name, "proteins.rds"))
+        observed_pairs(lfq, unlist(config$contrasts[[d$contrasts]]), d$ground_truth)
+      },
+      numeric(1)
+    )
   ),
   "benchmark_datasets.tsv"
 )

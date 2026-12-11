@@ -201,6 +201,7 @@ rule export:
         fit_times=[f"{RESULTS}/benchmarks/{dataset}/{method}.tsv" for dataset, method in JOBS],
         same_pairs=[f"{RESULTS}/same_pairs/{dataset}.tsv" for dataset in sorted({d for d, m in JOBS})],
         added_pairs=[f"{RESULTS}/added_pairs/{dataset}.tsv" for dataset in sorted({d for d, m in JOBS})],
+        prepared=[f"{PREPARED}/{dataset}" for dataset in DATASETS],
     output:
         scores="inst/extdata/benchmark_scores.tsv",
         curves="inst/extdata/benchmark_curves.tsv",
