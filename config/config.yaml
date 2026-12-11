@@ -164,15 +164,6 @@ datasets:
     formula: "~ group."
     contrasts: proteobench
     ground_truth: *hye_ground_truth
-  AstralDDA_DIANN:
-    prepare: prepare_astral_dda_diann.R
-    inputs: [peptides, proteins]
-    input_file: "ProteoBench DDA Astral submission b6b29b7502d7909980b81427ad6c9b7dc3ee61c2 (DIA-NN 2.6.0, match-between-runs)"
-    description: "ProteoBench DDA Astral (Orbitrap Astral DDA, human/yeast/E. coli; yeast 2x down, E. coli 4x up), DIA-NN 2.6.0 report"
-    preprocessing: *proteobench_diann
-    formula: "~ group."
-    contrasts: proteobench
-    ground_truth: *hye_ground_truth
   QExactive_FragPipe:
     prepare: prepare_qexactive_fragpipe.R
     inputs: [peptides, proteins]

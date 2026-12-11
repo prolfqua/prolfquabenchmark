@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.31
+
+- `AstralDDA_DIANN` removed: DIA-NN is not made for DDA data, and its false discovery proportion (12.9% for `prolfqua_lm` at an FDR of 5%) reflects the search, not the models. DDA is covered by the three Q Exactive datasets; the score history no longer holds its rows.
+
 # prolfquabenchmark 0.3.30
 
 - Three DDA datasets on the ProteoBench DDA Q Exactive samples (Q Exactive HF-X, Van Puyvelde et al. 2022; human, yeast, E. coli; 3 runs per group): `QExactive_FragPipe` and `QExactive_FragPipe_MBR`, FragPipe 22.0 `combined_ion.tsv` without and with match-between-runs (ProteoBench submissions 45486140 and 88dfa519, otherwise the same settings), and `QExactive_MaxQuant`, MaxQuant 2.0.1.0 `peptides.txt` with match-between-runs, searched at FGCZ (Zenodo record 24418695, `maxquant_dda_qexactive.zip`, MD5 pinned). FragPipe ions are summed to peptides; a peptide is kept when its razor and mapped proteins (MaxQuant: all its proteins) have one species, and its protein is the razor protein.

@@ -7,7 +7,6 @@ CPTAC_MaxQuant	prolfqua_lm	prolfqua	prolfqua 1.33.1	protein	proteins	lm with var
 SingleCell_DIANN	prolfqua_lm	prolfqua	prolfqua 1.33.1	protein	proteins	lm with variance moderation; no contrast where a group has no observations	4.6	NA
 Astral_DIANN	prolfqua_lm	prolfqua	prolfqua 1.33.1	protein	proteins	lm with variance moderation; no contrast where a group has no observations	6.9	NA
 Astral_Spectronaut	prolfqua_lm	prolfqua	prolfqua 1.33.1	protein	proteins	lm with variance moderation; no contrast where a group has no observations	6.9	NA
-AstralDDA_DIANN	prolfqua_lm	prolfqua	prolfqua 1.33.1	protein	proteins	lm with variance moderation; no contrast where a group has no observations	6	NA
 QExactive_FragPipe	prolfqua_lm	prolfqua	prolfqua 1.33.1	protein	proteins	lm with variance moderation; no contrast where a group has no observations	4.4	NA
 QExactive_FragPipe_MBR	prolfqua_lm	prolfqua	prolfqua 1.33.1	protein	proteins	lm with variance moderation; no contrast where a group has no observations	4.5	NA
 QExactive_MaxQuant	prolfqua_lm	prolfqua	prolfqua 1.33.1	protein	proteins	lm with variance moderation; no contrast where a group has no observations	3.9	NA
@@ -21,7 +20,6 @@ CPTAC_MaxQuant	prolfqua_rlm	prolfqua	prolfqua 1.33.1	protein	proteins	robust lin
 SingleCell_DIANN	prolfqua_rlm	prolfqua	prolfqua 1.33.1	protein	proteins	robust linear model (MASS::rlm) with variance moderation	18.3	NA
 Astral_DIANN	prolfqua_rlm	prolfqua	prolfqua 1.33.1	protein	proteins	robust linear model (MASS::rlm) with variance moderation	16.3	NA
 Astral_Spectronaut	prolfqua_rlm	prolfqua	prolfqua 1.33.1	protein	proteins	robust linear model (MASS::rlm) with variance moderation	15.2	NA
-AstralDDA_DIANN	prolfqua_rlm	prolfqua	prolfqua 1.33.1	protein	proteins	robust linear model (MASS::rlm) with variance moderation	15.4	NA
 QExactive_FragPipe	prolfqua_rlm	prolfqua	prolfqua 1.33.1	protein	proteins	robust linear model (MASS::rlm) with variance moderation	10.8	NA
 QExactive_FragPipe_MBR	prolfqua_rlm	prolfqua	prolfqua 1.33.1	protein	proteins	robust linear model (MASS::rlm) with variance moderation	16.9	NA
 QExactive_MaxQuant	prolfqua_rlm	prolfqua	prolfqua 1.33.1	protein	proteins	robust linear model (MASS::rlm) with variance moderation	11.3	NA
@@ -35,7 +33,6 @@ CPTAC_MaxQuant	prolfqua_lm_impute	prolfqua	prolfqua 1.33.1	protein	proteins	lm_i
 SingleCell_DIANN	prolfqua_lm_impute	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute, rescue: only proteins whose fit fails, usually because a group has no observations, are refitted, every missing value at the LOD with weight 1	7.7	NA
 Astral_DIANN	prolfqua_lm_impute	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute, rescue: only proteins whose fit fails, usually because a group has no observations, are refitted, every missing value at the LOD with weight 1	19.4	NA
 Astral_Spectronaut	prolfqua_lm_impute	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute, rescue: only proteins whose fit fails, usually because a group has no observations, are refitted, every missing value at the LOD with weight 1	9.5	NA
-AstralDDA_DIANN	prolfqua_lm_impute	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute, rescue: only proteins whose fit fails, usually because a group has no observations, are refitted, every missing value at the LOD with weight 1	9.7	NA
 QExactive_FragPipe	prolfqua_lm_impute	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute, rescue: only proteins whose fit fails, usually because a group has no observations, are refitted, every missing value at the LOD with weight 1	12	NA
 QExactive_FragPipe_MBR	prolfqua_lm_impute	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute, rescue: only proteins whose fit fails, usually because a group has no observations, are refitted, every missing value at the LOD with weight 1	11.3	NA
 QExactive_MaxQuant	prolfqua_lm_impute	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute, rescue: only proteins whose fit fails, usually because a group has no observations, are refitted, every missing value at the LOD with weight 1	5.2	NA
@@ -49,7 +46,6 @@ CPTAC_MaxQuant	prolfqua_lm_impute_detection	prolfqua	prolfqua 1.33.1	protein	pro
 SingleCell_DIANN	prolfqua_lm_impute_detection	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate	19	NA
 Astral_DIANN	prolfqua_lm_impute_detection	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate	14.1	NA
 Astral_Spectronaut	prolfqua_lm_impute_detection	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate	20.8	NA
-AstralDDA_DIANN	prolfqua_lm_impute_detection	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate	20.7	NA
 QExactive_FragPipe	prolfqua_lm_impute_detection	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate	15	NA
 QExactive_FragPipe_MBR	prolfqua_lm_impute_detection	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate	15.3	NA
 QExactive_MaxQuant	prolfqua_lm_impute_detection	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate	10.2	NA
@@ -63,7 +59,6 @@ CPTAC_MaxQuant	prolfqua_lm_impute_detection_p0_sample	prolfqua	prolfqua 1.33.1	p
 SingleCell_DIANN	prolfqua_lm_impute_detection_p0_sample	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate of its sample	9.9	NA
 Astral_DIANN	prolfqua_lm_impute_detection_p0_sample	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate of its sample	18.8	NA
 Astral_Spectronaut	prolfqua_lm_impute_detection_p0_sample	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate of its sample	19.2	NA
-AstralDDA_DIANN	prolfqua_lm_impute_detection_p0_sample	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate of its sample	14.9	NA
 QExactive_FragPipe	prolfqua_lm_impute_detection_p0_sample	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate of its sample	13.6	NA
 QExactive_FragPipe_MBR	prolfqua_lm_impute_detection_p0_sample	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate of its sample	23.2	NA
 QExactive_MaxQuant	prolfqua_lm_impute_detection_p0_sample	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value between the LOD and its group's observed mean, (LOD + N mean) / (N + 1), weighted by the missing rate at the protein's mean above the random-loss rate of its sample	10.9	NA
@@ -77,7 +72,6 @@ CPTAC_MaxQuant	prolfqua_lm_impute_tobit	prolfqua	prolfqua 1.33.1	protein	protein
 SingleCell_DIANN	prolfqua_lm_impute_tobit	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at the protein's mean below its sample's detection threshold, weighted by the missing rate at the protein's mean in that sample above its random-loss rate	9.2	NA
 Astral_DIANN	prolfqua_lm_impute_tobit	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at the protein's mean below its sample's detection threshold, weighted by the missing rate at the protein's mean in that sample above its random-loss rate	25.8	NA
 Astral_Spectronaut	prolfqua_lm_impute_tobit	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at the protein's mean below its sample's detection threshold, weighted by the missing rate at the protein's mean in that sample above its random-loss rate	17.4	NA
-AstralDDA_DIANN	prolfqua_lm_impute_tobit	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at the protein's mean below its sample's detection threshold, weighted by the missing rate at the protein's mean in that sample above its random-loss rate	22.6	NA
 QExactive_FragPipe	prolfqua_lm_impute_tobit	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at the protein's mean below its sample's detection threshold, weighted by the missing rate at the protein's mean in that sample above its random-loss rate	11.8	NA
 QExactive_FragPipe_MBR	prolfqua_lm_impute_tobit	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at the protein's mean below its sample's detection threshold, weighted by the missing rate at the protein's mean in that sample above its random-loss rate	8.4	NA
 QExactive_MaxQuant	prolfqua_lm_impute_tobit	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at the protein's mean below its sample's detection threshold, weighted by the missing rate at the protein's mean in that sample above its random-loss rate	6.7	NA
@@ -91,7 +85,6 @@ CPTAC_MaxQuant	prolfqua_lm_impute_posterior	prolfqua	prolfqua 1.33.1	protein	pro
 SingleCell_DIANN	prolfqua_lm_impute_posterior	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at its mean given that it is missing, from a probit detection curve with a random-loss floor per sample; one observation in the estimate, its information in the standard errors	14.4	NA
 Astral_DIANN	prolfqua_lm_impute_posterior	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at its mean given that it is missing, from a probit detection curve with a random-loss floor per sample; one observation in the estimate, its information in the standard errors	19.6	NA
 Astral_Spectronaut	prolfqua_lm_impute_posterior	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at its mean given that it is missing, from a probit detection curve with a random-loss floor per sample; one observation in the estimate, its information in the standard errors	23.3	NA
-AstralDDA_DIANN	prolfqua_lm_impute_posterior	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at its mean given that it is missing, from a probit detection curve with a random-loss floor per sample; one observation in the estimate, its information in the standard errors	19.6	NA
 QExactive_FragPipe	prolfqua_lm_impute_posterior	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at its mean given that it is missing, from a probit detection curve with a random-loss floor per sample; one observation in the estimate, its information in the standard errors	9.8	NA
 QExactive_FragPipe_MBR	prolfqua_lm_impute_posterior	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at its mean given that it is missing, from a probit detection curve with a random-loss floor per sample; one observation in the estimate, its information in the standard errors	8.9	NA
 QExactive_MaxQuant	prolfqua_lm_impute_posterior	prolfqua	prolfqua 1.33.1	protein	proteins	lm_impute with every missing value at its mean given that it is missing, from a probit detection curve with a random-loss floor per sample; one observation in the estimate, its information in the standard errors	7.2	NA
@@ -105,7 +98,6 @@ CPTAC_MaxQuant	prolfqua_limma	prolfqua	prolfqua 1.33.1	protein	proteins	limma em
 SingleCell_DIANN	prolfqua_limma	prolfqua	prolfqua 1.33.1	protein	proteins	limma empirical Bayes	1.6	NA
 Astral_DIANN	prolfqua_limma	prolfqua	prolfqua 1.33.1	protein	proteins	limma empirical Bayes	2.6	NA
 Astral_Spectronaut	prolfqua_limma	prolfqua	prolfqua 1.33.1	protein	proteins	limma empirical Bayes	1.3	NA
-AstralDDA_DIANN	prolfqua_limma	prolfqua	prolfqua 1.33.1	protein	proteins	limma empirical Bayes	1.2	NA
 QExactive_FragPipe	prolfqua_limma	prolfqua	prolfqua 1.33.1	protein	proteins	limma empirical Bayes	1.1	NA
 QExactive_FragPipe_MBR	prolfqua_limma	prolfqua	prolfqua 1.33.1	protein	proteins	limma empirical Bayes	1.1	NA
 QExactive_MaxQuant	prolfqua_limma	prolfqua	prolfqua 1.33.1	protein	proteins	limma empirical Bayes	1.2	NA
@@ -119,7 +111,6 @@ CPTAC_MaxQuant	prolfqua_deqms	prolfqua	prolfqua 1.33.1	protein	proteins	lm with 
 SingleCell_DIANN	prolfqua_deqms	prolfqua	prolfqua 1.33.1	protein	proteins	lm with DEqMS moderation (variance prior by number of peptides)	6.5	NA
 Astral_DIANN	prolfqua_deqms	prolfqua	prolfqua 1.33.1	protein	proteins	lm with DEqMS moderation (variance prior by number of peptides)	6.7	NA
 Astral_Spectronaut	prolfqua_deqms	prolfqua	prolfqua 1.33.1	protein	proteins	lm with DEqMS moderation (variance prior by number of peptides)	7.4	NA
-AstralDDA_DIANN	prolfqua_deqms	prolfqua	prolfqua 1.33.1	protein	proteins	lm with DEqMS moderation (variance prior by number of peptides)	6	NA
 QExactive_FragPipe	prolfqua_deqms	prolfqua	prolfqua 1.33.1	protein	proteins	lm with DEqMS moderation (variance prior by number of peptides)	4.5	NA
 QExactive_FragPipe_MBR	prolfqua_deqms	prolfqua	prolfqua 1.33.1	protein	proteins	lm with DEqMS moderation (variance prior by number of peptides)	7.2	NA
 QExactive_MaxQuant	prolfqua_deqms	prolfqua	prolfqua 1.33.1	protein	proteins	lm with DEqMS moderation (variance prior by number of peptides)	4.6	NA
@@ -133,7 +124,6 @@ CPTAC_MaxQuant	prolfqua_deqms_voom	prolfqua	prolfqua 1.33.1	protein	proteins	lim
 SingleCell_DIANN	prolfqua_deqms_voom	prolfqua	prolfqua 1.33.1	protein	proteins	limma with vooma precision weights and DEqMS moderation	1.3	NA
 Astral_DIANN	prolfqua_deqms_voom	prolfqua	prolfqua 1.33.1	protein	proteins	limma with vooma precision weights and DEqMS moderation	1.5	NA
 Astral_Spectronaut	prolfqua_deqms_voom	prolfqua	prolfqua 1.33.1	protein	proteins	limma with vooma precision weights and DEqMS moderation	1.5	NA
-AstralDDA_DIANN	prolfqua_deqms_voom	prolfqua	prolfqua 1.33.1	protein	proteins	limma with vooma precision weights and DEqMS moderation	2.2	NA
 QExactive_FragPipe	prolfqua_deqms_voom	prolfqua	prolfqua 1.33.1	protein	proteins	limma with vooma precision weights and DEqMS moderation	1.6	NA
 QExactive_FragPipe_MBR	prolfqua_deqms_voom	prolfqua	prolfqua 1.33.1	protein	proteins	limma with vooma precision weights and DEqMS moderation	1.4	NA
 QExactive_MaxQuant	prolfqua_deqms_voom	prolfqua	prolfqua 1.33.1	protein	proteins	limma with vooma precision weights and DEqMS moderation	1.7	NA
@@ -147,7 +137,6 @@ CPTAC_MaxQuant	prolfqua_limpa	prolfqua	prolfqua 1.33.1	protein	proteins	limpa vo
 SingleCell_DIANN	prolfqua_limpa	prolfqua	prolfqua 1.33.1	protein	proteins	limpa vooma fit with imputation-aware degrees of freedom on the proteins	1.8	NA
 Astral_DIANN	prolfqua_limpa	prolfqua	prolfqua 1.33.1	protein	proteins	limpa vooma fit with imputation-aware degrees of freedom on the proteins	1.4	NA
 Astral_Spectronaut	prolfqua_limpa	prolfqua	prolfqua 1.33.1	protein	proteins	limpa vooma fit with imputation-aware degrees of freedom on the proteins	2.4	NA
-AstralDDA_DIANN	prolfqua_limpa	prolfqua	prolfqua 1.33.1	protein	proteins	limpa vooma fit with imputation-aware degrees of freedom on the proteins	1.1	NA
 QExactive_FragPipe	prolfqua_limpa	prolfqua	prolfqua 1.33.1	protein	proteins	limpa vooma fit with imputation-aware degrees of freedom on the proteins	1.1	NA
 QExactive_FragPipe_MBR	prolfqua_limpa	prolfqua	prolfqua 1.33.1	protein	proteins	limpa vooma fit with imputation-aware degrees of freedom on the proteins	1.5	NA
 QExactive_MaxQuant	prolfqua_limpa	prolfqua	prolfqua 1.33.1	protein	proteins	limpa vooma fit with imputation-aware degrees of freedom on the proteins	1.1	NA
@@ -159,7 +148,6 @@ CPTAC_MaxQuant	prolfqua_lmer_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	mi
 SingleCell_DIANN	prolfqua_lmer_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	mixed model, peptide and sample random effects	205.1	NA
 Astral_DIANN	prolfqua_lmer_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	mixed model, peptide and sample random effects	290.3	NA
 Astral_Spectronaut	prolfqua_lmer_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	mixed model, peptide and sample random effects	368.9	NA
-AstralDDA_DIANN	prolfqua_lmer_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	mixed model, peptide and sample random effects	276.8	NA
 QExactive_FragPipe	prolfqua_lmer_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	mixed model, peptide and sample random effects	133.6	NA
 QExactive_FragPipe_MBR	prolfqua_lmer_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	mixed model, peptide and sample random effects	231.7	NA
 QExactive_MaxQuant	prolfqua_lmer_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	mixed model, peptide and sample random effects	133.7	NA
@@ -171,7 +159,6 @@ CPTAC_MaxQuant	prolfqua_ropeca_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	
 SingleCell_DIANN	prolfqua_ropeca_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, beta null of the median signed p-value	23.8	NA
 Astral_DIANN	prolfqua_ropeca_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, beta null of the median signed p-value	121.7	NA
 Astral_Spectronaut	prolfqua_ropeca_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, beta null of the median signed p-value	85.3	NA
-AstralDDA_DIANN	prolfqua_ropeca_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, beta null of the median signed p-value	59.5	NA
 QExactive_FragPipe	prolfqua_ropeca_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, beta null of the median signed p-value	38.6	NA
 QExactive_FragPipe_MBR	prolfqua_ropeca_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, beta null of the median signed p-value	49.2	NA
 QExactive_MaxQuant	prolfqua_ropeca_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, beta null of the median signed p-value	26.8	NA
@@ -183,7 +170,6 @@ CPTAC_MaxQuant	prolfqua_ropecaV2_nested	prolfqua	prolfqua 1.33.1	peptide	peptide
 SingleCell_DIANN	prolfqua_ropecaV2_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, correlation-aware null of the median z-score	26.1	NA
 Astral_DIANN	prolfqua_ropecaV2_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, correlation-aware null of the median z-score	74	NA
 Astral_Spectronaut	prolfqua_ropecaV2_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, correlation-aware null of the median z-score	121	NA
-AstralDDA_DIANN	prolfqua_ropecaV2_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, correlation-aware null of the median z-score	64.9	NA
 QExactive_FragPipe	prolfqua_ropecaV2_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, correlation-aware null of the median z-score	34.6	NA
 QExactive_FragPipe_MBR	prolfqua_ropecaV2_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, correlation-aware null of the median z-score	37.4	NA
 QExactive_MaxQuant	prolfqua_ropecaV2_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	ROPECA, correlation-aware null of the median z-score	44.2	NA
@@ -195,7 +181,6 @@ CPTAC_MaxQuant	prolfqua_limpa_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	l
 SingleCell_DIANN	prolfqua_limpa_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	limpa: DPC quantification of the peptides to proteins, vooma fit	8.4	NA
 Astral_DIANN	prolfqua_limpa_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	limpa: DPC quantification of the peptides to proteins, vooma fit	20.2	NA
 Astral_Spectronaut	prolfqua_limpa_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	limpa: DPC quantification of the peptides to proteins, vooma fit	13.3	NA
-AstralDDA_DIANN	prolfqua_limpa_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	limpa: DPC quantification of the peptides to proteins, vooma fit	18.1	NA
 QExactive_FragPipe	prolfqua_limpa_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	limpa: DPC quantification of the peptides to proteins, vooma fit	10.5	NA
 QExactive_FragPipe_MBR	prolfqua_limpa_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	limpa: DPC quantification of the peptides to proteins, vooma fit	12.6	NA
 QExactive_MaxQuant	prolfqua_limpa_nested	prolfqua	prolfqua 1.33.1	peptide	peptides	limpa: DPC quantification of the peptides to proteins, vooma fit	10.7	NA
@@ -207,7 +192,6 @@ CPTAC_MaxQuant	prolfqua_hurdle_nested	prolfqua	prolfqua 1.33.1	protein + peptide
 SingleCell_DIANN	prolfqua_hurdle_nested	prolfqua	prolfqua 1.33.1	protein + peptide	peptides	hurdle: lm_impute on median-polished proteins and binomial_firth_nested on peptide detection, Fisher	31.5	NA
 Astral_DIANN	prolfqua_hurdle_nested	prolfqua	prolfqua 1.33.1	protein + peptide	peptides	hurdle: lm_impute on median-polished proteins and binomial_firth_nested on peptide detection, Fisher	51.8	NA
 Astral_Spectronaut	prolfqua_hurdle_nested	prolfqua	prolfqua 1.33.1	protein + peptide	peptides	hurdle: lm_impute on median-polished proteins and binomial_firth_nested on peptide detection, Fisher	56.1	NA
-AstralDDA_DIANN	prolfqua_hurdle_nested	prolfqua	prolfqua 1.33.1	protein + peptide	peptides	hurdle: lm_impute on median-polished proteins and binomial_firth_nested on peptide detection, Fisher	62.6	NA
 QExactive_FragPipe	prolfqua_hurdle_nested	prolfqua	prolfqua 1.33.1	protein + peptide	peptides	hurdle: lm_impute on median-polished proteins and binomial_firth_nested on peptide detection, Fisher	39.4	NA
 QExactive_FragPipe_MBR	prolfqua_hurdle_nested	prolfqua	prolfqua 1.33.1	protein + peptide	peptides	hurdle: lm_impute on median-polished proteins and binomial_firth_nested on peptide detection, Fisher	34.5	NA
 QExactive_MaxQuant	prolfqua_hurdle_nested	prolfqua	prolfqua 1.33.1	protein + peptide	peptides	hurdle: lm_impute on median-polished proteins and binomial_firth_nested on peptide detection, Fisher	28.2	NA
@@ -222,7 +206,6 @@ CPTAC_MaxQuant	msqrob2	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + prote
 SingleCell_DIANN	msqrob2	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; intensity estimate where it exists, else the detection estimate	14.8	NA
 Astral_DIANN	msqrob2	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; intensity estimate where it exists, else the detection estimate	20.5	NA
 Astral_Spectronaut	msqrob2	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; intensity estimate where it exists, else the detection estimate	30.4	NA
-AstralDDA_DIANN	msqrob2	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; intensity estimate where it exists, else the detection estimate	24.9	NA
 QExactive_FragPipe	msqrob2	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; intensity estimate where it exists, else the detection estimate	13.5	NA
 QExactive_FragPipe_MBR	msqrob2	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; intensity estimate where it exists, else the detection estimate	19.6	NA
 QExactive_MaxQuant	msqrob2	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; intensity estimate where it exists, else the detection estimate	14.7	NA
@@ -234,7 +217,6 @@ CPTAC_MaxQuant	msqrob2_hurdle	msqrob2	msqrob2 1.20.0	protein + peptide	peptides 
 SingleCell_DIANN	msqrob2_hurdle	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; Fisher combination of the intensity and detection p-values	15.6	NA
 Astral_DIANN	msqrob2_hurdle	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; Fisher combination of the intensity and detection p-values	41.8	NA
 Astral_Spectronaut	msqrob2_hurdle	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; Fisher combination of the intensity and detection p-values	19	NA
-AstralDDA_DIANN	msqrob2_hurdle	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; Fisher combination of the intensity and detection p-values	20.1	NA
 QExactive_FragPipe	msqrob2_hurdle	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; Fisher combination of the intensity and detection p-values	13.2	NA
 QExactive_FragPipe_MBR	msqrob2_hurdle	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; Fisher combination of the intensity and detection p-values	21.2	NA
 QExactive_MaxQuant	msqrob2_hurdle	msqrob2	msqrob2 1.20.0	protein + peptide	peptides + proteins	msqrob2 hurdle; Fisher combination of the intensity and detection p-values	19.5	NA

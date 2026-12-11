@@ -52,14 +52,6 @@ Astral_Spectronaut	Intensities below 4 (zeros) removed
 Astral_Spectronaut	log2, robust scaling on the low-CV features observed in every sample
 Astral_Spectronaut	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 Astral_Spectronaut	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
-AstralDDA_DIANN	Protein groups at 1% q-value (library and run)
-AstralDDA_DIANN	Precursor quantities summed to stripped sequences
-AstralDDA_DIANN	Protein groups of one species (ProteoBench FASTA); contaminants removed
-AstralDDA_DIANN	Proteins with at least 2 peptides
-AstralDDA_DIANN	Intensities below 4 (zeros) removed
-AstralDDA_DIANN	log2, robust scaling on the low-CV features observed in every sample
-AstralDDA_DIANN	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
-AstralDDA_DIANN	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
 QExactive_FragPipe	Ion intensities summed to peptide sequences (zeros are missing values)
 QExactive_FragPipe	Peptides whose razor and mapped proteins have one species (ProteoBench FASTA); contaminants removed
 QExactive_FragPipe	Proteins (razor protein) with at least 2 peptides
