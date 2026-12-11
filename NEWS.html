@@ -295,6 +295,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.30" class="level1">
+<h1>prolfquabenchmark 0.3.30</h1>
+<ul>
+<li>Three DDA datasets on the ProteoBench DDA Q Exactive samples (Q Exactive HF-X, Van Puyvelde et al.&nbsp;2022; human, yeast, E. coli; 3 runs per group): <code>QExactive_FragPipe</code> and <code>QExactive_FragPipe_MBR</code>, FragPipe 22.0 <code>combined_ion.tsv</code> without and with match-between-runs (ProteoBench submissions 45486140 and 88dfa519, otherwise the same settings), and <code>QExactive_MaxQuant</code>, MaxQuant 2.0.1.0 <code>peptides.txt</code> with match-between-runs, searched at FGCZ (Zenodo record 24418695, <code>maxquant_dda_qexactive.zip</code>, MD5 pinned). FragPipe ions are summed to peptides; a peptide is kept when its razor and mapped proteins (MaxQuant: all its proteins) have one species, and its protein is the razor protein.</li>
+<li>FDR 5%, <code>prolfqua_lm</code>, true positives and false discovery proportion: QExactive_FragPipe 1124, 2.5%; QExactive_FragPipe_MBR 1435, 3.8%; QExactive_MaxQuant 1249, 2.7%. The other datasets are unchanged. Score history: the rows of prolfqua 1.33.1 cover all 14 datasets.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.29" class="level1">
 <h1>prolfquabenchmark 0.3.29</h1>
 <ul>
