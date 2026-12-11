@@ -1,3 +1,8 @@
+# prolfquabenchmark 0.3.35
+
+- proDA and `msqrob2_protein` fit the same proteins as the prolfqua protein models (input `proteins`) and run on all 13 datasets instead of the 2 with a protein table of the search software; on those 2 their input and results do not change. FDR 5%, true positives of `prolfqua_lm`, proDA and `msqrob2_protein`: Astral_DIANN 2342, 2089, 2143; diaPASEF_Spectronaut 3165, 2801, 3025; Plasma_DIANN 1190, 1553, 1196. The prepared datasets no longer carry a separate `protein_table`.
+- `prolfqua_lmer_nested` removed from the benchmark, its exported results and its score history (all versions), and the 1.22.0 row of `prolfqua_changes.tsv`, which touched only it. The missingness and calibration simulations keep `lmer_nested`.
+
 # prolfquabenchmark 0.3.34
 
 - Benchmark and score history with prolfqua 1.33.2 and 1.33.3; `prolfqua_changes.tsv` has a row for each.

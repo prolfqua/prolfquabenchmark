@@ -8,7 +8,6 @@ version	anchor	change	methods
 1.24.6	change-1-24-6	rescue: each refit written back to its own protein	prolfqua_lm_impute prolfqua_hurdle_nested
 1.24.0	change-1-24-0	zeros not detected in detection models; limpa without dpc_slope	prolfqua_hurdle_nested prolfqua_limpa_nested
 1.23.0	change-1-23-0	limma contrasts from the design; voom trend on proteins with a residual variance	prolfqua_limma prolfqua_deqms prolfqua_deqms_voom prolfqua_limpa prolfqua_limpa_nested
-1.22.0	change-1-22-0	lmer_nested: Satterthwaite tests without moderation	prolfqua_lmer_nested
 1.21.0	change-1-21-0	limma: proteins without residual variance out of the pooled degrees of freedom	prolfqua_limma prolfqua_deqms prolfqua_deqms_voom prolfqua_limpa prolfqua_limpa_nested
 1.20.0	change-1-20-0	LOD term tau^2 a a', borrowed variance without degrees of freedom, rescue weight of a typical observation	prolfqua_lm_impute prolfqua_lm_impute_detection prolfqua_lm_impute_detection_p0_sample prolfqua_lm_impute_tobit prolfqua_lm_impute_posterior prolfqua_hurdle_nested
 1.19.0	change-1-19-0	level means from the reference grid of the design	all

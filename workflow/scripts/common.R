@@ -99,16 +99,12 @@ normalize_lowcv <- function(lfq) {
   prolfqua::transform_lfqdata(lfq, "robscale_lowcv")
 }
 
-# Saves the prepared data of a dataset: proteins; peptides unless the input is protein level; the protein table of
-# the search software if the dataset has one
-save_prepared <- function(out_dir, proteins, peptides = NULL, protein_table = NULL) {
+# Saves the prepared data of a dataset: proteins; peptides unless the input is protein level
+save_prepared <- function(out_dir, proteins, peptides = NULL) {
   dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
   saveRDS(proteins, file.path(out_dir, "proteins.rds"))
   if (!is.null(peptides)) {
     saveRDS(peptides, file.path(out_dir, "peptides.rds"))
-  }
-  if (!is.null(protein_table)) {
-    saveRDS(protein_table, file.path(out_dir, "protein_table.rds"))
   }
 }
 

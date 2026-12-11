@@ -13,9 +13,9 @@ contrasts:
     B_vs_A: "group.B - group.A"
 
 # inputs: what the dataset provides. peptides and proteins: the prepared LFQData (results/prepared/<dataset>), proteins
-# aggregated by prolfqua where the dataset has peptides; protein_table: the protein quantification of the search
-# software (MaxQuant proteinGroups.txt LFQ intensities, FragPipe combined_protein.tsv), prepared as protein_table.rds;
-# msstats_features: the feature table MSstats reads (FragPipe MSstats.csv)
+# aggregated by prolfqua where the dataset has peptides, else the protein table of the search software (MaxQuant
+# proteinGroups.txt LFQ intensities, FragPipe combined_protein.tsv); msstats_features: the feature table MSstats reads
+# (FragPipe MSstats.csv)
 # preprocessing: the steps from the input file to what the methods fit, shown in vignettes/Benchmark_results.Rmd
 datasets:
   IonStar_MaxQuant:
@@ -38,7 +38,7 @@ datasets:
       negative: {label: HUMAN, pattern: HUMAN}
   IonStar_MaxQuant_protein:
     prepare: prepare_ionstar_maxquant_protein.R
-    inputs: [proteins, protein_table]
+    inputs: [proteins]
     input_file: MAXQuant_IonStar2018_PXD003881.zip/proteinGroups.txt
     description: "IonStar, MaxQuant proteinGroups.txt (protein level)"
     preprocessing:
@@ -75,7 +75,7 @@ datasets:
       negative: {label: HUMAN, pattern: HUMAN}
   IonStar_FragPipe_protein:
     prepare: prepare_ionstar_fragpipe_protein.R
-    inputs: [proteins, protein_table]
+    inputs: [proteins]
     input_file: MSFragger_IonStar2018_PXD003881.zip/IonstarWithMSFragger/combined_protein.tsv
     description: "IonStar, FragPipe combined_protein.tsv (protein level)"
     preprocessing:
@@ -315,14 +315,6 @@ methods:
     input: [proteins]
     level: protein
     description: "limpa vooma fit with imputation-aware degrees of freedom on the proteins"
-  prolfqua_lmer_nested:
-    tool: prolfqua
-    script: fit_prolfqua.R
-    facade: lmer_nested
-    formula_terms: "+ (1 | peptide_Id) + (1 | sampleName)"
-    input: [peptides]
-    level: peptide
-    description: "mixed model, peptide and sample random effects"
   prolfqua_ropeca_nested:
     tool: prolfqua
     script: fit_prolfqua.R
@@ -360,9 +352,9 @@ methods:
   proDA:
     tool: proDA
     script: fit_proda.R
-    input: [protein_table]
+    input: [proteins]
     level: protein
-    description: "proDA on the protein table of the search software"
+    description: "proDA on the proteins the prolfqua protein models fit"
   msqrob2:
     tool: msqrob2
     script: fit_msqrob2.R
@@ -380,9 +372,9 @@ methods:
   msqrob2_protein:
     tool: msqrob2
     script: fit_msqrob2.R
-    input: [protein_table]
+    input: [proteins]
     level: protein
-    description: "msqrob2 msqrob on the protein table of the search software, no detection model"
+    description: "msqrob2 msqrob on the proteins the prolfqua protein models fit, no detection model"
 
 # Simulated missingness (workflow/scripts/simulate_missingness.R, vignettes/Missingness_simulation.qmd): these methods
 # on 3000 simulated proteins in 2 x 4 samples, under each missingness scenario of the script, `seeds` simulations each

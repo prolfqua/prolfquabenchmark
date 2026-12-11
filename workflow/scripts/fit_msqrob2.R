@@ -2,7 +2,7 @@
 # (QFeatures::aggregateFeatures), msqrobHurdle, hypothesisTestHurdle, reported in one of two ways (method `combine`):
 #   intensity_first  the intensity estimate where it exists, else the detection (count) estimate; BH per contrast
 #   fisher           msqrob2's Fisher combination of both p-values (fisherPval, fisherAdjPval)
-# With input protein_table: msqrob and hypothesisTest on the protein table of the search software (no detection
+# With input proteins only: msqrob and hypothesisTest on the proteins the prolfqua protein models fit (no detection
 # model).
 #   Rscript workflow/scripts/fit_msqrob2.R <config> <dataset> <method> <prepared_dir> <out_dir>
 source("workflow/scripts/common.R")
@@ -14,7 +14,7 @@ suppressMessages({
 })
 
 hurdle <- "peptides" %in% spec$method$input
-proteins <- readRDS(file.path(args$prepared_dir, if (hurdle) "proteins.rds" else "protein_table.rds"))
+proteins <- readRDS(file.path(args$prepared_dir, "proteins.rds"))
 factor_col <- all.vars(stats::as.formula(spec$dataset$formula))
 levels <- sort(unique(as.character(proteins$data_long()[[factor_col]])))
 

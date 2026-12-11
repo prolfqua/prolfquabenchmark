@@ -1,7 +1,6 @@
 # IonStar, MaxQuant proteinGroups.txt (protein level): LFQ intensities, contaminants and decoys removed, proteins with
 # at least 2 peptides, log2 and robust scaling on the low-CV features observed in every sample; the number of peptides
-# is the child count (fit weights, DEqMS). The proteins are the search software's protein table, so they are saved as both proteins and
-# protein_table.
+# is the child count (fit weights, DEqMS).
 #   Rscript workflow/scripts/prepare_ionstar_maxquant_protein.R <out_dir>
 source("workflow/scripts/common.R")
 args <- script_args("out_dir")
@@ -22,4 +21,4 @@ config$nr_children <- "nr.peptides"
 lfq <- build_lfqdata_of(protein_groups, config)
 lfq <- lfq$remove_small_intensities()
 proteins <- normalize_lowcv(lfq)
-save_prepared(args$out_dir, proteins = proteins, protein_table = proteins)
+save_prepared(args$out_dir, proteins = proteins)
