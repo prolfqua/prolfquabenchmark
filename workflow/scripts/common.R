@@ -169,9 +169,9 @@ proteobench_species <- function(fasta_zip, md5) {
 }
 
 # Prepares peptides of a spike-in dataset: `peptides` has one row per run and peptide with the columns raw.file,
-# protein_Id (ending in the species, e.g. _HUMAN), peptide, intensity, pep and the factor column that `factor` names
-# (c(<factor name> = <column>)). Proteins with at least 2 peptides, intensities below 4 removed, log2 and robust
-# scaling on the low-CV features observed in every sample, median polish to proteins.
+# protein_Id (ending in the species, e.g. _HUMAN), peptide, intensity, pep (optional) and the factor column that
+# `factor` names (c(<factor name> = <column>)). Proteins with at least 2 peptides, intensities below 4 removed, log2
+# and robust scaling on the low-CV features observed in every sample, median polish to proteins.
 prepare_peptides <- function(peptides, factor, out_dir) {
   config <- prolfqua::AnalysisConfiguration$new()
   config$file_name <- "raw.file"
@@ -193,22 +193,23 @@ prepare_peptides <- function(peptides, factor, out_dir) {
   save_prepared(out_dir, proteins = aggregator$lfq_agg, peptides = normalized)
 }
 
-# Prepares a ProteoBench dataset: `peptides` has one row per run and peptide with the columns raw.file, protein
-# (accessions separated by ";"), peptide, intensity and pep. A protein group whose accessions all have one species
-# keeps it as suffix (protein_Id P12345;Q67890_HUMAN); groups with contaminants, unknown accessions or several species
-# are removed. `conditions` names the condition of each run by a pattern of the run name (case-insensitive). Then
-# prepare_peptides() with the factor group.
+# Prepares a ProteoBench dataset: `peptides` has one row per run and peptide with the columns raw.file, protein (the
+# protein ID: a protein group, accessions separated by ";", or a razor protein), accessions (every protein the peptide
+# maps to, separated by ";"), peptide, intensity and, where the software reports one, pep. A peptide whose accessions
+# all have one species keeps it as suffix of its protein (protein_Id P12345;Q67890_HUMAN); peptides with contaminants,
+# unknown accessions or several species are removed. `conditions` names the condition of each run by a pattern of the
+# run name (case-insensitive). Then prepare_peptides() with the factor group.
 prepare_proteobench <- function(peptides, species, conditions, out_dir) {
-  groups <- tibble::tibble(protein = unique(peptides$protein)) |>
-    dplyr::mutate(accession = strsplit(.data$protein, ";", fixed = TRUE)) |>
+  groups <- tibble::tibble(accessions = unique(peptides$accessions)) |>
+    dplyr::mutate(accession = strsplit(.data$accessions, ";", fixed = TRUE)) |>
     tidyr::unnest("accession") |>
     dplyr::left_join(species, by = "accession") |>
     dplyr::summarise(
       species = if (anyNA(.data$species) || dplyr::n_distinct(.data$species) > 1) NA else .data$species[1],
-      .by = "protein"
+      .by = "accessions"
     ) |>
     dplyr::filter(!is.na(.data$species))
-  peptides <- dplyr::inner_join(peptides, groups, by = "protein")
+  peptides <- dplyr::inner_join(peptides, groups, by = "accessions")
   peptides$protein_Id <- paste0(peptides$protein, "_", peptides$species)
   peptides$condition <- NA_character_
   for (condition in names(conditions)) {
@@ -220,6 +221,16 @@ prepare_proteobench <- function(peptides, species, conditions, out_dir) {
   prepare_peptides(peptides, c(group. = "condition"), out_dir)
 }
 
+# The UniProt accessions of protein IDs (sp|P12345|NAME_HUMAN), joined by ";": one string per element of `ids`, whose
+# IDs are separated by `split`
+uniprot_accessions <- function(ids, split) {
+  vapply(
+    strsplit(ids, split, fixed = TRUE),
+    function(x) paste(sub("^[^|]*\\|([^|]+)\\|.*$", "\\1", x), collapse = ";"),
+    ""
+  )
+}
+
 # DIA-NN report of a ProteoBench submission as peptides, read like prolfquapp's DIA-NN reader: protein groups at 1%
 # (library and run), precursor quantities summed to stripped sequences, the smallest precursor PEP
 proteobench_diann_peptides <- function(file) {
@@ -228,6 +239,7 @@ proteobench_diann_peptides <- function(file) {
   tibble::tibble(
     raw.file = diann$raw.file,
     protein = diann$Protein.Group,
+    accessions = diann$Protein.Group,
     peptide = diann$Stripped.Sequence,
     intensity = diann$Peptide.Quantity,
     pep = diann$PEP
@@ -248,8 +260,28 @@ proteobench_spectronaut_peptides <- function(file) {
   tibble::tibble(
     raw.file = bgs$R.FileName,
     protein = bgs$PG.ProteinGroups,
+    accessions = bgs$PG.ProteinGroups,
     peptide = bgs$PEP.GroupingKey,
     intensity = bgs$intensity,
     pep = bgs$pep
   )
+}
+
+# FragPipe combined_ion.tsv of a ProteoBench submission as peptides: the ion intensities of each run ("<run>
+# Intensity", 0 where not quantified) summed to peptide sequences; protein the razor protein, accessions it and the
+# other proteins the peptide maps to. The table has no identification probability per run.
+proteobench_fragpipe_peptides <- function(file) {
+  ions <- utils::read.delim(file, check.names = FALSE)
+  mapped <- ions[["Mapped Proteins"]]
+  proteins <- ifelse(mapped == "", ions$Protein, paste(ions$Protein, mapped, sep = ", "))
+  ions <- tibble::tibble(
+    protein = ions[["Protein ID"]],
+    accessions = uniprot_accessions(proteins, ", "),
+    peptide = ions[["Peptide Sequence"]],
+    ions[grep(" Intensity$", colnames(ions), value = TRUE)]
+  )
+  ions |>
+    tidyr::pivot_longer(dplyr::ends_with(" Intensity"), names_to = "raw.file", values_to = "intensity") |>
+    dplyr::mutate(raw.file = sub(" Intensity$", "", .data$raw.file)) |>
+    dplyr::summarise(intensity = sum(.data$intensity), .by = c("raw.file", "protein", "accessions", "peptide"))
 }

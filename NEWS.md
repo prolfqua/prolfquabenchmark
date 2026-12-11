@@ -1,3 +1,8 @@
+# prolfquabenchmark 0.3.30
+
+- Three DDA datasets on the ProteoBench DDA Q Exactive samples (Q Exactive HF-X, Van Puyvelde et al. 2022; human, yeast, E. coli; 3 runs per group): `QExactive_FragPipe` and `QExactive_FragPipe_MBR`, FragPipe 22.0 `combined_ion.tsv` without and with match-between-runs (ProteoBench submissions 45486140 and 88dfa519, otherwise the same settings), and `QExactive_MaxQuant`, MaxQuant 2.0.1.0 `peptides.txt` with match-between-runs, searched at FGCZ (Zenodo record 24418695, `maxquant_dda_qexactive.zip`, MD5 pinned). FragPipe ions are summed to peptides; a peptide is kept when its razor and mapped proteins (MaxQuant: all its proteins) have one species, and its protein is the razor protein.
+- FDR 5%, `prolfqua_lm`, true positives and false discovery proportion: QExactive_FragPipe 1124, 2.5%; QExactive_FragPipe_MBR 1435, 3.8%; QExactive_MaxQuant 1249, 2.7%. The other datasets are unchanged. Score history: the rows of prolfqua 1.33.1 cover all 14 datasets.
+
 # prolfquabenchmark 0.3.29
 
 - Five ProteoBench datasets with human, yeast and E. coli, one submission each from the ProteoBench server (MD5 pinned), species from the ProteoBench FASTA: `Astral_DIANN` (DIA Astral, DIA-NN 2.5.0, no match-between-runs), `Astral_Spectronaut` (DIA Astral, Spectronaut 21.0, default settings), `AstralDDA_DIANN` (DDA Astral, same samples, DIA-NN 2.6.0 with match-between-runs, the module's only DIA-NN submission with a full report), `diaPASEF_Spectronaut` (diaPASEF, Spectronaut 21.0) and `Plasma_DIANN` (human plasma with yeast and E. coli spiked in, timsTOF, DIA-NN 2.5.0, 6 runs per group). Spectronaut reports are read with prolfquapp's BGS reader, precursors summed to peptides. ProteoBench has no Spectronaut submission in its DDA modules.

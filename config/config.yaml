@@ -173,6 +173,47 @@ datasets:
     formula: "~ group."
     contrasts: proteobench
     ground_truth: *hye_ground_truth
+  QExactive_FragPipe:
+    prepare: prepare_qexactive_fragpipe.R
+    inputs: [peptides, proteins]
+    input_file: "ProteoBench DDA Q Exactive submission 45486140efcbe205e2485f1ef4d668ec3d79fb99 (FragPipe 22.0) combined_ion.tsv"
+    description: "ProteoBench DDA Q Exactive (Q Exactive HF-X, human/yeast/E. coli; yeast 2x down, E. coli 4x up), FragPipe 22.0 without match-between-runs"
+    preprocessing: &proteobench_fragpipe
+      - "Ion intensities summed to peptide sequences (zeros are missing values)"
+      - "Peptides whose razor and mapped proteins have one species (ProteoBench FASTA); contaminants removed"
+      - "Proteins (razor protein) with at least 2 peptides"
+      - "Intensities below 4 (zeros) removed"
+      - "log2, robust scaling on the low-CV features observed in every sample"
+      - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
+      - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
+    formula: "~ group."
+    contrasts: proteobench
+    ground_truth: *hye_ground_truth
+  QExactive_FragPipe_MBR:
+    prepare: prepare_qexactive_fragpipe_mbr.R
+    inputs: [peptides, proteins]
+    input_file: "ProteoBench DDA Q Exactive submission 88dfa519f8ea30521e209ef1c005eee9ac38e555 (FragPipe 22.0, match-between-runs) combined_ion.tsv"
+    description: "ProteoBench DDA Q Exactive (Q Exactive HF-X, human/yeast/E. coli; yeast 2x down, E. coli 4x up), FragPipe 22.0 with match-between-runs"
+    preprocessing: *proteobench_fragpipe
+    formula: "~ group."
+    contrasts: proteobench
+    ground_truth: *hye_ground_truth
+  QExactive_MaxQuant:
+    prepare: prepare_qexactive_maxquant.R
+    inputs: [peptides, proteins]
+    input_file: "Zenodo record 24418695 maxquant_dda_qexactive.zip/peptides.txt (MaxQuant 2.0.1.0, match-between-runs; PXD028735)"
+    description: "ProteoBench DDA Q Exactive samples (Q Exactive HF-X, human/yeast/E. coli; yeast 2x down, E. coli 4x up), MaxQuant 2.0.1.0 peptides.txt with match-between-runs"
+    preprocessing:
+      - "Proteotypic peptides; reverse and contaminant hits removed"
+      - "Peptides whose proteins have one species (ProteoBench FASTA)"
+      - "Proteins (leading razor protein) with at least 2 peptides"
+      - "Intensities below 4 (zeros) removed"
+      - "log2, robust scaling on the low-CV features observed in every sample"
+      - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
+      - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
+    formula: "~ group."
+    contrasts: proteobench
+    ground_truth: *hye_ground_truth
   diaPASEF_Spectronaut:
     prepare: prepare_diapasef_spectronaut.R
     inputs: [peptides, proteins]

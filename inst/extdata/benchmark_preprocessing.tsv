@@ -60,6 +60,27 @@ AstralDDA_DIANN	Intensities below 4 (zeros) removed
 AstralDDA_DIANN	log2, robust scaling on the low-CV features observed in every sample
 AstralDDA_DIANN	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 AstralDDA_DIANN	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
+QExactive_FragPipe	Ion intensities summed to peptide sequences (zeros are missing values)
+QExactive_FragPipe	Peptides whose razor and mapped proteins have one species (ProteoBench FASTA); contaminants removed
+QExactive_FragPipe	Proteins (razor protein) with at least 2 peptides
+QExactive_FragPipe	Intensities below 4 (zeros) removed
+QExactive_FragPipe	log2, robust scaling on the low-CV features observed in every sample
+QExactive_FragPipe	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
+QExactive_FragPipe	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
+QExactive_FragPipe_MBR	Ion intensities summed to peptide sequences (zeros are missing values)
+QExactive_FragPipe_MBR	Peptides whose razor and mapped proteins have one species (ProteoBench FASTA); contaminants removed
+QExactive_FragPipe_MBR	Proteins (razor protein) with at least 2 peptides
+QExactive_FragPipe_MBR	Intensities below 4 (zeros) removed
+QExactive_FragPipe_MBR	log2, robust scaling on the low-CV features observed in every sample
+QExactive_FragPipe_MBR	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
+QExactive_FragPipe_MBR	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
+QExactive_MaxQuant	Proteotypic peptides; reverse and contaminant hits removed
+QExactive_MaxQuant	Peptides whose proteins have one species (ProteoBench FASTA)
+QExactive_MaxQuant	Proteins (leading razor protein) with at least 2 peptides
+QExactive_MaxQuant	Intensities below 4 (zeros) removed
+QExactive_MaxQuant	log2, robust scaling on the low-CV features observed in every sample
+QExactive_MaxQuant	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
+QExactive_MaxQuant	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
 diaPASEF_Spectronaut	Precursors and protein groups at 1% q-value (as exported)
 diaPASEF_Spectronaut	Precursor quantities summed to peptides (PEP.GroupingKey)
 diaPASEF_Spectronaut	Protein groups of one species (ProteoBench FASTA); contaminants removed
