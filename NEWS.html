@@ -301,6 +301,14 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.34" class="level1">
+<h1>prolfquabenchmark 0.3.34</h1>
+<ul>
+<li>Benchmark and score history with prolfqua 1.33.2 and 1.33.3; <code>prolfqua_changes.tsv</code> has a row for each.</li>
+<li>prolfqua 1.33.2, a protein whose observed values the fit matches exactly borrows the residual variance instead of NA tests: every <code>lm_impute</code> mode and <code>hurdle_nested</code> compute all pairs with an observation (Astral_DIANN, <code>prolfqua_lm_impute</code> 10630 to 10707 pairs), so all five <code>lm_impute</code> modes are in <strong>All contrasts (impute)</strong> of <code>Benchmark_results</code>. True positives at an FDR of 5% move by at most 3, pAUC_10 by at most 0.4 points.</li>
+<li>prolfqua 1.33.3, median polish without peptides seen in one sample: the 12 prolfqua methods fitted to the aggregated proteins move on the 10 datasets with peptide input. Proteins with values (<code>n_observed</code> pairs): Astral_DIANN 10707 to 10425, QExactive_FragPipe 6350 to 6122, SingleCell_DIANN 6822 to 6727. FDR 5%, <code>prolfqua_lm</code>: QExactive_FragPipe 1124 to 1142 true positives, pAUC_10 3.2 points higher; Astral_DIANN 2296 to 2342, false discovery proportion 10.0% to 10.9%. <code>prolfqua_lm_impute</code>: CPTAC_MaxQuant false discovery proportion 11.1% to 5.0%; SingleCell_DIANN 1122 to 1076 true positives. The datasets with protein tables and the methods of other tools do not change.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.33" class="level1">
 <h1>prolfquabenchmark 0.3.33</h1>
 <ul>
