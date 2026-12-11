@@ -27,6 +27,7 @@ methods <- extdata("benchmark_methods.tsv", col_classes = c(tool_version = "char
 datasets <- extdata("benchmark_datasets.tsv")
 preprocessing <- extdata("benchmark_preprocessing.tsv")
 same_pairs <- extdata("benchmark_same_pairs.tsv")
+added_pairs <- extdata("benchmark_added_pairs.tsv")
 ```
 
 ```{r method-style}
@@ -38,10 +39,13 @@ method_style <- function(method) {
     ggplot2::theme(legend.key.width = grid::unit(2.5, "lines"))
   )
 }
-# Prints a plot from inside a results = "asis" loop, in order with the text, with its own height and caption
-print_with_height <- function(plot, height, caption) {
+# Prints a plot from inside a results = "asis" loop, in order with the text, with its own height and caption; with
+# `width`, that figure width, shown at the full page width
+print_with_height <- function(plot, height, caption, width = NULL) {
+  size <- if (is.null(width)) "" else paste0("fig.width = ", width, ", out.width = '100%', ")
   header <- paste0(
-    "```{r, fig.height = ", height, ", fig.cap = ", paste(deparse(caption, width.cutoff = 500L), collapse = ""), "}"
+    "```{r, ", size, "fig.height = ", height, ", fig.cap = ",
+    paste(deparse(caption, width.cutoff = 500L), collapse = ""), "}"
   )
   cat(knitr::knit_child(text = c(header, "print(plot)", "```"), envir = environment(), quiet = TRUE))
 }
@@ -222,7 +226,7 @@ fdr_plot <- function(methods, cutoff) {
       show.legend = FALSE,
       seed = 1
     ) +
-    ggplot2::facet_wrap(~dataset, ncol = 3, scales = "free") +
+    ggplot2::facet_wrap(~dataset, ncol = 4, scales = "free") +
     ggplot2::labs(
       x = paste0("false discovery proportion at FDR ", cutoff, "% (%)"),
       y = paste0("true positives at FDR ", cutoff, "%")
@@ -268,7 +272,20 @@ for (group in names(groups)) {
       )
     )
   for (cutoff in c(5, 10)) {
-    cat("\n\n### FDR ", cutoff, "%\n\n", sep = "")
+    # a figure tab and a table tab, the table in a smaller font
+    cat("\n\n### FDR ", cutoff, "%\n\n::: {.panel-tabset}\n\n#### Figure\n\n", sep = "")
+    print_with_height(
+      fdr_plot(groups[[group]], cutoff),
+      height = 3 * ceiling(length(summary_datasets) / 4),
+      width = 12,
+      caption = paste0(
+        "True positives against the false discovery proportion at an FDR of ", cutoff, "% for ",
+        group_text[[group]], ", one panel per dataset, all contrasts of a dataset pooled. Each point is one method, ",
+        "the numbers of the Table tab. Up is more discoveries, left fewer false ones; right of the dashed line the ",
+        "method reports more false discoveries than its FDR of ", cutoff, "% allows. Axes differ between panels."
+      )
+    )
+    cat("\n\n#### Table\n\n::: {style=\"font-size: 75%; overflow-x: auto;\"}\n\n")
     print_kable(
       fdr_table(ranked$method, cutoff),
       align = c("l", rep("r", length(summary_datasets))),
@@ -280,16 +297,7 @@ for (group in names(groups)) {
         "order of the Rank tab; empty where the dataset does not provide the method's input."
       )
     )
-    print_with_height(
-      fdr_plot(groups[[group]], cutoff),
-      height = 5 * ceiling(length(summary_datasets) / 3),
-      caption = paste0(
-        "True positives against the false discovery proportion at an FDR of ", cutoff, "% for ",
-        group_text[[group]], ", one panel per dataset, all contrasts of a dataset pooled. Each point is one method, the numbers of the ",
-        "table above. Up is more discoveries, left fewer false ones; right of the dashed line the method reports ",
-        "more false discoveries than its FDR of ", cutoff, "% allows. Axes differ between panels."
-      )
-    )
+    cat("\n\n:::\n\n:::\n\n")
   }
   for (metric in c("pAUC_10", "pAUC_5")) {
     cat("\n\n### ", metric, " and contrasts computed\n\n", sep = "")
@@ -441,6 +449,56 @@ for (dataset_name in datasets$dataset) {
         "same or more, scored on these contrasts only (pAUC_5, ", pooled, "); each panel has its own x axis. A method ",
         "to the right of the red circle ranks these contrasts better: the front method's position then comes from ",
         "computing fewer, easier contrasts rather than from ranking them better."
+      )
+    )
+  }
+
+  dataset_added <- dplyr::filter(added_pairs, .data$dataset == dataset_name)
+  if (nrow(dataset_added) > 0) {
+    cat("\n\n### Added pairs\n\n")
+    # one panel per step between front sets; the methods of a step ordered by true positives, the step in the key
+    added <- dataset_added |>
+      dplyr::mutate(
+        step = paste0(
+          .data$from_method, " (", .data$from_contrasts, ") \u2192 ", .data$to_method, " (", .data$to_contrasts,
+          "): +", .data$added, " pairs, ", .data$TP + .data$FN, " ", positive, ", ", .data$FP + .data$TN, " ", negative,
+          ifelse(.data$dropped > 0, paste0(", ", .data$dropped, " dropped"), "")
+        ),
+        step = factor(.data$step, levels = unique(.data$step[order(.data$to_contrasts)])),
+        row = paste(.data$step, .data$method, sep = "\r")
+      ) |>
+      dplyr::mutate(row = stats::reorder(.data$row, .data$TP))
+    bars <- added |>
+      tidyr::pivot_longer(c("TP", "FN", "FP"), names_to = "call", values_to = "n") |>
+      dplyr::mutate(
+        n = ifelse(.data$call == "FP", -.data$n, .data$n),
+        call = factor(.data$call, levels = c("FN", "TP", "FP"))
+      )
+    print_with_height(
+      ggplot2::ggplot(bars, ggplot2::aes(x = n, y = row, fill = call)) +
+        ggplot2::geom_col(width = 0.7) +
+        ggplot2::geom_vline(xintercept = 0, colour = "grey30") +
+        ggplot2::scale_fill_manual(
+          values = c(TP = "#1b9e77", FN = "grey80", FP = "#e34948"),
+          breaks = c("TP", "FN", "FP"),
+          labels = c(paste(positive, "called (TP)"), paste(positive, "not called (FN)"), paste(negative, "called (FP)"))
+        ) +
+        ggplot2::scale_y_discrete(labels = function(x) sub(".*\r", "", x)) +
+        ggplot2::facet_wrap(~step, ncol = 1, scales = "free_y") +
+        ggplot2::labs(x = "protein and contrast pairs added (false positives to the left)", y = NULL, fill = NULL,
+                      title = paste(dataset_name, "calls at FDR 5% on the pairs each larger set adds")) +
+        ggplot2::theme_bw() +
+        ggplot2::theme(legend.position = "top"),
+      height = 1.2 + sum(0.6 + 0.22 * table(added$step)),
+      width = 10,
+      caption = paste0(
+        "What the methods do with the protein and contrast pairs that each larger set of the Same contrasts figure ",
+        "(tab Pareto front) adds, on ", dataset_name, ". One panel per step from the contrasts of one Pareto-front ",
+        "method to the next larger set: the two front methods with their contrasts computed, the pairs added, how ",
+        "many of them are ", positive, " (changed) and ", negative, " (unchanged), and the pairs dropped. Rows: the ",
+        "methods that compute every pair of the larger set, ordered by true positives. Right of zero the added ",
+        positive, " pairs, called at an FDR of 5% (TP) or not (FN); left of zero the added ", negative,
+        " pairs called (FP). FDR as each method reports it."
       )
     )
   }

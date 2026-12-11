@@ -121,6 +121,75 @@ same_pairs_scores <- function(results, scores) {
   )
 }
 
+#' Calls of the methods on the protein and contrast pairs that each larger Pareto-front set adds
+#'
+#' Ranking by scaled p-value, the methods on the Pareto front of [same_pairs_scores()], ordered by the contrasts they
+#' compute, give a chain of pair sets. For each step from one front method's pairs to the next larger set, every
+#' method that computes all pairs of the larger set is scored on the pairs this set adds: at an FDR of `fdr`, as the
+#' method reports it, true positives (changed proteins called), false negatives (changed, not called), false
+#' positives (unchanged, called) and true negatives.
+#'
+#' @inheritParams same_pairs_scores
+#' @param fdr FDR at which a pair counts as called
+#' @return data.frame with one row per step and method: `from_method` and `from_contrasts`, `to_method` and
+#'   `to_contrasts` (the two front methods and their contrasts computed), `added` and `dropped` (the pairs of the
+#'   larger set not in the smaller one, and the reverse), `method`, `TP`, `FN`, `FP`, `TN`
+#' @export
+#' @family same pairs
+added_pairs_calls <- function(results, scores, fdr = 0.05) {
+  comparison <- prolfqua::ContrastsComparison$new(lapply(results, .as_contrasts_table))
+  columns <- .pair_columns[["scaled.p_value"]]
+  keys <- lapply(
+    stats::setNames(names(results), names(results)),
+    function(method) do.call(paste, c(comparison$pairs(method, columns), sep = "\r"))
+  )
+  summary <- scores[scores$contrast == "all" & scores$score == "scaled.p_value", ]
+  front <- summary[pareto_optimal(summary$pAUC_5, summary$n_total), ]
+  front <- front[order(front$n_total), ]
+  rows <- lapply(seq_len(max(nrow(front) - 1L, 0L)), function(i) {
+    from <- keys[[front$model_name[i]]]
+    to <- keys[[front$model_name[i + 1L]]]
+    added <- setdiff(to, from)
+    methods <- names(keys)[vapply(keys, function(method_keys) all(to %in% method_keys), logical(1))]
+    calls <- t(vapply(methods, function(method) .calls_on_pairs(results[[method]], added, fdr), numeric(4)))
+    data.frame(
+      from_method = front$model_name[i],
+      from_contrasts = front$n_total[i],
+      to_method = front$model_name[i + 1L],
+      to_contrasts = front$n_total[i + 1L],
+      added = length(added),
+      dropped = length(setdiff(from, to)),
+      method = methods,
+      calls,
+      row.names = NULL
+    )
+  })
+  empty <- data.frame(
+    from_method = character(),
+    from_contrasts = numeric(),
+    to_method = character(),
+    to_contrasts = numeric(),
+    added = integer(),
+    dropped = integer(),
+    method = character(),
+    TP = numeric(),
+    FN = numeric(),
+    FP = numeric(),
+    TN = numeric()
+  )
+  dplyr::bind_rows(empty, rows)
+}
+
+#' True and false positives and negatives of one result on the pairs `keys` (protein_id and contrast joined by "\r")
+#' at an FDR of `fdr`
+#' @noRd
+.calls_on_pairs <- function(result, keys, fdr) {
+  data <- annotate_ground_truth(result$data, result$metadata$ground_truth)
+  data <- data[paste(data$protein_id, data$contrast, sep = "\r") %in% keys, ]
+  called <- !is.na(data$p_value_adjusted) & data$p_value_adjusted <= fdr
+  c(TP = sum(data$TP & called), FN = sum(data$TP & !called), FP = sum(!data$TP & called), TN = sum(!data$TP & !called))
+}
+
 #' A benchmark result as a prolfqua contrast table, its columns named by a ContrastConfiguration
 #' @param result list with `data` and `metadata`
 #' @noRd

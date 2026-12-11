@@ -116,3 +116,38 @@ test_that("same_pairs_scores returns the columns also when no front method has a
   expect_equal(nrow(scores), 0)
   expect_equal(colnames(scores), c("score", "front_method", "contrasts", "method", "pAUC_5", "pAUC_10"))
 })
+
+test_that("added_pairs_calls counts the calls on the pairs each larger front set adds", {
+  calls <- added_pairs_calls(same_pairs_results(), same_pairs_score_table())
+  # front by scaled p-value: selective (8 contrasts), then complete (12); complete adds P5 and P6 in both contrasts
+  # and has no p-value for P2 in c2; only complete computes all its pairs
+  expect_equal(calls$from_method, "selective")
+  expect_equal(calls$to_method, "complete")
+  expect_equal(c(calls$from_contrasts, calls$to_contrasts), c(8, 12))
+  expect_equal(c(calls$added, calls$dropped), c(4, 1))
+  expect_equal(calls$method, "complete")
+  # FDR 2 * p: P6 (human) at 0.008 and 0.02 called, P5 (E. coli) at 0.6 and 0.8 not
+  expect_equal(unlist(calls[c("TP", "FN", "FP", "TN")]), c(TP = 0, FN = 2, FP = 2, TN = 0))
+})
+
+test_that("added_pairs_calls returns the columns also with one front method", {
+  table <- same_pairs_score_table()
+  calls <- added_pairs_calls(same_pairs_results(), table[table$model_name != "complete", ])
+  expect_equal(nrow(calls), 0)
+  expect_equal(
+    colnames(calls),
+    c(
+      "from_method",
+      "from_contrasts",
+      "to_method",
+      "to_contrasts",
+      "added",
+      "dropped",
+      "method",
+      "TP",
+      "FN",
+      "FP",
+      "TN"
+    )
+  )
+})

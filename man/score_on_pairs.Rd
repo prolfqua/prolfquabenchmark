@@ -25,6 +25,7 @@ pooled.
 }
 \seealso{
 Other same pairs:
+\code{\link[=added_pairs_calls]{added_pairs_calls()}},
 \code{\link[=same_pairs_scores]{same_pairs_scores()}}
 }
 \concept{same pairs}

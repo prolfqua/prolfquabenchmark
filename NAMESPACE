@@ -2,6 +2,7 @@
 
 export(.summarise_missing_contrasts)
 export(Benchmark)
+export(added_pairs_calls)
 export(benchmark_from_file)
 export(benchmark_from_result)
 export(collect_benchmark_results)

@@ -1,3 +1,8 @@
+# prolfquabenchmark 0.3.32
+
+- `Benchmark_results`, each dataset: tab **Added pairs**, the calls at an FDR of 5% on the protein and contrast pairs that each larger Pareto-front set of the Same contrasts figure adds (true positives, false negatives, false positives per method), from the new `added_pairs_calls()` and the exported table `benchmark_added_pairs.tsv`. IonStar_MaxQuant, the 198 pairs `prolfqua_lm_impute_posterior` adds over `prolfqua_limma` (62 E. coli, 136 human): the curve modes of `lm_impute` call 5 E. coli and 6 to 7 human pairs, `prolfqua_lm_impute` 2 and 4, msqrob2 and limpa none.
+- `Benchmark_results`, Summary: each FDR tab has a Figure and a Table tab; the figure shows four datasets per row at the full page width, the table a smaller font and scrolls sideways.
+
 # prolfquabenchmark 0.3.31
 
 - `AstralDDA_DIANN` removed: DIA-NN is not made for DDA data, and its false discovery proportion (12.9% for `prolfqua_lm` at an FDR of 5%) reflects the search, not the models. DDA is covered by the three Q Exactive datasets; the score history no longer holds its rows.

@@ -1,5 +1,6 @@
 # Exports the current benchmark for the display vignettes (vignettes/Benchmark_results.Rmd): scores, curves, the
-# scores on the pairs of the Pareto-front methods (results/same_pairs/<dataset>.tsv), a methods table (tool version,
+# scores on the pairs of the Pareto-front methods (results/same_pairs/<dataset>.tsv) and the calls on the pairs each
+# larger front set adds (results/added_pairs/<dataset>.tsv), a methods table (tool version,
 # level, input, fit time), a datasets table (with the labels of the changed and unchanged proteins) and their
 # preprocessing steps, as TSV files in <out_dir>. The score
 # files (results/scores/<dataset>/<method>.tsv) name the jobs; the Snakefile passes them.
@@ -25,6 +26,14 @@ write_tsv(read_tables(job_file("curves", ".tsv")), "benchmark_curves.tsv")
 write_tsv(
   read_tables(file.path("results/same_pairs", paste0(sort(unique(jobs$dataset)), ".tsv"))),
   "benchmark_same_pairs.tsv"
+)
+# a dataset with one front method has no steps, a file with the header only, whose columns read.delim types logical
+write_tsv(
+  read_tables(
+    file.path("results/added_pairs", paste0(sort(unique(jobs$dataset)), ".tsv")),
+    c(dataset = "character", from_method = "character", to_method = "character", method = "character")
+  ),
+  "benchmark_added_pairs.tsv"
 )
 
 methods <- dplyr::bind_rows(lapply(seq_len(nrow(jobs)), function(i) {
