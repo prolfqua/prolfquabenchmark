@@ -301,6 +301,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquabenchmark-0.3.35" class="level1">
+<h1>prolfquabenchmark 0.3.35</h1>
+<ul>
+<li>proDA and <code>msqrob2_protein</code> fit the same proteins as the prolfqua protein models (input <code>proteins</code>) and run on all 13 datasets instead of the 2 with a protein table of the search software; on those 2 their input and results do not change. FDR 5%, true positives of <code>prolfqua_lm</code>, proDA and <code>msqrob2_protein</code>: Astral_DIANN 2342, 2089, 2143; diaPASEF_Spectronaut 3165, 2801, 3025; Plasma_DIANN 1190, 1553, 1196. The prepared datasets no longer carry a separate <code>protein_table</code>.</li>
+<li><code>prolfqua_lmer_nested</code> removed from the benchmark, its exported results and its score history (all versions), and the 1.22.0 row of <code>prolfqua_changes.tsv</code>, which touched only it. The missingness and calibration simulations keep <code>lmer_nested</code>.</li>
+</ul>
+</section>
 <section id="prolfquabenchmark-0.3.34" class="level1">
 <h1>prolfquabenchmark 0.3.34</h1>
 <ul>
