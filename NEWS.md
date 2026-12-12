@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.37
+
+- The prolfqua article source (`inst/MyArticle`) moved to its own repository, prolfquarticle2023, with its history and the benchmark results its `paper.Rmd` reads. `inst/Benchresults` (RDS results of the benchmark before the Snakemake pipeline) and `inst/triqler` are removed.
+
 # prolfquabenchmark 0.3.36
 
 - `Benchmark_results`, Benchresults: first tab **All methods at FDR 5%**, the true positives and, in parentheses, the false discovery proportion of every method (columns) on every dataset (rows); the top row, all datasets, sums the true and false positives over the datasets each method ran on.

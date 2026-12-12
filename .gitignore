@@ -8,7 +8,6 @@
 /docs/
 vignettes/*.html
 vignettes/*_files/
-inst/Benchresults/*
 inst/doc/
 prolfquabenchmark.Rcheck/
 prolfquabenchmark_*.tar.gz

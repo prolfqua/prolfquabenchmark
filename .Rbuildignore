@@ -8,9 +8,6 @@
 ^CLAUDE\.md$
 ^Makefile$
 ^\.Rprofile$
-^inst/Benchresults$
-^inst/MyArticle$
-^inst/triqler$
 ^\.githooks$
 ^\.lintr$
 ^air\.toml$
