@@ -1,6 +1,6 @@
 # prolfquabenchmark 0.3.36
 
-- `Benchmark_results`, Benchresults: first tab **prolfqua_lm, proDA, msqrob2_protein**, a table of the true positives and, in parentheses, the false discovery proportion at an FDR of 5% of the three methods fitted to the same proteins, one row per dataset.
+- `Benchmark_results`, Benchresults: first tab **All methods at FDR 5%**, the true positives and, in parentheses, the false discovery proportion of every method (columns) on every dataset (rows); the top row, all datasets, sums the true and false positives over the datasets each method ran on.
 
 # prolfquabenchmark 0.3.35
 
