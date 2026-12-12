@@ -1,3 +1,7 @@
+# prolfquabenchmark 0.3.36
+
+- `Benchmark_results`, Benchresults: first tab **prolfqua_lm, proDA, msqrob2_protein**, a table of the true positives and, in parentheses, the false discovery proportion at an FDR of 5% of the three methods fitted to the same proteins, one row per dataset.
+
 # prolfquabenchmark 0.3.35
 
 - proDA and `msqrob2_protein` fit the same proteins as the prolfqua protein models (input `proteins`) and run on all 13 datasets instead of the 2 with a protein table of the search software; on those 2 their input and results do not change. FDR 5%, true positives of `prolfqua_lm`, proDA and `msqrob2_protein`: Astral_DIANN 2342, 2089, 2143; diaPASEF_Spectronaut 3165, 2801, 3025; Plasma_DIANN 1190, 1553, 1196. The prepared datasets no longer carry a separate `protein_table`.

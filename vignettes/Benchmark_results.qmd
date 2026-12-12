@@ -68,7 +68,7 @@ print_table <- function(table, caption, page_length = 15, container = NULL) {
 
 # Overview
 
-The benchmark pipeline (`make benchmark`; `workflow/Snakefile`, `config/config.yaml`) prepares each dataset once, fits every method to the input it needs, and scores how well each method ranks proteins with a known change above unchanged ones: E. coli spiked into a human background in IonStar, UPS1 spiked into yeast in CPTAC, yeast into human in the ProteoBench single-cell data, yeast and E. coli into human in the ProteoBench three-species data (DIA on Orbitrap Astral and timsTOF, DDA on Q Exactive) and plasma data. Where yeast or E. coli decrease, the scores rank them by their negated fold change and statistic, like those that increase. The tables and figures come from the files the pipeline exports to `inst/extdata`, so this page renders without data downloads. **Methods** lists the methods and defines the scores, **Summary** compares the methods across datasets, and **Benchresults** has one tab per dataset.
+The benchmark pipeline (`make benchmark`; `workflow/Snakefile`, `config/config.yaml`) prepares each dataset once, fits every method to the input it needs, and scores how well each method ranks proteins with a known change above unchanged ones: E. coli spiked into a human background in IonStar, UPS1 spiked into yeast in CPTAC, yeast into human in the ProteoBench single-cell data, yeast and E. coli into human in the ProteoBench three-species data (DIA on Orbitrap Astral and timsTOF, DDA on Q Exactive) and plasma data. Where yeast or E. coli decrease, the scores rank them by their negated fold change and statistic, like those that increase. The tables and figures come from the files the pipeline exports to `inst/extdata`, so this page renders without data downloads. **Methods** lists the methods and defines the scores, **Summary** compares the methods across datasets, and **Benchresults** has a table of the true positives and false discovery proportions of prolfqua_lm, proDA and msqrob2_protein, then one tab per dataset.
 
 ```{r datasets-table}
 datasets |>
@@ -328,6 +328,31 @@ cat("\n\n:::\n\n")
 # Benchresults
 
 :::: {.panel-tabset}
+
+## prolfqua_lm, proDA, msqrob2_protein
+
+```{r protein-models}
+# true positives and the FDP at an FDR of 5% of the three methods fitted to the same proteins, all contrasts pooled
+protein_models <- c("prolfqua_lm", "proDA", "msqrob2_protein")
+scores |>
+  dplyr::filter(.data$contrast == "all", .data$score == "scaled.p_value", .data$model_name %in% protein_models) |>
+  dplyr::mutate(
+    fdp = 100 * .data$FP_FDR_5 / pmax(.data$TP_FDR_5 + .data$FP_FDR_5, 1),
+    cell = sprintf("%.0f (%.1f%%)", .data$TP_FDR_5, .data$fdp)
+  ) |>
+  dplyr::select("dataset", method = "model_name", "cell") |>
+  tidyr::pivot_wider(names_from = "method", values_from = "cell", values_fill = "") |>
+  dplyr::select("dataset", dplyr::all_of(protein_models)) |>
+  dplyr::arrange(match(.data$dataset, datasets$dataset)) |>
+  knitr::kable(
+    align = c("l", "r", "r", "r"),
+    caption = paste0(
+      "True positives at an FDR of 5% and, in parentheses, the false discovery proportion FDP = FP / (TP + FP) of ",
+      "prolfqua_lm, proDA and msqrob2_protein, which fit the same proteins; all contrasts of a dataset pooled. ",
+      "FDR as reported by each method; an FDP above 5% means more false discoveries than the FDR allows."
+    )
+  )
+```
 
 ```{r datasets, results = "asis"}
 # one tab per dataset, each with the same sub-tabs
