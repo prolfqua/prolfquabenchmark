@@ -27,7 +27,7 @@ make score-history-release V=1.9.0 PROLFQUA=f4dfb7f3 PROLFQUAPP=18914707  # the 
 
 A method is added in `config/config.yaml` (a prolfqua facade needs no new code); a dataset needs a `prepare_<dataset>.R` script in `workflow/scripts`.
 
-The source of the prolfqua article (`paper.Rmd`) and its supplement moved to the repository prolfquarticle2023.
+The source of the prolfqua article (`paper.Rmd`) and its supplement moved to [prolfquarticle2023](https://github.com/prolfqua/prolfquarticle2023).
 
 ## Installation
 
