@@ -1,3 +1,12 @@
+# prolfquabenchmark 0.4.0
+
+- Every dataset is an APB2 result in `results/zenodo_benchmark/inputs/<dataset>/result.parquet`: 10 converted, annotated and FASTA-annotated by APB Studio's `prolfquabenchmark` workflow, 2 hand-made from the vendor tables (CPTAC_MaxQuant, IonStar_FragPipe_protein). One script, `workflow/scripts/prepare.R`, reads each through apbCatalogR (`prolfquapp::LFQData_from_apb()`) by catalog key or the result's own names (config `apb`) and replaces the 13 vendor-specific `prepare_*.R`.
+- Preprocessing as `LFQData` steps, recorded in `results/prepared/<dataset>/record.json`: decoys removed, contaminants kept; proteotypic peptides on the MaxQuant peptide datasets (apb-fasta's `is_proteotypic`; CPTAC, without a FASTA, MaxQuant's protein-group rule); precursor q-value at most 0.01 on the DIA-NN datasets (config `qvalue`); precursors summed to peptides; normalization and median polish as before. The minimum of 2 peptides per protein and the removal of small intensities are no longer applied before the fits: proteins with one peptide are fitted and left out of the scores (`ground_truth$min_peptides`).
+- Ground truth from the protein's organism, the one species of its observed features in the FASTA annotation (`organism` in the contrast tables); proteins of several species or none are not scored.
+- Prepared data and contrasts are Parquet (`results/prepared/<dataset>/*.parquet`, `results/contrasts/<dataset>/<method>/contrasts.parquet`); no RDS is written. `write_contrast_results()` and `read_contrast_results()` use `contrasts.parquet`.
+- MSstats and its only dataset, IonStar_FragPipe_MSstats, are removed from the benchmark, the exported tables and `method_scales()`.
+- Score history restarted: `score_history.tsv` holds the versions run on the APB2 inputs, from prolfqua 1.33.5 on; the earlier rows, the release refits (`make score-history-release`, `inst/scripts/*.sh`) and `prolfqua_versions.tsv` are removed.
+
 # prolfquabenchmark 0.3.37
 
 - The prolfqua article source (`inst/MyArticle`) moved to its own repository, prolfquarticle2023, with its history and the benchmark results its `paper.Rmd` reads. `inst/Benchresults` (RDS results of the benchmark before the Snakemake pipeline) and `inst/triqler` are removed.

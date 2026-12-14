@@ -14,7 +14,7 @@ suppressMessages({
 })
 
 hurdle <- "peptides" %in% spec$method$input
-proteins <- readRDS(file.path(args$prepared_dir, "proteins.rds"))
+proteins <- read_prepared(args$prepared_dir, "proteins")
 factor_col <- all.vars(stats::as.formula(spec$dataset$formula))
 levels <- sort(unique(as.character(proteins$data_long()[[factor_col]])))
 
@@ -36,7 +36,7 @@ if (hurdle) {
     fit <- stats::medpolish(x, na.rm = TRUE, trace.iter = verbose, maxiter = 10)
     fit$overall + fit$col
   }
-  peptides <- readRDS(file.path(args$prepared_dir, "peptides.rds"))
+  peptides <- read_prepared(args$prepared_dir, "peptides")
   experiment <- prolfqua::lfqdata_to_summarized_experiment(lfqdata = peptides)
   pe <- QFeatures::QFeatures(list(peptide = experiment), colData = colData(experiment))
   pe <- QFeatures::aggregateFeatures(pe, i = "peptide", fcol = "protein_Id", name = "protein", fun = median_polish)
@@ -89,7 +89,7 @@ if (hurdle) {
 }
 
 # Average intensity per protein and contrast: the mean of the protein means of the groups in the contrast
-group_means <- stats_of(proteins)$stats()
+group_means <- proteins$get_stats()$stats()
 group_means$group <- paste0(factor_col, group_means[[factor_col]])
 average <- dplyr::bind_rows(lapply(names(spec$contrasts), function(name) {
   groups <- all.vars(parse(text = spec$contrasts[[name]]))
@@ -107,5 +107,6 @@ write_result(
   spec,
   args$dataset,
   args$method,
-  software_version = paste0("msqrob2 ", utils::packageVersion("msqrob2"))
+  software_version = paste0("msqrob2 ", utils::packageVersion("msqrob2")),
+  prepared_dir = args$prepared_dir
 )

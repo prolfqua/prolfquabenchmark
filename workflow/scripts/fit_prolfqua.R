@@ -4,9 +4,8 @@ source("workflow/scripts/common.R")
 args <- script_args(c("config", "dataset", "method", "prepared_dir", "out_dir"))
 spec <- read_spec(args$config, args$dataset, args$method)
 
-lfq <- readRDS(file.path(args$prepared_dir, paste0(spec$method$input, ".rds")))
-# the method's parameters (`args` in the config) go into the method list; a method without them stays a string, which
-# every prolfqua release takes
+lfq <- read_prepared(args$prepared_dir, spec$method$input)
+# the method's parameters (`args` in the config) go into the method list; a method without them stays a string
 method <- spec$method$facade
 if (!is.null(spec$method$args)) {
   method <- c(list(name = method), spec$method$args)
@@ -23,5 +22,6 @@ write_result(
   spec,
   args$dataset,
   args$method,
-  software_version = paste0("prolfqua ", utils::packageVersion("prolfqua"))
+  software_version = paste0("prolfqua ", utils::packageVersion("prolfqua")),
+  prepared_dir = args$prepared_dir
 )

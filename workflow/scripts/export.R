@@ -2,7 +2,8 @@
 # scores on the pairs of the Pareto-front methods (results/same_pairs/<dataset>.tsv) and the calls on the pairs each
 # larger front set adds (results/added_pairs/<dataset>.tsv), a methods table (tool version,
 # level, input, fit time), a datasets table (with the labels of the changed and unchanged proteins and n_observed, the
-# protein and contrast pairs with an observed value in at least one compared group, from results/prepared/<dataset>)
+# protein and contrast pairs with an observed value in at least one compared group among the scored proteins, from
+# results/prepared/<dataset>)
 # and their preprocessing steps, as TSV files in <out_dir>. The score
 # files (results/scores/<dataset>/<method>.tsv) name the jobs; the Snakefile passes them.
 #   Rscript workflow/scripts/export.R <config> <out_dir> <score files...>
@@ -55,13 +56,17 @@ methods <- dplyr::bind_rows(lapply(seq_len(nrow(jobs)), function(i) {
 write_tsv(methods, "benchmark_methods.tsv")
 
 # Protein and contrast pairs with an observed value in at least one compared group, among the proteins the scores keep
-# (positive or negative pattern of the ground truth): the pairs a method can estimate from the data, without a prior;
-# `lfq`: the prepared proteins, `contrasts`: differences of factor levels, e.g. "dilution.e - dilution.d"
-observed_pairs <- function(lfq, contrasts, ground_truth) {
+# (organism matching the positive or negative pattern of the ground truth, at least min_peptides peptides): the pairs a
+# method can estimate from the data, without a prior; `lfq`: the prepared proteins, `annotation`: their organism and
+# number of peptides, `contrasts`: differences of factor levels, e.g. "dilution.e - dilution.d"
+observed_pairs <- function(lfq, annotation, contrasts, ground_truth) {
   lfq_config <- lfq$get_config()
   data <- lfq$data_long()
   protein <- data[[lfq_config$hierarchy_keys()[1]]]
-  scored <- grepl(ground_truth$positive$pattern, protein) | grepl(ground_truth$negative$pattern, protein)
+  organism <- annotation$organism[match(protein, annotation$protein_id)]
+  nr_peptides <- annotation$nr_peptides[match(protein, annotation$protein_id)]
+  scored <- (grepl(ground_truth$positive$pattern, organism) | grepl(ground_truth$negative$pattern, organism)) &
+    nr_peptides >= (ground_truth$min_peptides %||% 0)
   observed <- scored & !is.na(data[[lfq_config$get_response()]])
   levels <- lapply(names(lfq_config$factors), function(factor) paste0(factor, data[[factor]]))
   sum(vapply(
@@ -85,8 +90,10 @@ write_tsv(
       names(config$datasets),
       function(name) {
         d <- config$datasets[[name]]
-        lfq <- readRDS(file.path("results/prepared", name, "proteins.rds"))
-        observed_pairs(lfq, unlist(config$contrasts[[d$contrasts]]), d$ground_truth)
+        prepared <- file.path("results/prepared", name)
+        annotation <- arrow::read_parquet(file.path(prepared, "proteins_annotation.parquet"))
+        lfq <- read_prepared(prepared, "proteins")
+        observed_pairs(lfq, annotation, unlist(config$contrasts[[d$contrasts]]), d$ground_truth)
       },
       numeric(1)
     )

@@ -24,7 +24,7 @@ Invisibly returns a list with elements \code{data} (the
   column-renamed data.frame) and \code{metadata} (the input metadata list).
 }
 \description{
-Writes a contrasts.tsv file and a metadata.yaml sidecar file to the
+Writes a contrasts.parquet file and a metadata.yaml sidecar file to the
 specified directory. Accepts prolfqua-native column names and renames
 them to the standardized snake_case format.
 }

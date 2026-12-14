@@ -7,7 +7,7 @@
 score_on_pairs(result, pairs, score)
 }
 \arguments{
-\item{result}{list with `data`, a contrast table in the format of `contrasts.tsv` (`protein_id`, `contrast`,
+\item{result}{list with `data`, a contrast table in the format of `contrasts.parquet` (`protein_id`, `contrast`,
 `log_fc`, `t_statistic`, `p_value`, `p_value_adjusted`, `avg_intensity`), and `metadata` with the ground truth,
 as written by [write_contrast_results()]}
 

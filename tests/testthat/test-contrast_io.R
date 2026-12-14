@@ -43,7 +43,7 @@ test_that("write and read contrast results round-trips correctly", {
   # Write
   write_contrast_results(test_data, tmpdir, metadata)
 
-  expect_true(file.exists(file.path(tmpdir, "contrasts.tsv")))
+  expect_true(file.exists(file.path(tmpdir, "contrasts.parquet")))
   expect_true(file.exists(file.path(tmpdir, "metadata.yaml")))
 
   # Read back
@@ -98,7 +98,7 @@ test_that("write_contrast_results reads the estimate column `diff` of prolfqua b
 })
 
 test_that("read_contrast_results errors on missing files", {
-  expect_error(read_contrast_results(tempdir()), "contrasts.tsv not found")
+  expect_error(read_contrast_results(tempdir()), "contrasts.parquet not found")
 })
 
 
@@ -188,4 +188,25 @@ test_that("annotate_ground_truth negates the statistics of positives expected to
 
   ground_truth$positive$down <- NULL
   expect_equal(annotate_ground_truth(data, ground_truth)$log_fc, c(0.1, 2, -1))
+})
+
+test_that("annotate_ground_truth labels by organism and drops proteins below min_peptides", {
+  data <- data.frame(
+    protein_id = c("P1", "P2", "P3", "P4", "P5"),
+    organism = c("HUMAN", "ECOLI", "YEAST", NA, "ECOLI"),
+    nr_peptides = c(3, 2, 5, 4, 1),
+    log_fc = c(0.1, 2, -1, 3, 1),
+    t_statistic = c(0.5, 4, -3, 6, 2)
+  )
+  ground_truth <- list(
+    id_column = "organism",
+    min_peptides = 2,
+    positive = list(label = "YEAST_ECOLI", pattern = "^(YEAST|ECOLI)$", down = "^YEAST$"),
+    negative = list(label = "HUMAN", pattern = "^HUMAN$")
+  )
+  res <- annotate_ground_truth(data, ground_truth)
+  expect_equal(res$protein_id, c("P1", "P2", "P3"))
+  expect_equal(res$TP, c(FALSE, TRUE, TRUE))
+  expect_equal(res$log_fc, c(0.1, 2, 1))
+  expect_error(annotate_ground_truth(data[, -3], ground_truth), "nr_peptides")
 })

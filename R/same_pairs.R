@@ -27,7 +27,7 @@ pareto_optimal <- function(x, y) {
 #' the ground truth and ranks the proteins by `score`; the partial areas under the ROC curve are those of all contrasts
 #' pooled.
 #'
-#' @param result list with `data`, a contrast table in the format of `contrasts.tsv` (`protein_id`, `contrast`,
+#' @param result list with `data`, a contrast table in the format of `contrasts.parquet` (`protein_id`, `contrast`,
 #'   `log_fc`, `t_statistic`, `p_value`, `p_value_adjusted`, `avg_intensity`), and `metadata` with the ground truth,
 #'   as written by [write_contrast_results()]
 #' @param pairs data.frame with the columns `protein_id` and `contrast`

@@ -35,13 +35,7 @@ test_that("benchmark_from_file creates a working Benchmark object", {
   dir.create(tmpdir)
 
   # Write files directly in standard format (no column mapping needed)
-  utils::write.table(
-    test_data,
-    file.path(tmpdir, "contrasts.tsv"),
-    sep = "\t",
-    row.names = FALSE,
-    quote = FALSE
-  )
+  arrow::write_parquet(test_data, file.path(tmpdir, "contrasts.parquet"))
   yaml::write_yaml(metadata, file.path(tmpdir, "metadata.yaml"))
 
   # Create benchmark from file

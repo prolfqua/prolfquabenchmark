@@ -11,9 +11,9 @@ itself.
 
 ## Purpose
 
-Benchmark of the prolfqua models against MSstats, proDA and msqrob2 on the IonStar and CPTAC spike-in datasets. A
-Snakemake pipeline (`workflow/Snakefile`, `config/config.yaml`, scripts in `workflow/scripts`) runs the benchmark;
-the vignettes `Benchmark_results` and `Score_history` only read the tables it exports to `inst/extdata`, from the
+Benchmark of the prolfqua models against proDA and msqrob2 on spike-in datasets (IonStar, CPTAC, ProteoBench), each an
+APB2 result read through apbCatalogR (`prolfquapp::LFQData_from_apb()`). A Snakemake pipeline (`workflow/Snakefile`,
+`config/config.yaml`, scripts in `workflow/scripts`) runs the benchmark; the vignettes `Benchmark_results` and `Score_history` only read the tables it exports to `inst/extdata`, from the
 installed package: run `make install` after `make benchmark` before rendering them.
 
 ## Build & Test
@@ -24,16 +24,14 @@ make install             # the pipeline loads the installed prolfquabenchmark
 make benchmark J=4       # run the pipeline, export inst/extdata/benchmark_*.tsv
 make benchmark-dry       # list the jobs
 make score-history       # append scores and step timings of the installed prolfqua (REPLACE=1 to rerun a version)
-make score-history-release V=1.9.0 PROLFQUA=f4dfb7f3 PROLFQUAPP=18914707   # an earlier release, own library
 make vignette V=Benchmark_results
 make site                # altdoc site into docs/ (deployed by .github/workflows/altdoc.yml)
 ```
 
 - Add a method: an entry under `methods` in `config/config.yaml` with the `input` it needs; it runs on every dataset whose `inputs` contain all of them; a prolfqua facade needs no new script; prolfqua methods are named `prolfqua_<facade>`
-- External tools on proteins (proDA, msqrob2_protein) fit the same `proteins` as the prolfqua protein models, so protein-level models are compared on identical input; on protein-level datasets these are the search software's protein table. Tools with their own aggregation take their own input (MSstats its feature table, msqrob2 the peptides)
-- Add a dataset: one input file; an entry under `datasets` with its `inputs` and a `workflow/scripts/prepare_<dataset>.R` writing `proteins.rds` (and `peptides.rds` if it provides peptides)
-- Score history: TP and FDP at FDR 5%, 10% and 25% for every prolfqua version from 1.13.0 on (earlier versions cannot run today's scripts; 1.9.x rows hold AUC-type scores only). An earlier version fits from `results/releases/<version>/lib` the data prepared with the installed prolfqua (`results/prepared`), so only the models differ between versions; fit scripts must not load prolfquabenchmark, which needs today's prolfqua
-- After each prolfqua version: `inst/scripts/prolfqua_versions.sh 1.13.0`, `inst/scripts/score_history_releases.sh` for versions not installed, `make score-history` for the installed one (it also records MSstats, proDA and msqrob2)
+- External tools on proteins (proDA, msqrob2_protein) fit the same `proteins` as the prolfqua protein models, so protein-level models are compared on identical input; on protein-level datasets these are the search software's protein table. msqrob2 aggregates the peptides itself
+- Add a dataset: its APB2 result as `<inputs_dir>/<dataset>/result.parquet` (APB Studio's `prolfquabenchmark` workflow, or hand-made by `results/zenodo_benchmark/handmade.R` and `handmade.py`, staged by `stage.py`); an entry under `datasets` with its `inputs`, the fields `prepare.R` reads (`apb`), its `qvalue` filter and `normalization`. Every filter is an `LFQData` step, so the record (`results/prepared/<dataset>/record.json`) lists it; prepared data and contrasts are Parquet, no RDS
+- Score history: TP and FDP at FDR 5%, 10% and 25% from prolfqua 1.33.4 on, the first version run on the APB2 inputs; a row per later prolfqua change that affects models, with `make score-history` on the installed prolfqua (it also records proDA and msqrob2). Earlier releases are not refitted
 - A prolfqua change that can move a benchmark result gets a row in `inst/extdata/prolfqua_changes.tsv`: version, the anchor of its subsection in "Changes by version" of prolfqua's `LMImputeModels` vignette, one line, the benchmark methods it touches; `Score_history` lists its effect and links to the formulas, and lists moves no row explains
 - One name per dataset and method, used in the results, the exported tables and the score history; never a second label for the same input
 - Python dependencies (snakemake) in the uv environment (`pyproject.toml`, `uv.lock`); R packages are the installed ones, declared in `DESCRIPTION`

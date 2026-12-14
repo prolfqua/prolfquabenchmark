@@ -41,7 +41,7 @@ NULL
 
 #' Write contrast results to a standardized file format
 #'
-#' Writes a contrasts.tsv file and a metadata.yaml sidecar file to the
+#' Writes a contrasts.parquet file and a metadata.yaml sidecar file to the
 #' specified directory. Accepts prolfqua-native column names and renames
 #' them to the standardized snake_case format.
 #'
@@ -115,15 +115,7 @@ write_contrast_results <- function(
     )
   }
 
-  # Write TSV
-  tsv_path <- file.path(path, "contrasts.tsv")
-  utils::write.table(
-    data_out,
-    file = tsv_path,
-    sep = "\t",
-    row.names = FALSE,
-    quote = FALSE
-  )
+  arrow::write_parquet(data_out, file.path(path, "contrasts.parquet"))
 
   # Write metadata YAML
 
@@ -146,10 +138,12 @@ write_contrast_results <- function(
 #' @param data data.frame with contrast results
 #' @param ground_truth list with \code{id_column}, \code{positive} (list with
 #'   \code{label}, \code{pattern} and optionally \code{down}, a pattern of the
-#'   positives expected to decrease), and \code{negative} (list with
-#'   \code{label} and \code{pattern})
+#'   positives expected to decrease), \code{negative} (list with
+#'   \code{label} and \code{pattern}) and optionally \code{min_peptides}: rows
+#'   whose \code{nr_peptides} is smaller are removed
 #' @return data.frame with added \code{species} and \code{TP} columns, filtered
-#'   to remove rows matching neither positive nor negative pattern
+#'   to remove rows matching neither positive nor negative pattern and, with
+#'   \code{min_peptides}, the proteins with fewer peptides
 #' @keywords internal
 annotate_ground_truth <- function(data, ground_truth) {
   if (is.null(ground_truth)) {
@@ -158,6 +152,12 @@ annotate_ground_truth <- function(data, ground_truth) {
   id_col <- ground_truth$id_column
   if (!id_col %in% colnames(data)) {
     stop("ground_truth$id_column '", id_col, "' not found in data")
+  }
+  if (!is.null(ground_truth$min_peptides)) {
+    if (!"nr_peptides" %in% colnames(data)) {
+      stop("ground_truth$min_peptides needs the column nr_peptides")
+    }
+    data <- dplyr::filter(data, .data$nr_peptides >= ground_truth$min_peptides)
   }
   data |>
     dplyr::mutate(
@@ -192,11 +192,11 @@ annotate_ground_truth <- function(data, ground_truth) {
 
 #' Read contrast results from standardized file format
 #'
-#' Reads contrasts.tsv and metadata.yaml from the specified directory.
+#' Reads contrasts.parquet and metadata.yaml from the specified directory.
 #' Applies ground truth annotation (species and TP columns) based on the
 #' ground_truth specification in metadata.yaml.
 #'
-#' @param path directory containing contrasts.tsv and metadata.yaml
+#' @param path directory containing contrasts.parquet and metadata.yaml
 #' @return list with elements:
 #'   \describe{
 #'     \item{data}{data.frame with contrast results including species and TP columns}
@@ -211,24 +211,24 @@ annotate_ground_truth <- function(data, ground_truth) {
 #' res$metadata$method
 #' }
 read_contrast_results <- function(path) {
-  tsv_path <- file.path(path, "contrasts.tsv")
+  parquet_path <- file.path(path, "contrasts.parquet")
   yaml_path <- file.path(path, "metadata.yaml")
 
-  if (!file.exists(tsv_path)) {
-    stop("contrasts.tsv not found in: ", path)
+  if (!file.exists(parquet_path)) {
+    stop("contrasts.parquet not found in: ", path)
   }
   if (!file.exists(yaml_path)) {
     stop("metadata.yaml not found in: ", path)
   }
 
-  data <- utils::read.delim(tsv_path, sep = "\t", stringsAsFactors = FALSE)
+  data <- as.data.frame(arrow::read_parquet(parquet_path))
   meta <- yaml::read_yaml(yaml_path)
 
   # Validate required columns
   missing_cols <- setdiff(.required_standard_cols, colnames(data))
   if (length(missing_cols) > 0) {
     stop(
-      "contrasts.tsv missing required columns: ",
+      "contrasts.parquet missing required columns: ",
       paste(missing_cols, collapse = ", ")
     )
   }

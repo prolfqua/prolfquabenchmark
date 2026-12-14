@@ -1,10 +1,10 @@
 #' Create a Benchmark object from a contrast result directory
 #'
-#' Convenience factory that reads a contrast result directory (contrasts.tsv +
+#' Convenience factory that reads a contrast result directory (contrasts.parquet +
 #' metadata.yaml), applies ground truth annotation, and creates a
 #' \code{\link{Benchmark}} R6 object.
 #'
-#' @param path directory containing contrasts.tsv and metadata.yaml
+#' @param path directory containing contrasts.parquet and metadata.yaml
 #' @param ... additional arguments passed to \code{\link{make_benchmark}}
 #' @return \code{\link{Benchmark}} R6 object
 #' @export

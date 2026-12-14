@@ -1,12 +1,13 @@
 Package: prolfquabenchmark
 Type: Package
-Title: Benchmarking MSstats, proDA, msqrob and prolfqua
-Version: 0.3.37
+Title: Benchmarking proDA, msqrob2 and prolfqua
+Version: 0.4.0
 Authors@R: c(person("Witold", "Wolski",
         email = c("wew@fgcz.ethz.ch", "wewolski@gmail.com"),
         role = c("aut", "cre"),
         comment = c(ORCID = "0000-0002-6468-120X")))
-Description: We benchmark MSstats, proDA, msqrob and proflqua packages, using the IonStar and the CPTAC datasets.
+Description: We benchmark the proDA, msqrob2 and prolfqua packages on spike-in datasets (IonStar, CPTAC, ProteoBench),
+    read as APB2 results.
 License: MIT + file LICENSE
 Encoding: UTF-8
 VignetteBuilder: knitr, quarto
@@ -14,11 +15,12 @@ URL: https://github.com/prolfqua/prolfquabenchmark, https://prolfqua.github.io/p
 BugReports: https://github.com/prolfqua/prolfquabenchmark/issues
 LazyData: true
 Imports:
+    arrow,
     dplyr,
     ggplot2,
     ggpubr,
     ggridges,
-    prolfqua (>= 1.11.0),
+    prolfqua (>= 1.33.4),
     purrr,
     R6,
     rlang,
@@ -28,7 +30,6 @@ Imports:
     yaml
 Suggests:
     altdoc,
-    arrow,
     bookdown,
     conflicted,
     covr,
@@ -42,18 +43,14 @@ Suggests:
     lintr,
     lme4,
     lmerTest,
-    MSstats,
-    MsDataHub,
     msqrob2,
     plotly,
     proDA,
-    prolfquapp,
-    prolfquadata,
+    prolfquapp (>= 2.14.0),
     pROC,
     QFeatures,
     quarto,
     rcmdcheck,
-    readxl,
     rmarkdown,
     roxygen2,
     SummarizedExperiment,
@@ -62,8 +59,7 @@ Suggests:
     withr
 Remotes:
     fgcz/prolfqua@main,
-    prolfqua/prolfquapp,
-    git::https://gitlab.bfabric.org/wolski/prolfquadata.git
+    prolfqua/prolfquapp
 Roxygen: list(r6 = TRUE)
 biocViews: MassSpectrometry, Proteomics, Metabolomics, ExperimentHubSoftware
 Config/roxygen2/version: 8.1.1

@@ -11,12 +11,14 @@ annotate_ground_truth(data, ground_truth)
 
 \item{ground_truth}{list with \code{id_column}, \code{positive} (list with
 \code{label}, \code{pattern} and optionally \code{down}, a pattern of the
-positives expected to decrease), and \code{negative} (list with
-\code{label} and \code{pattern})}
+positives expected to decrease), \code{negative} (list with
+\code{label} and \code{pattern}) and optionally \code{min_peptides}: rows
+whose \code{nr_peptides} is smaller are removed}
 }
 \value{
 data.frame with added \code{species} and \code{TP} columns, filtered
-  to remove rows matching neither positive nor negative pattern
+  to remove rows matching neither positive nor negative pattern and, with
+  \code{min_peptides}, the proteins with fewer peptides
 }
 \description{
 Positives expected to decrease are named by \code{positive$down}; their

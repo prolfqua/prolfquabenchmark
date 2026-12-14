@@ -8,7 +8,7 @@ args <- script_args(c("dataset", "output", "added_output"), rest = "methods")
 results <- lapply(stats::setNames(args$methods, args$methods), function(method) {
   dir <- file.path("results/contrasts", args$dataset, method)
   list(
-    data = utils::read.delim(file.path(dir, "contrasts.tsv"), stringsAsFactors = FALSE),
+    data = as.data.frame(arrow::read_parquet(file.path(dir, "contrasts.parquet"))),
     metadata = yaml::read_yaml(file.path(dir, "metadata.yaml"))
   )
 })

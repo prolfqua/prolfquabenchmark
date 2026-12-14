@@ -7,7 +7,7 @@
 benchmark_from_file(path, ...)
 }
 \arguments{
-\item{path}{directory containing contrasts.tsv and metadata.yaml}
+\item{path}{directory containing contrasts.parquet and metadata.yaml}
 
 \item{...}{additional arguments passed to \code{\link{make_benchmark}}}
 }
@@ -15,7 +15,7 @@ benchmark_from_file(path, ...)
 \code{\link{Benchmark}} R6 object
 }
 \description{
-Convenience factory that reads a contrast result directory (contrasts.tsv +
+Convenience factory that reads a contrast result directory (contrasts.parquet +
 metadata.yaml), applies ground truth annotation, and creates a
 \code{\link{Benchmark}} R6 object.
 }

@@ -13,151 +13,180 @@ contrasts:
     B_vs_A: "group.B - group.A"
 
 # inputs: what the dataset provides. peptides and proteins: the prepared LFQData (results/prepared/<dataset>), proteins
-# aggregated by prolfqua where the dataset has peptides, else the protein table of the search software (MaxQuant
-# proteinGroups.txt LFQ intensities, FragPipe combined_protein.tsv); msstats_features: the feature table MSstats reads
-# (FragPipe MSstats.csv)
-# preprocessing: the steps from the input file to what the methods fit, shown in vignettes/Benchmark_results.Rmd
+# median-polished by prolfqua where the dataset has peptides, else the protein table of the search software
+# input_file: where the APB2 result in <inputs_dir>/<dataset>/result.parquet comes from
+# apb: how workflow/scripts/prepare.R reads that result with prolfquapp::LFQData_from_apb(): level, hierarchy,
+# response, factors and nr_children by catalog key, or by the result's own name with v: (X: the primary layer);
+# proteotypic and organism: var fields, proteotypic null for no proteotypic filter
+# qvalue: column and threshold of LFQData$filter_qvalue(), null for no q-value filter
+# normalization: the transform_lfqdata() method
+# preprocessing: the steps from the APB2 result to what the methods fit, shown in vignettes/Benchmark_results.qmd
+# ground_truth: patterns on the protein's organism (the one species of its observed features); proteins without one
+# species or with fewer than min_peptides peptides are not scored
+inputs_dir: results/zenodo_benchmark/inputs
 datasets:
   IonStar_MaxQuant:
-    prepare: prepare_ionstar_maxquant.R
     inputs: [peptides, proteins]
-    input_file: MAXQuant_IonStar2018_PXD003881.zip/peptides.txt
+    input_file: "IonStar MaxQuant (Zenodo 10.5281/zenodo.25164497 ionstar_maxquant.zip), APB Studio: apb2, annotation, apb-fasta"
     description: "IonStar, MaxQuant peptides.txt"
-    preprocessing:
-      - "Contaminants and decoys (CON__, REV__) removed"
-      - "Proteins with at least 2 peptides"
-      - "Intensities below 4 (zeros) removed"
+    apb:
+      level: peptide
+      hierarchy: {protein_Id: protein_assignment, peptide_Id: peptide}
+      response: intensity
+      factors: {dilution.: "v:sample"}
+      nr_children: null
+      proteotypic: is_proteotypic
+      organism: fasta_matching_organisms
+    qvalue: null
+    normalization: robscale_lowcv
+    preprocessing: &peptide_preprocessing
+      - "Decoys removed; contaminants kept"
+      - "Proteotypic peptides (apb-fasta: the peptide matches one protein of the FASTA)"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
       - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
     formula: "~ dilution."
     contrasts: ionstar
-    ground_truth:
-      id_column: protein_id
-      positive: {label: ECOLI, pattern: ECOLI}
-      negative: {label: HUMAN, pattern: HUMAN}
+    ground_truth: &ionstar_ground_truth
+      id_column: organism
+      min_peptides: 2
+      positive: {label: ECOLI, pattern: "^ECOLI$"}
+      negative: {label: HUMAN, pattern: "^HUMAN$"}
   IonStar_MaxQuant_protein:
-    prepare: prepare_ionstar_maxquant_protein.R
     inputs: [proteins]
-    input_file: MAXQuant_IonStar2018_PXD003881.zip/proteinGroups.txt
+    input_file: "IonStar MaxQuant (Zenodo 10.5281/zenodo.25164497 ionstar_maxquant_protein.zip), APB Studio: apb2, annotation, apb-fasta"
     description: "IonStar, MaxQuant proteinGroups.txt (protein level)"
+    apb:
+      level: protein
+      hierarchy: {protein_Id: protein_assignment}
+      response: "v:LFQ_intensity"
+      factors: {dilution.: "v:sample"}
+      nr_children: peptide_count
+      proteotypic: null
+      organism: fasta_organism_names
+    qvalue: null
+    normalization: robscale_lowcv
     preprocessing:
       - "LFQ intensities"
-      - "Contaminants and decoys (CON__, REV__) removed"
-      - "Proteins with at least 2 peptides"
-      - "Intensities below 4 (zeros) removed"
+      - "Decoys removed; contaminants kept"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "Every method fits this protein table; the number of peptides weights the prolfqua fits and is the DEqMS count"
     formula: "~ dilution."
     contrasts: ionstar
     ground_truth:
-      id_column: protein_id
-      positive: {label: ECOLI, pattern: ECOLI}
-      negative: {label: HUMAN, pattern: HUMAN}
-  IonStar_FragPipe_MSstats:
-    prepare: prepare_ionstar_fragpipe_msstats.R
-    inputs: [peptides, proteins, msstats_features]
-    input_file: MSFragger_IonStar2018_PXD003881.zip/IonstarWithMSFragger/MSstats.csv
-    description: "IonStar, FragPipe MSstats.csv"
-    preprocessing:
-      - "Precursor intensities summed to peptides"
-      - "Proteins with at least 2 peptides"
-      - "Intensities below 4 (zeros) removed"
-      - "log2, robust scaling on the low-CV features observed in every sample"
-      - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
-      - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
-      - "MSstats: the precursors of MSstats.csv, proteins with at least 2 peptides, its own dataProcess (log2, median equalization, Tukey median polish, imputation of censored values)"
-    formula: "~ dilution."
-    contrasts: ionstar
-    ground_truth:
-      id_column: protein_id
-      positive: {label: ECOLI, pattern: ECOLI}
-      negative: {label: HUMAN, pattern: HUMAN}
+      id_column: organism
+      min_peptides: 2
+      positive: {label: ECOLI, pattern: "^Escherichia coli"}
+      negative: {label: HUMAN, pattern: "^Homo sapiens$"}
   IonStar_FragPipe_protein:
-    prepare: prepare_ionstar_fragpipe_protein.R
     inputs: [proteins]
-    input_file: MSFragger_IonStar2018_PXD003881.zip/IonstarWithMSFragger/combined_protein.tsv
+    input_file: "IonStar FragPipe 14 combined_protein.tsv (Zenodo 10.5281/zenodo.25164497 ionstar_fragpipe14.zip), hand-made APB2 result"
     description: "IonStar, FragPipe combined_protein.tsv (protein level)"
+    apb:
+      level: protein
+      hierarchy: {protein_Id: "v:protein_Id"}
+      response: X
+      factors: {dilution.: "v:sample"}
+      nr_children: "v:nr_children"
+      proteotypic: null
+      organism: "v:species"
+    qvalue: null
+    normalization: robscale_lowcv
     preprocessing:
       - "Razor intensities"
-      - "Proteins with at least 2 unique peptides"
-      - "Intensities below 4 (zeros) removed"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "Every method fits this protein table; the number of unique peptides weights the prolfqua fits and is the DEqMS count"
     formula: "~ dilution."
     contrasts: ionstar
-    ground_truth:
-      id_column: protein_id
-      positive: {label: ECOLI, pattern: ECOLI}
-      negative: {label: HUMAN, pattern: HUMAN}
+    ground_truth: *ionstar_ground_truth
   CPTAC_MaxQuant:
-    prepare: prepare_cptac_maxquant.R
     inputs: [peptides, proteins]
-    input_file: MsDataHub::cptac_a_b_peptides.txt()
-    description: "CPTAC study 6, UPS1 in yeast, MaxQuant peptides.txt (Bioconductor MsDataHub)"
+    input_file: "CPTAC study 6 MaxQuant peptides.txt (Zenodo 10.5281/zenodo.25164497 cptac_maxquant.zip), hand-made APB2 result"
+    description: "CPTAC study 6, UPS1 in yeast, MaxQuant peptides.txt"
+    apb:
+      level: peptide
+      hierarchy: {protein_Id: "v:protein_Id", peptide_Id: "v:peptide_Id"}
+      response: X
+      factors: {group.: "v:group"}
+      nr_children: null
+      proteotypic: "v:proteotypic"
+      organism: "v:species"
+    qvalue: null
+    normalization: vsn
     preprocessing:
-      - "Proteins with at least 2 peptides"
-      - "Intensities below 4 (zeros) removed"
+      - "Decoys removed; contaminants kept"
+      - "Proteotypic peptides (MaxQuant: the peptide is in one protein group; no FASTA)"
       - "vsn (variance-stabilizing transformation)"
       - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
       - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
     formula: "~ group."
     contrasts: cptac
     ground_truth:
-      id_column: protein_id
-      positive: {label: UPS, pattern: _UPS}
-      negative: {label: YEAST, pattern: _YEAST}
+      id_column: organism
+      min_peptides: 2
+      positive: {label: UPS, pattern: "^UPS$"}
+      negative: {label: YEAST, pattern: "^YEAST$"}
   SingleCell_DIANN:
-    prepare: prepare_singlecell_diann.R
     inputs: [peptides, proteins]
-    input_file: "ProteoBench DIA single-cell submission 239b93c09a51038aab992c15c0702ff3658fe1c1 (DIA-NN 2.5.0)"
+    input_file: "ProteoBench DIA single-cell submission 239b93c09a51038aab992c15c0702ff3658fe1c1 (DIA-NN 2.5.0), APB Studio: apb2, annotation, apb-fasta"
     description: "ProteoBench DIA single-cell (Orbitrap Astral, 250 pg), DIA-NN 2.5.0 report"
-    preprocessing:
-      - "Protein groups at 1% q-value (library and run)"
-      - "Precursor quantities summed to stripped sequences"
-      - "Protein groups of one species (ProteoBench FASTA); contaminants removed"
-      - "Proteins with at least 2 peptides"
-      - "Intensities below 4 (zeros) removed"
+    apb: &diann_apb
+      level: peptidoform_ion
+      hierarchy: {protein_Id: protein_assignment, peptide_Id: peptide, precursor_Id: peptidoform_ion}
+      response: intensity
+      factors: {group.: "v:factor_value_spiked_compound"}
+      nr_children: null
+      proteotypic: null
+      organism: fasta_matching_organisms
+    qvalue: &diann_qvalue {column: q_value, threshold: 0.01}
+    normalization: robscale_lowcv
+    preprocessing: &diann_preprocessing
+      - "Precursor q-value at most 0.01"
+      - "Decoys removed; contaminants kept"
+      - "Precursor quantities summed to peptides"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
       - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
     formula: "~ group."
     contrasts: proteobench
     ground_truth:
-      id_column: protein_id
-      positive: {label: YEAST, pattern: _YEAST}
-      negative: {label: HUMAN, pattern: _HUMAN}
+      id_column: organism
+      min_peptides: 2
+      positive: {label: YEAST, pattern: "^YEAST$"}
+      negative: {label: HUMAN, pattern: "^HUMAN$"}
   Astral_DIANN:
-    prepare: prepare_astral_diann.R
     inputs: [peptides, proteins]
-    input_file: "ProteoBench DIA Astral submission 78996bf5833df4d475ad895da3ed60fdc38b3213 (DIA-NN 2.5.0)"
+    input_file: "ProteoBench DIA Astral submission 78996bf5833df4d475ad895da3ed60fdc38b3213 (DIA-NN 2.5.0), APB Studio: apb2, annotation, apb-fasta"
     description: "ProteoBench DIA Astral (Orbitrap Astral, human/yeast/E. coli; yeast 2x down, E. coli 4x up), DIA-NN 2.5.0 report"
-    preprocessing: &proteobench_diann
-      - "Protein groups at 1% q-value (library and run)"
-      - "Precursor quantities summed to stripped sequences"
-      - "Protein groups of one species (ProteoBench FASTA); contaminants removed"
-      - "Proteins with at least 2 peptides"
-      - "Intensities below 4 (zeros) removed"
-      - "log2, robust scaling on the low-CV features observed in every sample"
-      - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
-      - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
+    apb: *diann_apb
+    qvalue: *diann_qvalue
+    normalization: robscale_lowcv
+    preprocessing: *diann_preprocessing
     formula: "~ group."
     contrasts: proteobench
     ground_truth: &hye_ground_truth
-      id_column: protein_id
-      positive: {label: YEAST_ECOLI, pattern: _YEAST|_ECOLI, down: _YEAST}
-      negative: {label: HUMAN, pattern: _HUMAN}
+      id_column: organism
+      min_peptides: 2
+      positive: {label: YEAST_ECOLI, pattern: "^(YEAST|ECOLI)$", down: "^YEAST$"}
+      negative: {label: HUMAN, pattern: "^HUMAN$"}
   Astral_Spectronaut:
-    prepare: prepare_astral_spectronaut.R
     inputs: [peptides, proteins]
-    input_file: "ProteoBench DIA Astral submission a7faaa71f772271b86fad397a7c0e8632322b8a3 (Spectronaut 21.0)"
+    input_file: "ProteoBench DIA Astral submission a7faaa71f772271b86fad397a7c0e8632322b8a3 (Spectronaut 21.0), APB Studio: apb2, annotation, apb-fasta"
     description: "ProteoBench DIA Astral (Orbitrap Astral, human/yeast/E. coli; yeast 2x down, E. coli 4x up), Spectronaut 21.0 report"
-    preprocessing: &proteobench_spectronaut
+    apb: &spectronaut_apb
+      level: peptidoform_ion
+      hierarchy: {protein_Id: protein_assignment, peptide_Id: peptide, precursor_Id: peptidoform_ion}
+      response: intensity_norm_settings
+      factors: {group.: "v:factor_value_spiked_compound"}
+      nr_children: null
+      proteotypic: null
+      organism: fasta_matching_organisms
+    qvalue: null
+    normalization: robscale_lowcv
+    preprocessing: &spectronaut_preprocessing
       - "Precursors and protein groups at 1% q-value (as exported)"
-      - "Precursor quantities summed to peptides (PEP.GroupingKey)"
-      - "Protein groups of one species (ProteoBench FASTA); contaminants removed"
-      - "Proteins with at least 2 peptides"
-      - "Intensities below 4 (zeros) removed"
+      - "Decoys removed; contaminants kept"
+      - "Precursor quantities summed to peptides"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
       - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
@@ -165,15 +194,23 @@ datasets:
     contrasts: proteobench
     ground_truth: *hye_ground_truth
   QExactive_FragPipe:
-    prepare: prepare_qexactive_fragpipe.R
     inputs: [peptides, proteins]
-    input_file: "ProteoBench DDA Q Exactive submission 45486140efcbe205e2485f1ef4d668ec3d79fb99 (FragPipe 22.0) combined_ion.tsv"
+    input_file: "ProteoBench DDA Q Exactive submission 45486140efcbe205e2485f1ef4d668ec3d79fb99 (FragPipe 22.0) combined_ion.tsv, APB Studio: apb2, annotation, apb-fasta"
     description: "ProteoBench DDA Q Exactive (Q Exactive HF-X, human/yeast/E. coli; yeast 2x down, E. coli 4x up), FragPipe 22.0 without match-between-runs"
-    preprocessing: &proteobench_fragpipe
-      - "Ion intensities summed to peptide sequences (zeros are missing values)"
-      - "Peptides whose razor and mapped proteins have one species (ProteoBench FASTA); contaminants removed"
-      - "Proteins (razor protein) with at least 2 peptides"
-      - "Intensities below 4 (zeros) removed"
+    apb: &fragpipe_apb
+      level: peptidoform_ion
+      hierarchy: {protein_Id: "v:Protein_ID", peptide_Id: peptide, precursor_Id: peptidoform_ion}
+      response: intensity_norm_settings
+      factors: {group.: "v:factor_value_spiked_compound"}
+      nr_children: null
+      proteotypic: null
+      organism: fasta_matching_organisms
+    qvalue: null
+    normalization: robscale_lowcv
+    preprocessing: &fragpipe_preprocessing
+      - "Ion intensities (zeros are missing values), razor protein"
+      - "Decoys removed; contaminants kept"
+      - "Ion intensities summed to peptides"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
       - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
@@ -181,57 +218,66 @@ datasets:
     contrasts: proteobench
     ground_truth: *hye_ground_truth
   QExactive_FragPipe_MBR:
-    prepare: prepare_qexactive_fragpipe_mbr.R
     inputs: [peptides, proteins]
-    input_file: "ProteoBench DDA Q Exactive submission 88dfa519f8ea30521e209ef1c005eee9ac38e555 (FragPipe 22.0, match-between-runs) combined_ion.tsv"
+    input_file: "ProteoBench DDA Q Exactive submission 88dfa519f8ea30521e209ef1c005eee9ac38e555 (FragPipe 22.0, match-between-runs) combined_ion.tsv, APB Studio: apb2, annotation, apb-fasta"
     description: "ProteoBench DDA Q Exactive (Q Exactive HF-X, human/yeast/E. coli; yeast 2x down, E. coli 4x up), FragPipe 22.0 with match-between-runs"
-    preprocessing: *proteobench_fragpipe
+    apb: *fragpipe_apb
+    qvalue: null
+    normalization: robscale_lowcv
+    preprocessing: *fragpipe_preprocessing
     formula: "~ group."
     contrasts: proteobench
     ground_truth: *hye_ground_truth
   QExactive_MaxQuant:
-    prepare: prepare_qexactive_maxquant.R
     inputs: [peptides, proteins]
-    input_file: "Zenodo record 24418695 maxquant_dda_qexactive.zip/peptides.txt (MaxQuant 2.0.1.0, match-between-runs; PXD028735)"
+    input_file: "Zenodo record 24418695 maxquant_dda_qexactive.zip (MaxQuant 2.0.1.0, match-between-runs; PXD028735), APB Studio: apb2, annotation, apb-fasta"
     description: "ProteoBench DDA Q Exactive samples (Q Exactive HF-X, human/yeast/E. coli; yeast 2x down, E. coli 4x up), MaxQuant 2.0.1.0 peptides.txt with match-between-runs"
-    preprocessing:
-      - "Proteotypic peptides; reverse and contaminant hits removed"
-      - "Peptides whose proteins have one species (ProteoBench FASTA)"
-      - "Proteins (leading razor protein) with at least 2 peptides"
-      - "Intensities below 4 (zeros) removed"
-      - "log2, robust scaling on the low-CV features observed in every sample"
-      - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
-      - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
+    apb:
+      level: peptide
+      hierarchy: {protein_Id: protein_assignment, peptide_Id: peptide}
+      response: intensity
+      factors: {group.: "v:factor_value_spiked_compound"}
+      nr_children: null
+      proteotypic: is_proteotypic
+      organism: fasta_matching_organisms
+    qvalue: null
+    normalization: robscale_lowcv
+    preprocessing: *peptide_preprocessing
     formula: "~ group."
     contrasts: proteobench
     ground_truth: *hye_ground_truth
   diaPASEF_Spectronaut:
-    prepare: prepare_diapasef_spectronaut.R
     inputs: [peptides, proteins]
-    input_file: "ProteoBench DIA diaPASEF submission e0b85747554042cf392ea706aee617abcf70901f (Spectronaut 21.0)"
+    input_file: "ProteoBench DIA diaPASEF submission e0b85747554042cf392ea706aee617abcf70901f (Spectronaut 21.0), APB Studio: apb2, annotation, apb-fasta"
     description: "ProteoBench DIA diaPASEF (timsTOF, human/yeast/E. coli; yeast 2x down, E. coli 4x up), Spectronaut 21.0 report"
-    preprocessing: *proteobench_spectronaut
+    apb: *spectronaut_apb
+    qvalue: null
+    normalization: robscale_lowcv
+    preprocessing: *spectronaut_preprocessing
     formula: "~ group."
     contrasts: proteobench
     ground_truth: *hye_ground_truth
   Plasma_DIANN:
-    prepare: prepare_plasma_diann.R
     inputs: [peptides, proteins]
-    input_file: "ProteoBench DIA plasma submission 06d9780a25e8cb1d3584fbd0b39233bf5c63ca9e (DIA-NN 2.5.0)"
+    input_file: "ProteoBench DIA plasma submission 06d9780a25e8cb1d3584fbd0b39233bf5c63ca9e (DIA-NN 2.5.0), APB Studio: apb2, annotation, apb-fasta"
     description: "ProteoBench DIA plasma (timsTOF, human plasma with yeast and E. coli spiked in; yeast 3x up, E. coli 2x down), DIA-NN 2.5.0 report"
-    preprocessing: *proteobench_diann
+    apb: *diann_apb
+    qvalue: *diann_qvalue
+    normalization: robscale_lowcv
+    preprocessing: *diann_preprocessing
     formula: "~ group."
     contrasts: proteobench
     ground_truth:
-      id_column: protein_id
-      positive: {label: YEAST_ECOLI, pattern: _YEAST|_ECOLI, down: _ECOLI}
-      negative: {label: HUMAN, pattern: _HUMAN}
+      id_column: organism
+      min_peptides: 2
+      positive: {label: YEAST_ECOLI, pattern: "^(YEAST|ECOLI)$", down: "^ECOLI$"}
+      negative: {label: HUMAN, pattern: "^HUMAN$"}
 
 # Every method runs on every dataset that provides all of its inputs.
 # tool: prolfqua (fitted with build_contrast_analysis(), method = facade) or an external tool
 # args: parameters of the prolfqua method, passed as method = list(name = facade, <args>)
-# input: the dataset inputs the method needs; the external tools take only their own input (MSstats its feature
-# table, msqrob2 the peptides, proDA and msqrob2_protein the protein table), never the proteins prolfqua aggregated
+# input: the dataset inputs the method needs; the external tools take only their own input (msqrob2 the peptides,
+# proDA and msqrob2_protein the protein table), never the proteins prolfqua aggregated
 # level: protein, peptide (peptide models, one result per protein), or protein + peptide (hurdle)
 methods:
   prolfqua_lm:
@@ -343,12 +389,6 @@ methods:
     input: [peptides]
     level: protein + peptide
     description: "hurdle: lm_impute on median-polished proteins and binomial_firth_nested on peptide detection, Fisher"
-  MSstats:
-    tool: MSstats
-    script: fit_msstats.R
-    input: [msstats_features]
-    level: protein
-    description: "MSstats dataProcess (feature summarization) and groupComparison"
   proDA:
     tool: proDA
     script: fit_proda.R

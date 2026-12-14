@@ -7,7 +7,7 @@
 read_contrast_results(path)
 }
 \arguments{
-\item{path}{directory containing contrasts.tsv and metadata.yaml}
+\item{path}{directory containing contrasts.parquet and metadata.yaml}
 }
 \value{
 list with elements:
@@ -17,7 +17,7 @@ list with elements:
   }
 }
 \description{
-Reads contrasts.tsv and metadata.yaml from the specified directory.
+Reads contrasts.parquet and metadata.yaml from the specified directory.
 Applies ground truth annotation (species and TP columns) based on the
 ground_truth specification in metadata.yaml.
 }

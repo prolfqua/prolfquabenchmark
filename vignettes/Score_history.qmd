@@ -33,8 +33,8 @@ history$prolfqua_version <- factor(history$prolfqua_version, levels = releases)
 release_dates <- history |>
   dplyr::summarise(date = max(date), .by = "prolfqua_version") |>
   dplyr::arrange(prolfqua_version)
-# MSstats, proDA and msqrob2 (also msqrob2's hurdle model): only their current performance is shown
-history$external <- grepl("^(MSstats|msqrob2|proDA)", history$method)
+# proDA and msqrob2 (also msqrob2's hurdle model): only their current performance is shown
+history$external <- grepl("^(msqrob2|proDA)", history$method)
 
 # HTML table that scrolls sideways when it has many columns
 wide_table <- function(table, caption, digits) {
@@ -74,12 +74,7 @@ math_url <- "https://fgcz.github.io/prolfqua/articles/LMImputeModels.html"
 changes <- utils::read.delim(
   system.file("extdata", "prolfqua_changes.tsv", package = "prolfquabenchmark", mustWork = TRUE),
   stringsAsFactors = FALSE,
-  colClasses = c(version = "character")
-)
-versions <- utils::read.delim(
-  system.file("extdata", "prolfqua_versions.tsv", package = "prolfquabenchmark", mustWork = TRUE),
-  stringsAsFactors = FALSE,
-  colClasses = c(version = "character")
+  colClasses = c(version = "character", anchor = "character", change = "character", methods = "character")
 )
 # true and false positives at each FDR cutoff, all contrasts pooled; the same for every ranking score
 hits <- history |>
@@ -151,9 +146,8 @@ cutoff_tabs <- function(rows, caption) {
 
 `make score-history` runs the benchmark pipeline (`workflow/Snakefile`) with the installed prolfqua and appends its scores to [`inst/extdata/score_history.tsv`](`r history_url`), one block of rows per prolfqua version. This page shows, per version, the true positives (TP) and the false discovery proportion FDP = FP / (TP + FP) among the proteins each method calls at an FDR of 5%, 10% and 25%, all contrasts of a dataset pooled. Every change of prolfqua's models is described with its formulas in the section [Changes by version](`r math_url`#changes-by-version) of the prolfqua vignette "lm_impute: the models for missing values"; the tab **Change by change** links each change to it and lists how the methods it touches moved, the tab **TP and FDP** plots them across versions per dataset.
 
-- Versions with TP and FDP: `r paste(hit_versions, collapse = ", ")`; the history also holds earlier versions with AUC-type scores only (`r paste(setdiff(releases, hit_versions), collapse = ", ")`)
-- Each version from 1.13.0 on is rerun on today's datasets and scoring code with the prolfqua of that version and the prolfquapp of its time (`inst/scripts/score_history_releases.sh`, the versions in `inst/extdata/prolfqua_versions.tsv`); earlier versions cannot run today's scripts
-- MSstats, proDA and msqrob2 carry their own version and are shown at their latest recorded run only
+- Versions: `r paste(hit_versions, collapse = ", ")`. The history starts with the first prolfqua run on the APB2 inputs of the benchmark (`results/zenodo_benchmark/inputs`, read through apbCatalogR); scores of earlier versions, on the inputs prepared from the vendor tables, are not comparable and were removed. A version gets rows when a prolfqua change affects the models
+- proDA and msqrob2 carry their own version and are shown at their latest recorded run only
 - Encoding: colour is the model family of the [prolfqua factory figure](https://github.com/fgcz/prolfqua#readme), point shape the model within its family, as in `Benchmark_results`
 
 # Change by change
@@ -163,6 +157,9 @@ One tab per change, newest first; in it, one tab per FDR cutoff with the methods
 :::: {.panel-tabset}
 
 ```{r changeByChange, results = "asis"}
+if (nrow(changes) == 0) {
+  cat("No change of the models since the history started.\n\n")
+}
 for (i in seq_len(nrow(changes))) {
   change <- changes[i, ]
   cat("\n\n## ", change$version, "\n\n", sep = "")
@@ -237,7 +234,7 @@ for (dataset_name in sort(unique(hits$dataset))) {
     caption = paste0(
       dataset_name, ": true positives and false discovery proportion among the proteins called at an FDR of 5%, ",
       "10% and 25%, all contrasts pooled, per prolfqua version. Lines join the versions of a prolfqua model; ",
-      "MSstats, proDA and msqrob2 at their latest recorded run."
+      "proDA and msqrob2 at their latest recorded run."
     )
   )
 }
@@ -247,7 +244,7 @@ for (dataset_name in sort(unique(hits$dataset))) {
 
 # Timings
 
-Median elapsed seconds over 3 repetitions, IonStar MaxQuant peptides, all proteins with at least 2 peptides. Timings compare only within one machine: `r paste(unique(history$tool_version[history$metric == "elapsed_s"]), collapse = ", ")`.
+Median elapsed seconds over 3 repetitions, IonStar MaxQuant peptides as the benchmark prepares them (decoys removed, proteotypic peptides). Timings compare only within one machine: `r paste(unique(history$tool_version[history$metric == "elapsed_s"]), collapse = ", ")`.
 
 :::: {.panel-tabset}
 
@@ -263,7 +260,7 @@ release_plot(facade_timings, "elapsed seconds (median of 3)") +
 
 ## Steps
 
-```{r timingsSteps, fig.height = 4, fig.cap = "Elapsed seconds of the core prolfqua steps per release, median of 3 runs on the IonStar MaxQuant peptides. transform: log2 and robust scaling on the human proteins; aggregate: median polish to proteins; fit_lm: one lm per protein; contrasts_lm: Wald contrasts with variance moderation."}
+```{r timingsSteps, fig.height = 4, fig.cap = "Elapsed seconds of the core prolfqua steps per release, median of 3 runs on the IonStar MaxQuant peptides. transform: the dataset's normalization (log2, robust scaling on the low-CV features observed in every sample); aggregate: median polish to proteins; fit_lm: one lm per protein."}
 release_plot(dplyr::filter(history, metric == "elapsed_s", !startsWith(method, "facade_")), "elapsed seconds (median of 3)")
 ```
 

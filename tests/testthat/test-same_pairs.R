@@ -1,6 +1,6 @@
 # Scoring methods on the same protein-contrast pairs
 
-# One method's results in the contrasts.tsv format, E. coli proteins changed, human proteins unchanged; NA marks the
+# One method's results in the contrasts.parquet format, E. coli proteins changed, human proteins unchanged; NA marks the
 # pairs the method does not test
 same_pairs_result <- function(method, log_fc, p_value) {
   ids <- c("P1_ECOLI", "P2_ECOLI", "P3_HUMAN", "P4_HUMAN", "P5_ECOLI", "P6_HUMAN")
