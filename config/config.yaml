@@ -42,6 +42,7 @@ datasets:
     preprocessing: &peptide_preprocessing
       - "Decoys removed; contaminants kept"
       - "Proteotypic peptides (apb-fasta: the peptide matches one protein of the FASTA)"
+      - "Intensities below 4 removed, and the features left without any value"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
       - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
@@ -69,6 +70,7 @@ datasets:
     preprocessing:
       - "LFQ intensities"
       - "Decoys removed; contaminants kept"
+      - "Intensities below 4 removed, and the features left without any value"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "Every method fits this protein table; the number of peptides weights the prolfqua fits and is the DEqMS count"
     formula: "~ dilution."
@@ -94,6 +96,7 @@ datasets:
     normalization: robscale_lowcv
     preprocessing:
       - "Razor intensities"
+      - "Intensities below 4 removed, and the features left without any value"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "Every method fits this protein table; the number of unique peptides weights the prolfqua fits and is the DEqMS count"
     formula: "~ dilution."
@@ -116,6 +119,7 @@ datasets:
     preprocessing:
       - "Decoys removed; contaminants kept"
       - "Proteotypic peptides (MaxQuant: the peptide is in one protein group; no FASTA)"
+      - "Intensities below 4 removed, and the features left without any value"
       - "vsn (variance-stabilizing transformation)"
       - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
       - "prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)"
@@ -143,6 +147,7 @@ datasets:
     preprocessing: &diann_preprocessing
       - "Precursor q-value at most 0.01"
       - "Decoys removed; contaminants kept"
+      - "Intensities below 4 removed, and the features left without any value"
       - "Precursor quantities summed to peptides"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
@@ -186,6 +191,7 @@ datasets:
     preprocessing: &spectronaut_preprocessing
       - "Precursors and protein groups at 1% q-value (as exported)"
       - "Decoys removed; contaminants kept"
+      - "Intensities below 4 removed, and the features left without any value"
       - "Precursor quantities summed to peptides"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
@@ -210,6 +216,7 @@ datasets:
     preprocessing: &fragpipe_preprocessing
       - "Ion intensities (zeros are missing values), razor protein"
       - "Decoys removed; contaminants kept"
+      - "Intensities below 4 removed, and the features left without any value"
       - "Ion intensities summed to peptides"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"

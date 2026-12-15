@@ -1,64 +1,76 @@
 dataset	step
 IonStar_MaxQuant	Decoys removed; contaminants kept
 IonStar_MaxQuant	Proteotypic peptides (apb-fasta: the peptide matches one protein of the FASTA)
+IonStar_MaxQuant	Intensities below 4 removed, and the features left without any value
 IonStar_MaxQuant	log2, robust scaling on the low-CV features observed in every sample
 IonStar_MaxQuant	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 IonStar_MaxQuant	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
 IonStar_MaxQuant_protein	LFQ intensities
 IonStar_MaxQuant_protein	Decoys removed; contaminants kept
+IonStar_MaxQuant_protein	Intensities below 4 removed, and the features left without any value
 IonStar_MaxQuant_protein	log2, robust scaling on the low-CV features observed in every sample
 IonStar_MaxQuant_protein	Every method fits this protein table; the number of peptides weights the prolfqua fits and is the DEqMS count
 IonStar_FragPipe_protein	Razor intensities
+IonStar_FragPipe_protein	Intensities below 4 removed, and the features left without any value
 IonStar_FragPipe_protein	log2, robust scaling on the low-CV features observed in every sample
 IonStar_FragPipe_protein	Every method fits this protein table; the number of unique peptides weights the prolfqua fits and is the DEqMS count
 CPTAC_MaxQuant	Decoys removed; contaminants kept
 CPTAC_MaxQuant	Proteotypic peptides (MaxQuant: the peptide is in one protein group; no FASTA)
+CPTAC_MaxQuant	Intensities below 4 removed, and the features left without any value
 CPTAC_MaxQuant	vsn (variance-stabilizing transformation)
 CPTAC_MaxQuant	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 CPTAC_MaxQuant	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
 SingleCell_DIANN	Precursor q-value at most 0.01
 SingleCell_DIANN	Decoys removed; contaminants kept
+SingleCell_DIANN	Intensities below 4 removed, and the features left without any value
 SingleCell_DIANN	Precursor quantities summed to peptides
 SingleCell_DIANN	log2, robust scaling on the low-CV features observed in every sample
 SingleCell_DIANN	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 SingleCell_DIANN	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
 Astral_DIANN	Precursor q-value at most 0.01
 Astral_DIANN	Decoys removed; contaminants kept
+Astral_DIANN	Intensities below 4 removed, and the features left without any value
 Astral_DIANN	Precursor quantities summed to peptides
 Astral_DIANN	log2, robust scaling on the low-CV features observed in every sample
 Astral_DIANN	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 Astral_DIANN	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
 Astral_Spectronaut	Precursors and protein groups at 1% q-value (as exported)
 Astral_Spectronaut	Decoys removed; contaminants kept
+Astral_Spectronaut	Intensities below 4 removed, and the features left without any value
 Astral_Spectronaut	Precursor quantities summed to peptides
 Astral_Spectronaut	log2, robust scaling on the low-CV features observed in every sample
 Astral_Spectronaut	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 Astral_Spectronaut	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
 QExactive_FragPipe	Ion intensities (zeros are missing values), razor protein
 QExactive_FragPipe	Decoys removed; contaminants kept
+QExactive_FragPipe	Intensities below 4 removed, and the features left without any value
 QExactive_FragPipe	Ion intensities summed to peptides
 QExactive_FragPipe	log2, robust scaling on the low-CV features observed in every sample
 QExactive_FragPipe	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 QExactive_FragPipe	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
 QExactive_FragPipe_MBR	Ion intensities (zeros are missing values), razor protein
 QExactive_FragPipe_MBR	Decoys removed; contaminants kept
+QExactive_FragPipe_MBR	Intensities below 4 removed, and the features left without any value
 QExactive_FragPipe_MBR	Ion intensities summed to peptides
 QExactive_FragPipe_MBR	log2, robust scaling on the low-CV features observed in every sample
 QExactive_FragPipe_MBR	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 QExactive_FragPipe_MBR	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
 QExactive_MaxQuant	Decoys removed; contaminants kept
 QExactive_MaxQuant	Proteotypic peptides (apb-fasta: the peptide matches one protein of the FASTA)
+QExactive_MaxQuant	Intensities below 4 removed, and the features left without any value
 QExactive_MaxQuant	log2, robust scaling on the low-CV features observed in every sample
 QExactive_MaxQuant	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 QExactive_MaxQuant	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
 diaPASEF_Spectronaut	Precursors and protein groups at 1% q-value (as exported)
 diaPASEF_Spectronaut	Decoys removed; contaminants kept
+diaPASEF_Spectronaut	Intensities below 4 removed, and the features left without any value
 diaPASEF_Spectronaut	Precursor quantities summed to peptides
 diaPASEF_Spectronaut	log2, robust scaling on the low-CV features observed in every sample
 diaPASEF_Spectronaut	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
 diaPASEF_Spectronaut	prolfqua peptide models and msqrob2: the normalized peptides (msqrob2 median-polishes them itself)
 Plasma_DIANN	Precursor q-value at most 0.01
 Plasma_DIANN	Decoys removed; contaminants kept
+Plasma_DIANN	Intensities below 4 removed, and the features left without any value
 Plasma_DIANN	Precursor quantities summed to peptides
 Plasma_DIANN	log2, robust scaling on the low-CV features observed in every sample
 Plasma_DIANN	prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides
