@@ -54,6 +54,8 @@ methods <- dplyr::bind_rows(lapply(seq_len(nrow(jobs)), function(i) {
   )
 }))
 write_tsv(methods, "benchmark_methods.tsv")
+# colour, shape and line type of every method, as the vignettes draw it (prolfquabenchmark::method_styles())
+write_tsv(prolfquabenchmark::method_styles(unique(methods$method)), "benchmark_method_styles.tsv")
 
 # Protein and contrast pairs with an observed value in at least one compared group, among the proteins the scores keep
 # (organism matching the positive or negative pattern of the ground truth, at least min_peptides peptides): the pairs a

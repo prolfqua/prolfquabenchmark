@@ -18,3 +18,5 @@ logs/
 /_quarto/
 /altdoc/freeze.rds
 /altdoc/pkgdown.yml
+viewer/node_modules/
+viewer/dist/

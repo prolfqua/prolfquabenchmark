@@ -26,7 +26,17 @@ make benchmark-dry       # list the jobs
 make score-history       # append scores and step timings of the installed prolfqua (REPLACE=1 to rerun a version)
 make vignette V=Benchmark_results
 make site                # altdoc site into docs/ (deployed by .github/workflows/altdoc.yml)
+make sync-web            # viewer: npm ci in viewer/
+make test-web            # viewer: tsc and tests
+make serve-web           # viewer: dev server on results/viewer/data
+make build-web           # viewer: viewer/dist with its tables, the whole site
 ```
+
+## Viewer
+
+- `viewer/` (TypeScript, Vite, Lit, Plotly, Tabulator, hyparquet; the stack of APB Studio's viewers) shows the pages of the `Benchmark_results` and `Score_history` vignettes
+- It reads only the Parquet tables of rule `viewer_tables` (`workflow/scripts/viewer_tables.py`, polars) in `results/viewer/data` (gitignored) and computes no scores; derived results it shows (coverage groups, ranks, Pareto fronts, history hits) are columns of those tables
+- Method colours, shapes and line types come from `method_styles()` (table `method_styles`), so a method looks as in the vignettes
 
 - Add a method: an entry under `methods` in `config/config.yaml` with the `input` it needs; it runs on every dataset whose `inputs` contain all of them; a prolfqua facade needs no new script; prolfqua methods are named `prolfqua_<facade>`
 - External tools on proteins (proDA, msqrob2_protein) fit the same `proteins` as the prolfqua protein models, so protein-level models are compared on identical input; on protein-level datasets these are the search software's protein table. msqrob2 aggregates the peptides itself

@@ -13,3 +13,10 @@ test_that("a facade run with parameters has the facade's colour, its own shape, 
 test_that("a method without a style is an error", {
   expect_error(method_scales("prolfqua_unknown"), "No style for method")
 })
+
+test_that("method_styles is the table the scales are built from, with the family of each method", {
+  styles <- method_styles(c("proDA", "prolfqua_lm_impute_detection", "prolfqua_lm"))
+  expect_named(styles, c("method", "family", "colour", "shape", "linetype"))
+  expect_equal(styles$method, c("prolfqua_lm", "prolfqua_lm_impute_detection", "proDA"))
+  expect_equal(styles$family, c("linear models", "LOD imputation", "external"))
+})

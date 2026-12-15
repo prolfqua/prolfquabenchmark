@@ -1,0 +1,20 @@
+method	family	colour	shape	linetype
+prolfqua_lm	linear models	#4a78b0	16	solid
+prolfqua_rlm	linear models	#4a78b0	17	longdash
+prolfqua_limma	limma	#4f8a3a	16	solid
+prolfqua_deqms	limma	#4f8a3a	15	dashed
+prolfqua_deqms_voom	limma	#4f8a3a	18	dotdash
+prolfqua_limpa	limpa	#7b5aa6	16	solid
+prolfqua_limpa_nested	limpa	#7b5aa6	17	longdash
+prolfqua_lm_impute	LOD imputation	#c07a1e	16	solid
+prolfqua_lm_impute_detection	LOD imputation	#c07a1e	8	dotted
+prolfqua_lm_impute_detection_p0_sample	LOD imputation	#c07a1e	4	twodash
+prolfqua_lm_impute_tobit	LOD imputation	#c07a1e	3	F282
+prolfqua_lm_impute_posterior	LOD imputation	#c07a1e	10	4212
+prolfqua_ropeca_nested	peptide level	#2f8c86	17	longdash
+prolfqua_ropecaV2_nested	peptide level	#2f8c86	15	dashed
+prolfqua_hurdle_nested	hurdle	#8a7a1c	16	solid
+proDA	external	#4d4d4d	2	longdash
+msqrob2	external	#4d4d4d	0	dashed
+msqrob2_protein	external	#4d4d4d	5	dotdash
+msqrob2_hurdle	external	#4d4d4d	6	dotted

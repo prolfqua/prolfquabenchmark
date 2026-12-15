@@ -14,6 +14,7 @@ CONFIG_FILE = "config/config.yaml"
 INPUTS = config["inputs_dir"]
 RESULTS = "results"
 PREPARED = "results/prepared"
+VIEWER_DATA = "results/viewer/data"
 LOGS = "logs"
 
 
@@ -62,6 +63,7 @@ rule all:
         "inst/extdata/benchmark_scores.tsv",
         "inst/extdata/simulation_scores.tsv",
         "inst/extdata/calibration_scores.tsv",
+        VIEWER_DATA,
 
 
 rule prepare:
@@ -159,10 +161,29 @@ rule export:
         preprocessing="inst/extdata/benchmark_preprocessing.tsv",
         same_pairs="inst/extdata/benchmark_same_pairs.tsv",
         added_pairs="inst/extdata/benchmark_added_pairs.tsv",
+        method_styles="inst/extdata/benchmark_method_styles.tsv",
     log:
         "logs/export.log",
     shell:
         "Rscript {input.script} {input.config} inst/extdata {input.scores} > {log} 2>&1"
+
+
+# The tables of the viewer (viewer/), as Parquet: the exported benchmark tables and the score history, plus the
+# coverage groups, ranks, Pareto fronts and history hits the viewer shows
+rule viewer_tables:
+    input:
+        script="workflow/scripts/viewer_tables.py",
+        tables=rules.export.output,
+        history="inst/extdata/score_history.tsv",
+        changes="inst/extdata/prolfqua_changes.tsv",
+    output:
+        directory(VIEWER_DATA),
+    params:
+        version=PACKAGES["prolfquabenchmark"].split(" ")[0],
+    log:
+        f"{LOGS}/viewer_tables.log",
+    shell:
+        "python {input.script} inst/extdata {output} {params.version} > {log} 2>&1"
 
 
 # The methods of `simulation` in the config on simulated missingness; read by vignettes/Missingness_simulation.qmd

@@ -1,0 +1,58 @@
+:root {
+  --accent: #4a78b0;
+  --muted: #5f6b7a;
+  --line: #d9dee5;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: #1f2933;
+}
+
+body { margin: 0; background: #fafbfc; }
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
+  padding: 0.8rem 1.5rem;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.masthead h1 { font-size: 1.2rem; margin: 0; }
+.masthead .status { margin-left: auto; color: var(--muted); font-size: 0.85rem; }
+
+nav.pages { display: flex; gap: 1.2rem; }
+nav.pages a { color: var(--muted); text-decoration: none; padding-bottom: 0.2rem; border-bottom: 2px solid transparent; }
+nav.pages a.active { color: #111; border-bottom-color: var(--accent); }
+
+main { padding: 1rem 1.5rem 3rem; max-width: 1500px; }
+main h2 { margin: 1rem 0 0.5rem; }
+main h3 { margin: 1.8rem 0 0.6rem; }
+
+.lead { max-width: 75rem; line-height: 1.5; }
+
+nav.tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.8rem 0; }
+nav.tabs button {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 4px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  font: inherit;
+  color: var(--muted);
+}
+nav.tabs button.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+bench-plot, bench-table { display: block; margin: 0.8rem 0 1.4rem; }
+bench-table.small .tabulator { font-size: 12px; }
+.caption { color: var(--muted); font-size: 0.85rem; line-height: 1.4; max-width: 75rem; margin: 0.4rem 0; }
+
+table.key-value th { text-align: left; padding: 0.2rem 1.5rem 0.2rem 0; font-weight: 600; }
+table.key-value td { padding: 0.2rem 0; }
+
+.error { color: #b42318; }
+
+/* wide tables scroll inside their box instead of widening the page */
+bench-table .tabulator { max-width: 100%; }
