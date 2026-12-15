@@ -88,6 +88,8 @@ write_tsv(
     description = vapply(config$datasets, function(d) d$description, ""),
     positive = vapply(config$datasets, function(d) d$ground_truth$positive$label, ""),
     negative = vapply(config$datasets, function(d) d$ground_truth$negative$label, ""),
+    # proteins with fewer peptides are fitted but not scored
+    min_peptides = vapply(config$datasets, function(d) d$ground_truth$min_peptides %||% 0, numeric(1)),
     n_observed = vapply(
       names(config$datasets),
       function(name) {

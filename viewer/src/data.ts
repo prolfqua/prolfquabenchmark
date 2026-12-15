@@ -48,6 +48,8 @@ export interface DatasetRow {
   description: string
   positive: string
   negative: string
+  /** proteins with fewer peptides are fitted but not scored */
+  min_peptides: number
   n_observed: number
 }
 export interface PreprocessingRow { dataset: string; step: string }
