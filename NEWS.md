@@ -1,6 +1,7 @@
 # prolfquabenchmark 0.4.1
 
 - New TypeScript viewer (`viewer/`; Vite, Lit, Plotly, Tabulator, the stack of APB Studio's viewers): Overview, Summary, Benchresults with one view per dataset (Data, Scores, Pareto front, Added pairs, ROC, Calibration), Methods and Score history, the pages of the `Benchmark_results` and `Score_history` vignettes. It reads Parquet tables only and computes no scores; `make serve-web` serves it, `make build-web` builds it with its tables into `viewer/dist`.
+- Viewer, Benchresults, All methods at FDR 5%: a figure of the top row of the table, the true positives against the FDP of each method summed over all datasets.
 - New rule `viewer_tables` (`workflow/scripts/viewer_tables.py`, polars) writes the viewer's tables to `results/viewer/data`: the exported benchmark tables and the score history, plus the coverage groups, ranks by mean pAUC_10, Pareto fronts and history true and false positives the vignettes computed while rendering. `make benchmark` runs it.
 - New `method_styles()`: the colour, point shape and line type of each method as a table, from which `method_scales()` builds its scales; exported as `benchmark_method_styles.tsv`, so the viewer draws each method as the vignettes do.
 

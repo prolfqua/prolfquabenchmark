@@ -18,13 +18,27 @@ function allMethodsView (benchmark: Benchmark, styles: Styles): TemplateResult {
   const datasets = benchmark.datasets.map(row => row.dataset).filter(dataset => rows.some(row => row.dataset === dataset))
   const cell = (tp: number, fp: number) => `${tp} (${(fdp(tp, fp) ?? 0).toFixed(1)}%)`
   const cells = pivot(rows, row => row.dataset, row => row.model_name, row => cell(row.TP_FDR_5, row.FP_FDR_5))
-  const total = methods.map(method => {
+  const totals = methods.map(method => {
     const ran = rows.filter(row => row.model_name === method)
     const tp = ran.reduce((sum, row) => sum + row.TP_FDR_5, 0)
     const fp = ran.reduce((sum, row) => sum + row.FP_FDR_5, 0)
-    const fewer = ran.length < datasets.length ? `<br>${ran.length} of ${datasets.length} datasets` : ''
-    return [field(method), `<b>${cell(tp, fp)}</b>${fewer}`]
+    return { method, tp, fp, ran: ran.length }
   })
+  const fewer = (ran: number, separator: string) =>
+    ran < datasets.length ? `${separator}${ran} of ${datasets.length} datasets` : ''
+  const total = totals.map(({ method, tp, fp, ran }) => [field(method), `<b>${cell(tp, fp)}</b>${fewer(ran, '<br>')}`])
+  const traces: Data[] = totals.map(({ method, tp, fp, ran }) => ({
+    type: 'scatter', mode: 'text+markers', x: [fdp(tp, fp) ?? 0], y: [tp],
+    text: [method.replace(/^prolfqua_/, '') + fewer(ran, ', ')], textposition: 'top center', textfont: { size: 10 },
+    name: method, marker: styles.marker(method, 11), cliponaxis: false,
+    hovertemplate: `${method}<br>TP %{y}, FP ${fp}<br>FDP %{x:.1f}%${fewer(ran, '<br>')}<extra></extra>`
+  }))
+  const layout: Partial<Layout> = {
+    height: 560,
+    xaxis: { title: { text: 'FDP at FDR 5%, all datasets (%)' } },
+    yaxis: { title: { text: 'TP at FDR 5%, all datasets' } },
+    shapes: [{ type: 'line', xref: 'x', yref: 'paper', x0: 5, x1: 5, y0: 0, y1: 1, line: { dash: 'dash', color: '#888', width: 1 } }]
+  }
   const tableRows = [
     { dataset: '<b>all datasets</b>', ...Object.fromEntries(total) },
     ...datasets.map(dataset => ({
@@ -36,7 +50,9 @@ function allMethodsView (benchmark: Benchmark, styles: Styles): TemplateResult {
     { title: 'dataset', field: 'dataset', frozen: true, formatter: 'html' },
     ...methods.map(method => htmlColumn(method.replace(/^prolfqua_/, ''), field(method)))
   ]
-  return html`<bench-table class="small" .columns=${columns} .rows=${tableRows}
+  return html`<bench-plot .traces=${traces} .layout=${layout}
+    caption=${`True positives against the false discovery proportion at an FDR of 5%, all datasets: the true and false positives of each method summed over the datasets it ran on (top row of the table below). Each point is one method; methods that ran on fewer than ${datasets.length} datasets are summed over fewer and say so in their label. Up is more discoveries, left fewer false ones; right of the dashed line the method reports more false discoveries than its FDR of 5% allows.`}></bench-plot>
+    <bench-table class="small" .columns=${columns} .rows=${tableRows}
     caption=${`True positives at an FDR of 5% and, in parentheses, the false discovery proportion FDP = FP / (TP + FP) of every method on every dataset, all contrasts of a dataset pooled; empty where the dataset does not provide the method's input; prolfqua methods without their prolfqua_ prefix. Top row, all datasets: the true and false positives summed over the datasets the method ran on, with their number where it ran on fewer than ${datasets.length}, and the FDP of those sums. FDR as reported by each method; an FDP above 5% means more false discoveries than the FDR allows.`}></bench-table>`
 }
 
