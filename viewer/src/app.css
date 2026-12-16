@@ -57,6 +57,15 @@ table.key-value td { padding: 0.2rem 0; }
 /* wide tables scroll inside their box instead of widening the page */
 bench-table .tabulator { max-width: 100%; }
 
-/* a table to choose datasets beside the figure computed for them */
-.selection-figure { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1rem; align-items: start; }
-.selection-figure bench-table, .selection-figure bench-plot { margin: 0; }
+/* the datasets on the left of a view */
+.with-datasets { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.with-datasets bench-plot:first-child { margin-top: 0; }
+.dataset-view h2 { margin-top: 0; }
+dataset-list { position: sticky; top: 4rem; }
+table.dataset-list { border-collapse: collapse; font-size: 12px; background: white; border: 1px solid var(--line); }
+table.dataset-list th { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--line); background: #f0f2f5; }
+table.dataset-list td { padding: 0.3rem 0.5rem; border-bottom: 1px solid #eef0f3; }
+table.dataset-list tbody tr { cursor: pointer; }
+table.dataset-list tbody tr:hover { background: #f3f6fa; }
+table.dataset-list tbody tr.selected { background: #dbe6f3; }
+table.dataset-list.single tbody tr.selected td:first-child { box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }

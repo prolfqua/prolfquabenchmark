@@ -59,24 +59,18 @@ export class BenchPlot extends LitElement {
   }
 }
 
-/**
- * A Tabulator table; built again whenever `columns`, `rows` or `options` change. With `options.selectableRows` and
- * `options.index`, the rows whose index is in `selected` start selected, and every change of the selection is sent as
- * a `selection-change` event with the selected index values.
- */
+/** A Tabulator table; built again whenever `columns`, `rows` or `options` change. */
 export class BenchTable extends LitElement {
   static properties = {
     columns: { attribute: false },
     rows: { attribute: false },
     options: { attribute: false },
-    selected: { attribute: false },
     caption: { type: String }
   }
 
   columns: ColumnDefinition[] = []
   rows: object[] = []
   options: Options = {}
-  selected: string[] = []
   caption = ''
   private table?: Tabulator
 
@@ -97,7 +91,7 @@ export class BenchTable extends LitElement {
     const element = this.querySelector<HTMLElement>('.table')
     if (!element) throw new Error('bench-table has not rendered')
     this.table?.destroy()
-    const table = new TabulatorFull(element, {
+    this.table = new TabulatorFull(element, {
       layout: 'fitDataTable',
       placeholder: 'No rows',
       columnDefaults: { headerHozAlign: 'left', resizable: true, headerWordWrap: true },
@@ -105,17 +99,6 @@ export class BenchTable extends LitElement {
       columns: this.columns,
       data: this.rows
     })
-    this.table = table
-    const index = this.options.index
-    if (this.options.selectableRows && typeof index === 'string') {
-      table.on('tableBuilt', () => {
-        table.selectRow(this.selected)
-        table.on('rowSelectionChanged', () => {
-          const selected = table.getSelectedData().map(row => String((row as Record<string, unknown>)[index]))
-          this.dispatchEvent(new CustomEvent('selection-change', { detail: selected, bubbles: true }))
-        })
-      })
-    }
   }
 }
 

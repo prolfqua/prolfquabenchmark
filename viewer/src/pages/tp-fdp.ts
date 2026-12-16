@@ -1,12 +1,12 @@
 import { LitElement, html, nothing } from 'lit'
 import type { PropertyValues, TemplateResult } from 'lit'
-import type { Benchmark, ScoreRow } from '../data.js'
+import '../dataset-list.js'
+import type { Benchmark, DatasetRow, ScoreRow } from '../data.js'
 import type { Data, Layout } from '../plotly.js'
 import type { Styles } from '../style.js'
-import type { ColumnDefinition, Options } from '../tabulator.js'
 import { fdp, pivot, pooled, totalsOver } from '../tables.js'
 
-// True positives against FDP at FDR 5% of every method, summed over the datasets chosen in a table next to the
+// True positives against FDP at FDR 5% of every method, summed over the datasets checked in the list beside the
 // figure: the viewer sums the counts of the selected datasets, as the top row of the all-methods table does for all.
 
 const pad = (text: string, width: number, end = false) => end ? text.padEnd(width, ' ') : text.padStart(width, ' ')
@@ -39,6 +39,7 @@ export function tpFdpFigure (
   const which = datasets.length === 1 ? datasets[0] : `${datasets.length} datasets`
   const layout: Partial<Layout> = {
     height: 600,
+    margin: { t: 30, l: 100, r: 20, b: 60 },
     hoverlabel: { font: { family: 'ui-monospace, Menlo, monospace', size: 11 }, align: 'left' },
     xaxis: { title: { text: `FDP at FDR 5%, ${which} (%)` } },
     yaxis: { title: { text: `TP at FDR 5%, ${which}` } },
@@ -47,15 +48,7 @@ export function tpFdpFigure (
   return { traces, layout }
 }
 
-const SELECTOR_OPTIONS: Options = { index: 'dataset', selectableRows: true, layout: 'fitDataTable' }
-const SELECTOR_COLUMNS: ColumnDefinition[] = [
-  { title: '', formatter: 'rowSelection', titleFormatter: 'rowSelection', hozAlign: 'center', headerSort: false, width: 36 },
-  { title: 'dataset', field: 'dataset' },
-  { title: 'changed', field: 'positive' },
-  { title: 'unchanged', field: 'negative' }
-]
-
-/** The datasets table with a checkbox per dataset, and the figure for the checked ones. */
+/** The datasets list with a checkbox per dataset on the left, the figure for the checked ones beside it. */
 export class TpFdpSelection extends LitElement {
   static properties = {
     benchmark: { attribute: false },
@@ -67,7 +60,7 @@ export class TpFdpSelection extends LitElement {
   styles?: Styles
   selected: string[] = []
   private rows: ScoreRow[] = []
-  private datasetRows: object[] = []
+  private datasets: DatasetRow[] = []
 
   createRenderRoot (): this { return this }
 
@@ -75,34 +68,31 @@ export class TpFdpSelection extends LitElement {
     if (!changed.has('benchmark') || !this.benchmark) return
     this.rows = pooled(this.benchmark.scores)
     const scored = new Set(this.rows.map(row => row.dataset))
-    // the table keeps the same rows while the selection changes, so it is not built again
-    this.datasetRows = this.benchmark.datasets.filter(row => scored.has(row.dataset))
-      .map(({ dataset, positive, negative }) => ({ dataset, positive, negative }))
-    this.selected = this.datasetRows.map(row => (row as { dataset: string }).dataset)
+    this.datasets = this.benchmark.datasets.filter(row => scored.has(row.dataset))
+    this.selected = this.datasets.map(row => row.dataset)
   }
 
   render (): TemplateResult | typeof nothing {
     if (!this.styles) return nothing
-    // the selection in the order of the table
-    const order = this.datasetRows.map(row => (row as { dataset: string }).dataset)
-    const datasets = order.filter(dataset => this.selected.includes(dataset))
-    const figure = datasets.length ? tpFdpFigure(this.rows, this.styles, datasets) : null
+    const figure = this.selected.length ? tpFdpFigure(this.rows, this.styles, this.selected) : null
     return html`
-      <div class="selection-figure">
-        <bench-table class="small selector" .columns=${SELECTOR_COLUMNS} .rows=${this.datasetRows}
-          .options=${SELECTOR_OPTIONS} .selected=${this.selected}
-          @selection-change=${(event: CustomEvent<string[]>) => { this.selected = event.detail }}></bench-table>
-        ${figure
-          ? html`<bench-plot .traces=${figure.traces} .layout=${figure.layout}></bench-plot>`
-          : html`<p class="caption">Check at least one dataset.</p>`}
-      </div>
-      <p class="caption">
-        True positives against the false discovery proportion at an FDR of 5%, all contrasts of a dataset pooled, over
-        the datasets checked in the table: TP and FP of each method summed over the checked datasets it ran on, and the
-        FDP of those sums, FP / (TP + FP). Each point is one method; hover it for its TP and FDP on each checked dataset,
-        FDP above 5% in bold. A method that ran on fewer of the checked datasets is summed over fewer and says so in its
-        label. Right of the dashed line the method reports more false discoveries than its FDR of 5% allows.
-      </p>`
+      <div class="with-datasets">
+        <dataset-list mode="multi" .datasets=${this.datasets} .selected=${this.selected}
+          @datasets-change=${(event: CustomEvent<string[]>) => { this.selected = event.detail }}></dataset-list>
+        <div>
+          ${figure
+            ? html`<bench-plot .traces=${figure.traces} .layout=${figure.layout}></bench-plot>`
+            : html`<p class="caption">Check at least one dataset.</p>`}
+          <p class="caption">
+            True positives against the false discovery proportion at an FDR of 5%, all contrasts of a dataset pooled,
+            over the datasets checked on the left: TP and FP of each method summed over the checked datasets it ran on,
+            and the FDP of those sums, FP / (TP + FP). Each point is one method; hover it for its TP and FDP on each
+            checked dataset, FDP above 5% in bold. A method that ran on fewer of the checked datasets is summed over
+            fewer and says so in its label. Right of the dashed line the method reports more false discoveries than its
+            FDR of 5% allows.
+          </p>
+        </div>
+      </div>`
   }
 }
 

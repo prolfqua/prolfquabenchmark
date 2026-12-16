@@ -7,6 +7,7 @@ import type { Styles } from '../style.js'
 import type { ColumnDefinition } from '../tabulator.js'
 import { RANKING_SCORES, fdp, field, pivot, pooled, totalsOver } from '../tables.js'
 import { decimalColumn, htmlColumn, integerColumn, tabs } from './common.js'
+import '../dataset-list.js'
 import './tp-fdp.js'
 
 const FRONT = '#e34948'
@@ -157,6 +158,10 @@ type AddedRow = Benchmark['addedPairs'][number]
 /** The pairs each larger front set adds, then the calls at FDR 5% of every method on them. */
 function addedView (benchmark: Benchmark, dataset: DatasetRow): TemplateResult {
   const rows = benchmark.addedPairs.filter(row => row.dataset === dataset.dataset)
+  if (rows.length === 0) {
+    return html`<p>No added pairs on ${dataset.dataset}: its Pareto front (view Pareto front, ranking by scaled.p_value)
+      has one method, so there is no larger front set.</p>`
+  }
   const keyOf = (row: AddedRow) => `${row.from_method} → ${row.to_method}`
   // one row per step, in the order of the larger set; its counts of added pairs are the same for every method
   const steps = [...new Map(rows.map(row => [keyOf(row), row])).values()].sort((a, b) => a.to_contrasts - b.to_contrasts)
@@ -283,26 +288,30 @@ function calibrationView (benchmark: Benchmark, styles: Styles, dataset: Dataset
     caption=${`Calibration of the FDR each method reports on ${dataset.dataset}, ${pooledText}. x: nominal FDR threshold; y: fraction of ${dataset.negative} proteins (unchanged) among the proteins called significant at that threshold, the false discovery proportion. A calibrated FDR lies on the grey diagonal; curves above it are anti-conservative, with more false discoveries than the FDR promises.`}></bench-plot>`
 }
 
+const VIEWS = [
+  [ALL, 'All methods at FDR 5%'],
+  ['data', 'Data'],
+  ['scores', 'Scores'],
+  ['pareto', 'Pareto front'],
+  ['added', 'Added pairs'],
+  ['roc', 'ROC'],
+  ['calibration', 'Calibration']
+] as const
+
+/**
+ * The views on top; the datasets on the left: checkboxes for the all-methods view, one dataset for the others.
+ * Route: [view, dataset].
+ */
 export function resultsPage (
   benchmark: Benchmark, styles: Styles, parts: string[], go: (parts: string[]) => void
 ): TemplateResult {
-  const dataset = benchmark.datasets.find(row => row.dataset === parts[0])
-  const datasetTabs = [[ALL, 'All methods at FDR 5%'], ...benchmark.datasets.map(row => [row.dataset, row.dataset] as const)] as const
-  const picker = tabs(datasetTabs, dataset?.dataset ?? ALL, key => go(key === ALL ? [] : [key, parts[1] ?? 'data']))
-  if (!dataset) return html`${picker}${allMethodsView(benchmark, styles)}`
+  const view = VIEWS.find(([key]) => key === parts[0])?.[0] ?? ALL
+  const dataset = benchmark.datasets.find(row => row.dataset === parts[1]) ?? benchmark.datasets[0]
+  const viewTabs = tabs(VIEWS, view, key => go(key === ALL ? [ALL, dataset.dataset] : [key, dataset.dataset]))
+  if (view === ALL) return html`${viewTabs}${allMethodsView(benchmark, styles)}`
   const contrasts = new Set(benchmark.scores.filter(row => row.dataset === dataset.dataset && row.contrast !== 'all')
     .map(row => row.contrast)).size
   const pooledText = contrasts === 1 ? 'one contrast' : `all ${contrasts} contrasts pooled`
-  const hasAdded = benchmark.addedPairs.some(row => row.dataset === dataset.dataset)
-  const views = [
-    ['data', 'Data'],
-    ['scores', 'Scores'],
-    ['pareto', 'Pareto front'],
-    ...(hasAdded ? [['added', 'Added pairs'] as const] : []),
-    ['roc', 'ROC'],
-    ['calibration', 'Calibration']
-  ] as const
-  const view = views.find(([key]) => key === parts[1])?.[0] ?? 'data'
   const body = {
     data: () => dataView(benchmark, dataset),
     scores: () => scoresView(benchmark, dataset, pooledText),
@@ -311,5 +320,10 @@ export function resultsPage (
     roc: () => rocView(benchmark, styles, dataset, pooledText),
     calibration: () => calibrationView(benchmark, styles, dataset, pooledText)
   }[view]()
-  return html`${picker}<h2>${dataset.dataset}</h2>${tabs(views, view, key => go([dataset.dataset, key]))}${body}`
+  return html`${viewTabs}
+    <div class="with-datasets">
+      <dataset-list mode="single" .datasets=${benchmark.datasets} .selected=${[dataset.dataset]}
+        @datasets-change=${(event: CustomEvent<string[]>) => go([view, event.detail[0]])}></dataset-list>
+      <div class="dataset-view"><h2>${dataset.dataset}</h2>${body}</div>
+    </div>`
 }
