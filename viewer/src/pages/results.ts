@@ -91,8 +91,28 @@ function scoresView (benchmark: Benchmark, dataset: DatasetRow, pooledText: stri
     caption=${`Ranking scores on ${dataset.dataset}, ${pooledText}, sorted by pAUC_10 of scaled.p_value. AUC is the area under the ROC curve and pAUC_10 the partial area up to a false positive rate of 0.1, both on a 0 to 100 scale, for ranking by fold change, scaled p-value and t statistic. Contrasts computed: protein and contrast pairs with a p-value.`}></bench-table>`
 }
 
-/** pAUC_5 against contrasts computed with the Pareto front, what each front step adds, then the same contrasts. */
-function paretoView (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, pooledText: string): TemplateResult {
+const PARETO_TABS = [
+  ['front', 'Pareto front'],
+  ['added', 'Added pairs'],
+  ['same', 'Same contrasts']
+] as const
+
+/** Three sub-tabs: the Pareto front, what each front step adds, the methods on the same contrasts. */
+function paretoView (
+  benchmark: Benchmark, styles: Styles, dataset: DatasetRow, pooledText: string, part: string | undefined,
+  select: (key: string) => void
+): TemplateResult {
+  const active = PARETO_TABS.find(([key]) => key === part)?.[0] ?? 'front'
+  const body = {
+    front: () => frontPlot(benchmark, styles, dataset, pooledText),
+    added: () => addedView(benchmark, dataset),
+    same: () => samePairsPlot(benchmark, styles, dataset, pooledText)
+  }[active]()
+  return html`${tabs(PARETO_TABS, active, select)}${body}`
+}
+
+/** pAUC_5 against contrasts computed, with the Pareto front. */
+function frontPlot (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, pooledText: string): TemplateResult {
   const points = benchmark.pareto.filter(row => row.dataset === dataset.dataset)
   const grid = facetGrid([...RANKING_SCORES], 1, FRONT_HEIGHT)
   axisTitles(grid, 'pAUC_5 (all contrasts pooled)', 'contrasts computed')
@@ -130,11 +150,7 @@ function paretoView (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, 
   })
   return html`
     <bench-plot .traces=${traces} .layout=${grid.layout}
-      caption=${`Ranking accuracy against the number of contrasts computed on ${dataset.dataset}. Each point is one method. x: pAUC_5, the partial area under the ROC curve up to a false positive rate of 0.05 (0 to 100), ${pooledText}; the ROC curve separates ${dataset.positive} proteins (changed) from ${dataset.negative} proteins (unchanged). y: contrasts computed, the protein and contrast pairs with a result. Panels rank proteins by fold change (log_fc), by p-value signed by the fold change (scaled.p_value) and by t statistic. The red staircase is the Pareto front: no other method has both a higher pAUC_5 and more contrasts computed; its methods are labelled where the label covers no other label or point.`}></bench-plot>
-    <h3>Added pairs</h3>
-    ${addedView(benchmark, dataset)}
-    <h3>Same contrasts</h3>
-    ${samePairsPlot(benchmark, styles, dataset, pooledText)}`
+      caption=${`Ranking accuracy against the number of contrasts computed on ${dataset.dataset}. Each point is one method. x: pAUC_5, the partial area under the ROC curve up to a false positive rate of 0.05 (0 to 100), ${pooledText}; the ROC curve separates ${dataset.positive} proteins (changed) from ${dataset.negative} proteins (unchanged). y: contrasts computed, the protein and contrast pairs with a result. Panels rank proteins by fold change (log_fc), by p-value signed by the fold change (scaled.p_value) and by t statistic. The red staircase is the Pareto front: no other method has both a higher pAUC_5 and more contrasts computed; its methods are labelled where the label covers no other label or point.`}></bench-plot>`
 }
 
 /** Per front set, the methods that compute all of its contrasts, scored on these contrasts only: one row per method. */
@@ -269,7 +285,7 @@ function addedView (benchmark: Benchmark, dataset: DatasetRow): TemplateResult {
   const layout: Partial<Layout> = { ...grid.layout, barmode: 'relative', legend: { orientation: 'h', y: 1.02, yanchor: 'bottom' } }
   return html`
     <bench-plot .traces=${summary} .layout=${summaryLayout}
-      caption=${`The protein and contrast pairs of the Pareto-front methods on ${dataset.dataset} (ranking by scaled.p_value, figure above), ordered by contrasts computed. First bar: the contrasts computed by the smallest front set, its scored ${dataset.positive} (changed) and ${dataset.negative} (unchanged) pairs. Then one bar per step to the next larger front set: right of zero the pairs it adds, left of zero the pairs of the smaller set it does not compute (dropped). Not scored (grey): pairs of ${unscoredRule}. The methods fit these proteins, but their pairs count neither in contrasts computed nor in any score; so a step adds more pairs than the difference in contrasts computed, which is its scored pairs minus the scored pairs it drops.`}></bench-plot>
+      caption=${`The protein and contrast pairs of the Pareto-front methods on ${dataset.dataset} (ranking by scaled.p_value, tab Pareto front), ordered by contrasts computed. First bar: the contrasts computed by the smallest front set, its scored ${dataset.positive} (changed) and ${dataset.negative} (unchanged) pairs. Then one bar per step to the next larger front set: right of zero the pairs it adds, left of zero the pairs of the smaller set it does not compute (dropped). Not scored (grey): pairs of ${unscoredRule}. The methods fit these proteins, but their pairs count neither in contrasts computed nor in any score; so a step adds more pairs than the difference in contrasts computed, which is its scored pairs minus the scored pairs it drops.`}></bench-plot>
     <bench-plot .traces=${traces} .layout=${layout}
       caption=${`What the methods do with the scored pairs each step adds, on ${dataset.dataset}; the not-scored pairs (${unscoredRule}) are left out. One panel per step, rows: the methods that compute every pair of the larger set, ordered by true positives. Right of zero the added ${dataset.positive} pairs, called at an FDR of 5% (TP) or not (FN); left of zero the added ${dataset.negative} pairs, called (FP) or not (TN). FDR as each method reports it.`}></bench-plot>`
 }
@@ -337,8 +353,8 @@ function workspace (sidebar: TemplateResult, viewTabs: TemplateResult, body: Tem
 
 /**
  * The datasets on the left: checkboxes for the all-methods view, one dataset for the others; the views on top.
- * Route: [view, dataset], for the all-methods view [all] (every dataset checked) or [all, checked datasets joined by
- * commas].
+ * Route: [view, dataset], for the Pareto view [pareto, dataset, sub-tab], for the all-methods view [all] (every dataset
+ * checked) or [all, checked datasets joined by commas].
  */
 export function resultsPage (
   benchmark: Benchmark, styles: Styles, parts: string[], go: (parts: string[]) => void
@@ -365,13 +381,13 @@ export function resultsPage (
   const body = {
     data: () => dataView(benchmark, dataset),
     scores: () => scoresView(benchmark, dataset, pooledText),
-    pareto: () => paretoView(benchmark, styles, dataset, pooledText),
+    pareto: () => paretoView(benchmark, styles, dataset, pooledText, parts[2], key => go([view, dataset.dataset, key])),
     roc: () => rocView(benchmark, styles, dataset, pooledText),
     calibration: () => calibrationView(benchmark, styles, dataset, pooledText)
   }[view]()
   return workspace(
     html`<dataset-list mode="single" .datasets=${benchmark.datasets} .selected=${[dataset.dataset]}
-      @datasets-change=${(event: CustomEvent<string[]>) => go([view, event.detail[0]])}></dataset-list>`,
+      @datasets-change=${(event: CustomEvent<string[]>) => go([view, event.detail[0], ...parts.slice(2)])}></dataset-list>`,
     tabs(VIEWS, view, key => go(key === ALL ? [ALL] : [key, dataset.dataset])),
     html`<h2>${dataset.dataset}</h2>${body}`
   )
