@@ -1,15 +1,16 @@
-import { LitElement, html, nothing } from 'lit'
-import type { PropertyValues, TemplateResult } from 'lit'
-import { Plotly } from './plotly.js'
-import type { Config, Data, Layout } from './plotly.js'
-import { TabulatorFull } from './tabulator.js'
-import type { ColumnDefinition, Options, Tabulator } from './tabulator.js'
+import { LitElement, html, nothing } from './shared/lit.js'
+import type { PropertyValues, TemplateResult } from './shared/lit.js'
+import { Plotly } from './shared/plotly.js'
+import type { Config, Data, Layout } from './shared/plotly.js'
+import { TabulatorFull } from './shared/tabulator.js'
+import type { ColumnDefinition, Options, Tabulator } from './shared/tabulator.js'
 
-const PLOT_CONFIG: Partial<Config> = { responsive: true, displaylogo: false }
+// APB Studio's chart defaults: no mode bar, transparent background, the page's font.
+const PLOT_CONFIG: Partial<Config> = { displayModeBar: false, responsive: true }
 const PLOT_LAYOUT: Partial<Layout> = {
-  font: { family: 'system-ui, sans-serif', size: 12 },
-  paper_bgcolor: 'white',
-  plot_bgcolor: 'white',
+  font: { family: 'system-ui, -apple-system, "Segoe UI", sans-serif', size: 11 },
+  paper_bgcolor: 'rgba(0,0,0,0)',
+  plot_bgcolor: 'rgba(0,0,0,0)',
   hovermode: 'closest',
   legend: { font: { size: 11 } }
 }

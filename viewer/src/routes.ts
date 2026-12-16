@@ -1,4 +1,4 @@
-// The page and its view in the URL hash, e.g. #results/Astral_DIANN/pareto, so every view has a link.
+// The page and its view in the URL hash, e.g. #results/pareto/Astral_DIANN, so every view has a link.
 
 export const PAGES = [
   ['overview', 'Overview'],

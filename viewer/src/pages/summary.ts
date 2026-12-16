@@ -1,10 +1,10 @@
-import { html } from 'lit'
-import type { TemplateResult } from 'lit'
+import { html } from '../shared/lit.js'
+import type { TemplateResult } from '../shared/lit.js'
 import type { Benchmark, ScoreRow } from '../data.js'
 import { axisTitles, facetGrid } from '../facets.js'
-import type { Data, Shape } from '../plotly.js'
+import type { Data, Shape } from '../shared/plotly.js'
 import type { Styles } from '../style.js'
-import type { CellComponent, ColumnDefinition } from '../tabulator.js'
+import type { CellComponent, ColumnDefinition } from '../shared/tabulator.js'
 import { fdp, field, median, pivot, pooled, round1, scoredDatasets } from '../tables.js'
 import { decimalColumn, htmlColumn, integerColumn, tabs, wrapName } from './common.js'
 
@@ -95,7 +95,7 @@ function fdrView (
   return html`
     <bench-plot .traces=${traces} .layout=${{ ...grid.layout, shapes }}
       caption=${`True positives against the false discovery proportion at an FDR of ${cutoff}% for ${groupText}, one panel per dataset, all contrasts of a dataset pooled. Each point is one method. Up is more discoveries, left fewer false ones; right of the dashed line the method reports more false discoveries than its FDR of ${cutoff}% allows. Axes differ between panels; click the legend to hide methods.`}></bench-plot>
-    <bench-table class="small" .columns=${[
+    <bench-table .columns=${[
       { title: 'method', field: 'method', frozen: true },
       ...datasets.map(dataset => htmlColumn(wrapName(dataset), field(dataset)))
     ]} .rows=${tableRows}

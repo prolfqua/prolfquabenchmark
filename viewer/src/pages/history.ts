@@ -1,8 +1,8 @@
-import { html } from 'lit'
-import type { TemplateResult } from 'lit'
+import { html } from '../shared/lit.js'
+import type { TemplateResult } from '../shared/lit.js'
 import type { Benchmark, HistoryHit } from '../data.js'
 import { axisTitles, facetGrid } from '../facets.js'
-import type { Data } from '../plotly.js'
+import type { Data } from '../shared/plotly.js'
 import type { Styles } from '../style.js'
 import { decimalColumn, tabs } from './common.js'
 

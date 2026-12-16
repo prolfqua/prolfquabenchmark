@@ -1,4 +1,4 @@
-import type { Annotations, Layout } from './plotly.js'
+import type { Annotations, Layout } from './shared/plotly.js'
 
 // Small multiples in one Plotly figure: a grid of panels, each with its own x and y axis and a title above it.
 

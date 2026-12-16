@@ -1,23 +1,30 @@
-import { html, nothing } from 'lit'
-import type { TemplateResult } from 'lit'
-import type { Benchmark, DatasetRow } from '../data.js'
+import { html } from '../shared/lit.js'
+import type { TemplateResult } from '../shared/lit.js'
+import type { Benchmark, DatasetRow, ScoreRow } from '../data.js'
 import { axisTitles, facetGrid } from '../facets.js'
-import type { Data, Layout } from '../plotly.js'
+import { paddedRange, placeLabels } from '../labels.js'
+import type { Data, Layout, Shape } from '../shared/plotly.js'
 import type { Styles } from '../style.js'
-import type { ColumnDefinition } from '../tabulator.js'
+import type { ColumnDefinition } from '../shared/tabulator.js'
 import { RANKING_SCORES, fdp, field, pivot, pooled, totalsOver } from '../tables.js'
 import { decimalColumn, htmlColumn, integerColumn, tabs } from './common.js'
+import { tpFdpView } from './tp-fdp.js'
 import '../dataset-list.js'
-import './tp-fdp.js'
 
 const FRONT = '#e34948'
 const ALL = 'all'
+/** Height of a Pareto front panel and the plot area's width assumed for placing its labels. */
+const FRONT_HEIGHT = 280
+const LABEL_WIDTH = 560
+/** Height of a method's row in the same-pairs panels. */
+const METHOD_ROW = 15
 
-/** True positives (FDP) at FDR 5% of every method on every dataset; the top row sums over the datasets. */
-function allMethodsView (benchmark: Benchmark, styles: Styles): TemplateResult {
-  const rows = pooled(benchmark.scores)
+/**
+ * The TP-vs-FDP figure over the `checked` datasets, then true positives (FDP) at FDR 5% of every method on each of
+ * `datasets`, the datasets with scores; the table's top row sums over all of them.
+ */
+function allMethodsView (rows: ScoreRow[], styles: Styles, datasets: string[], checked: string[]): TemplateResult {
   const methods = styles.sort(rows.map(row => row.model_name))
-  const datasets = benchmark.datasets.map(row => row.dataset).filter(dataset => rows.some(row => row.dataset === dataset))
   const cell = (tp: number, fp: number) => `${tp} (${(fdp(tp, fp) ?? 0).toFixed(1)}%)`
   const cells = pivot(rows, row => row.dataset, row => row.model_name, row => cell(row.TP_FDR_5, row.FP_FDR_5))
   const totals = totalsOver(rows, methods, datasets)
@@ -35,8 +42,8 @@ function allMethodsView (benchmark: Benchmark, styles: Styles): TemplateResult {
     { title: 'dataset', field: 'dataset', frozen: true, formatter: 'html' },
     ...methods.map(method => htmlColumn(method.replace(/^prolfqua_/, ''), field(method)))
   ]
-  return html`<tp-fdp-selection .benchmark=${benchmark} .styles=${styles}></tp-fdp-selection>
-    <bench-table class="small" .columns=${columns} .rows=${tableRows}
+  return html`${tpFdpView(rows, styles, checked)}
+    <bench-table .columns=${columns} .rows=${tableRows}
     caption=${`True positives at an FDR of 5% and, in parentheses, the false discovery proportion FDP = FP / (TP + FP) of every method on every dataset, all contrasts of a dataset pooled; empty where the dataset does not provide the method's input; prolfqua methods without their prolfqua_ prefix. Top row, all datasets: the true and false positives summed over the datasets the method ran on, with their number where it ran on fewer than ${datasets.length}, and the FDP of those sums. FDR as reported by each method; an FDP above 5% means more false discoveries than the FDR allows.`}></bench-table>`
 }
 
@@ -84,15 +91,26 @@ function scoresView (benchmark: Benchmark, dataset: DatasetRow, pooledText: stri
     caption=${`Ranking scores on ${dataset.dataset}, ${pooledText}, sorted by pAUC_10 of scaled.p_value. AUC is the area under the ROC curve and pAUC_10 the partial area up to a false positive rate of 0.1, both on a 0 to 100 scale, for ranking by fold change, scaled p-value and t statistic. Contrasts computed: protein and contrast pairs with a p-value.`}></bench-table>`
 }
 
-/** pAUC_5 against contrasts computed with the Pareto front, then the methods on the same contrasts. */
+/** pAUC_5 against contrasts computed with the Pareto front, what each front step adds, then the same contrasts. */
 function paretoView (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, pooledText: string): TemplateResult {
   const points = benchmark.pareto.filter(row => row.dataset === dataset.dataset)
-  const grid = facetGrid([...RANKING_SCORES], 1, 280)
+  const grid = facetGrid([...RANKING_SCORES], 1, FRONT_HEIGHT)
   axisTitles(grid, 'pAUC_5 (all contrasts pooled)', 'contrasts computed')
+  const layout = grid.layout as Record<string, Record<string, unknown>>
   const traces: Data[] = []
   grid.facets.forEach((facet, i) => {
     const panel = points.filter(row => row.score === RANKING_SCORES[i])
     const front = panel.filter(row => row.on_front).sort((a, b) => a.pAUC_5 - b.pAUC_5)
+    const xRange = paddedRange(panel.map(row => row.pAUC_5))
+    const yRange = paddedRange(panel.map(row => row.contrasts), 0.15)
+    layout[facet.xaxis] = { ...layout[facet.xaxis], range: xRange }
+    layout[facet.yaxis] = { ...layout[facet.yaxis], range: yRange }
+    // the front methods are labelled, where a label covers no other label or point
+    const positions = placeLabels(
+      front.map(row => ({ x: row.pAUC_5, y: row.contrasts, text: row.method })),
+      { x: xRange, y: yRange, width: LABEL_WIDTH, height: FRONT_HEIGHT },
+      panel.map(row => ({ x: row.pAUC_5, y: row.contrasts }))
+    )
     traces.push({
       type: 'scatter', mode: 'lines', x: front.map(row => row.pAUC_5), y: front.map(row => row.contrasts),
       xaxis: facet.x, yaxis: facet.y, line: { shape: 'vh', color: FRONT, width: 2 },
@@ -101,9 +119,10 @@ function paretoView (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, 
     for (const method of styles.sort(panel.map(row => row.method))) {
       const row = panel.find(r => r.method === method)
       if (!row) continue
+      const position = row.on_front ? positions[front.indexOf(row)] : null
       traces.push({
-        type: 'scatter', mode: row.on_front ? 'text+markers' : 'markers', x: [row.pAUC_5], y: [row.contrasts],
-        text: [method], textposition: 'top right', textfont: { size: 10 }, xaxis: facet.x, yaxis: facet.y,
+        type: 'scatter', mode: position ? 'text+markers' : 'markers', x: [row.pAUC_5], y: [row.contrasts],
+        text: [method], textposition: position ?? undefined, textfont: { size: 10 }, xaxis: facet.x, yaxis: facet.y,
         name: method, legendgroup: method, showlegend: i === 0, marker: styles.marker(method, 10),
         hovertemplate: `${method}<br>pAUC_5 %{x:.1f}<br>%{y} contrasts<extra>${row.score}</extra>`
       })
@@ -111,46 +130,57 @@ function paretoView (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, 
   })
   return html`
     <bench-plot .traces=${traces} .layout=${grid.layout}
-      caption=${`Ranking accuracy against the number of contrasts computed on ${dataset.dataset}. Each point is one method. x: pAUC_5, the partial area under the ROC curve up to a false positive rate of 0.05 (0 to 100), ${pooledText}; the ROC curve separates ${dataset.positive} proteins (changed) from ${dataset.negative} proteins (unchanged). y: contrasts computed, the protein and contrast pairs with a result. Panels rank proteins by fold change (log_fc), by p-value signed by the fold change (scaled.p_value) and by t statistic. The red staircase is the Pareto front: no other method has both a higher pAUC_5 and more contrasts computed; its methods are labelled.`}></bench-plot>
+      caption=${`Ranking accuracy against the number of contrasts computed on ${dataset.dataset}. Each point is one method. x: pAUC_5, the partial area under the ROC curve up to a false positive rate of 0.05 (0 to 100), ${pooledText}; the ROC curve separates ${dataset.positive} proteins (changed) from ${dataset.negative} proteins (unchanged). y: contrasts computed, the protein and contrast pairs with a result. Panels rank proteins by fold change (log_fc), by p-value signed by the fold change (scaled.p_value) and by t statistic. The red staircase is the Pareto front: no other method has both a higher pAUC_5 and more contrasts computed; its methods are labelled where the label covers no other label or point.`}></bench-plot>
+    <h3>Added pairs</h3>
+    ${addedView(benchmark, dataset)}
+    <h3>Same contrasts</h3>
     ${samePairsPlot(benchmark, styles, dataset, pooledText)}`
 }
 
-function samePairsPlot (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, pooledText: string): TemplateResult | typeof nothing {
+/** Per front set, the methods that compute all of its contrasts, scored on these contrasts only: one row per method. */
+function samePairsPlot (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, pooledText: string): TemplateResult {
   const rows = benchmark.samePairs.filter(row => row.dataset === dataset.dataset && row.score === 'scaled.p_value')
-  if (rows.length === 0) return nothing
+  if (rows.length === 0) return html`<p class="caption">No same-contrast scores on ${dataset.dataset}.</p>`
   const panels = [...new Map(rows.map(row => [`${row.front_method}: ${row.contrasts} contrasts`, row]))]
     .sort(([, a], [, b]) => b.contrasts - a.contrasts)
-  const grid = facetGrid(panels.map(([title]) => title), 1, 90, { x: 0.04, y: 50 })
+  const members = panels.map(([, front]) => rows
+    .filter(row => row.front_method === front.front_method && row.contrasts === front.contrasts)
+    .sort((a, b) => a.pAUC_5 - b.pAUC_5))
+  const grid = facetGrid(panels.map(([title]) => title), 1, members.map(panel => METHOD_ROW * panel.length + 10),
+    { x: 0.04, y: 50 })
+  axisTitles(grid, `pAUC_5 on the panel's contrasts (${pooledText})`, '')
   const layout = grid.layout as Record<string, Record<string, unknown>>
+  const shapes: Partial<Shape>[] = []
   const traces: Data[] = []
   grid.facets.forEach((facet, i) => {
     const front = panels[i][1]
-    const panel = rows.filter(row => row.front_method === front.front_method && row.contrasts === front.contrasts)
-      .sort((a, b) => a.pAUC_5 - b.pAUC_5)
-    layout[facet.yaxis] = { ...layout[facet.yaxis], range: [-1.2, 1.2], showticklabels: false, showgrid: false, zeroline: false }
-    traces.push({
-      type: 'scatter', mode: 'lines', x: [panel[0].pAUC_5, panel[panel.length - 1].pAUC_5], y: [0, 0],
-      xaxis: facet.x, yaxis: facet.y, line: { dash: 'dash', color: '#666', width: 1 }, showlegend: false, hoverinfo: 'skip'
-    })
-    panel.forEach((row, rank) => {
+    const panel = members[i]
+    // the best method on top: a category axis draws its first category at the bottom
+    layout[facet.yaxis] = {
+      ...layout[facet.yaxis], type: 'category', categoryorder: 'array', categoryarray: panel.map(row => row.method),
+      tickfont: { size: 11 }
+    }
+    for (const row of panel) {
       traces.push({
-        type: 'scatter', mode: 'text+markers', x: [row.pAUC_5], y: [0], text: [row.method],
-        textposition: rank % 2 ? 'bottom center' : 'top center', textfont: { size: 10 },
-        xaxis: facet.x, yaxis: facet.y, name: row.method, legendgroup: row.method, showlegend: false,
-        marker: styles.marker(row.method, 10),
+        type: 'scatter', mode: 'markers', x: [row.pAUC_5], y: [row.method], xaxis: facet.x, yaxis: facet.y,
+        name: row.method, showlegend: false, marker: styles.marker(row.method, 9),
         hovertemplate: `${row.method}<br>pAUC_5 %{x:.1f}<extra>${front.front_method}</extra>`
       })
-    })
+    }
     const own = panel.find(row => row.method === front.front_method)
     if (own) {
+      shapes.push({
+        type: 'line', xref: facet.x as 'x', yref: `${facet.y} domain` as 'y', x0: own.pAUC_5, x1: own.pAUC_5, y0: 0, y1: 1,
+        line: { color: FRONT, dash: 'dot', width: 1 }
+      })
       traces.push({
-        type: 'scatter', mode: 'markers', x: [own.pAUC_5], y: [0], xaxis: facet.x, yaxis: facet.y, showlegend: false,
-        marker: { symbol: 'circle-open', size: 20, color: FRONT, line: { width: 2, color: FRONT } }, hoverinfo: 'skip'
+        type: 'scatter', mode: 'markers', x: [own.pAUC_5], y: [own.method], xaxis: facet.x, yaxis: facet.y, showlegend: false,
+        marker: { symbol: 'circle-open', size: 17, color: FRONT, line: { width: 2, color: FRONT } }, hoverinfo: 'skip'
       })
     }
   })
-  return html`<bench-plot .traces=${traces} .layout=${{ ...grid.layout, showlegend: false }}
-    caption=${`Ranking accuracy on the same contrasts on ${dataset.dataset}, ranking by scaled p-value. Each panel is one set of contrasts: those computed by a method on the Pareto front (red circle), with their number in the panel title. On the dashed line are the methods that compute all these contrasts, the same or more, scored on these contrasts only (pAUC_5, ${pooledText}); each panel has its own x axis. A method to the right of the red circle ranks these contrasts better: the front method's position then comes from computing fewer, easier contrasts rather than from ranking them better.`}></bench-plot>`
+  return html`<bench-plot .traces=${traces} .layout=${{ ...grid.layout, shapes, showlegend: false }}
+    caption=${`Ranking accuracy on the same contrasts on ${dataset.dataset}, ranking by scaled p-value. Each panel is one set of contrasts: those computed by a method on the Pareto front (red circle and dotted line), with their number in the panel title. Rows: the methods that compute all these contrasts, the same or more, scored on these contrasts only (pAUC_5, ${pooledText}), the best on top; each panel has its own x axis. A method right of the dotted line ranks these contrasts better: the front method's position then comes from computing fewer, easier contrasts rather than from ranking them better.`}></bench-plot>`
 }
 
 type AddedRow = Benchmark['addedPairs'][number]
@@ -159,7 +189,7 @@ type AddedRow = Benchmark['addedPairs'][number]
 function addedView (benchmark: Benchmark, dataset: DatasetRow): TemplateResult {
   const rows = benchmark.addedPairs.filter(row => row.dataset === dataset.dataset)
   if (rows.length === 0) {
-    return html`<p>No added pairs on ${dataset.dataset}: its Pareto front (view Pareto front, ranking by scaled.p_value)
+    return html`<p class="caption">No added pairs on ${dataset.dataset}: its Pareto front (ranking by scaled.p_value)
       has one method, so there is no larger front set.</p>`
   }
   const keyOf = (row: AddedRow) => `${row.from_method} → ${row.to_method}`
@@ -212,11 +242,11 @@ function addedView (benchmark: Benchmark, dataset: DatasetRow): TemplateResult {
     legend: { orientation: 'h', y: 1.02, yanchor: 'bottom', x: 0 }
   }
 
-  const titles = steps.map(step => `${stepName(step)}: +${step.added} pairs, of them ${positives(step) + negatives(step)} ` +
-    `scored (${positives(step)} ${dataset.positive}, ${negatives(step)} ${dataset.negative}) and ${notScored(step)} not scored` +
+  const titles = steps.map(step => `${stepName(step)}<br>+${step.added} pairs: ${positives(step) + negatives(step)} ` +
+    `scored (${positives(step)} ${dataset.positive}, ${negatives(step)} ${dataset.negative}), ${notScored(step)} not scored` +
     (step.dropped > 0 ? `; ${step.dropped} dropped` : ''))
   const heights = steps.map(step => 18 * rows.filter(row => keyOf(row) === keyOf(step)).length + 20)
-  const grid = facetGrid(titles, 1, heights, { x: 0.04, y: 60 })
+  const grid = facetGrid(titles, 1, heights, { x: 0.04, y: 70 })
   axisTitles(grid, `pairs added: ${dataset.negative} to the left, ${dataset.positive} to the right`, '')
   const traces: Data[] = []
   // called next to zero, not called outside: TP and FN to the right, FP and TN to the left
@@ -239,7 +269,7 @@ function addedView (benchmark: Benchmark, dataset: DatasetRow): TemplateResult {
   const layout: Partial<Layout> = { ...grid.layout, barmode: 'relative', legend: { orientation: 'h', y: 1.02, yanchor: 'bottom' } }
   return html`
     <bench-plot .traces=${summary} .layout=${summaryLayout}
-      caption=${`The protein and contrast pairs of the Pareto-front methods on ${dataset.dataset} (view Pareto front), ordered by contrasts computed. First bar: the contrasts computed by the smallest front set, its scored ${dataset.positive} (changed) and ${dataset.negative} (unchanged) pairs. Then one bar per step to the next larger front set: right of zero the pairs it adds, left of zero the pairs of the smaller set it does not compute (dropped). Not scored (grey): pairs of ${unscoredRule}. The methods fit these proteins, but their pairs count neither in contrasts computed nor in any score; so a step adds more pairs than the difference in contrasts computed, which is its scored pairs minus the scored pairs it drops.`}></bench-plot>
+      caption=${`The protein and contrast pairs of the Pareto-front methods on ${dataset.dataset} (ranking by scaled.p_value, figure above), ordered by contrasts computed. First bar: the contrasts computed by the smallest front set, its scored ${dataset.positive} (changed) and ${dataset.negative} (unchanged) pairs. Then one bar per step to the next larger front set: right of zero the pairs it adds, left of zero the pairs of the smaller set it does not compute (dropped). Not scored (grey): pairs of ${unscoredRule}. The methods fit these proteins, but their pairs count neither in contrasts computed nor in any score; so a step adds more pairs than the difference in contrasts computed, which is its scored pairs minus the scored pairs it drops.`}></bench-plot>
     <bench-plot .traces=${traces} .layout=${layout}
       caption=${`What the methods do with the scored pairs each step adds, on ${dataset.dataset}; the not-scored pairs (${unscoredRule}) are left out. One panel per step, rows: the methods that compute every pair of the larger set, ordered by true positives. Right of zero the added ${dataset.positive} pairs, called at an FDR of 5% (TP) or not (FN); left of zero the added ${dataset.negative} pairs, called (FP) or not (TN). FDR as each method reports it.`}></bench-plot>`
 }
@@ -292,23 +322,43 @@ const VIEWS = [
   [ALL, 'All methods at FDR 5%'],
   ['data', 'Data'],
   ['scores', 'Scores'],
-  ['pareto', 'Pareto front'],
-  ['added', 'Added pairs'],
+  ['pareto', 'Pareto front and added pairs'],
   ['roc', 'ROC'],
   ['calibration', 'Calibration']
 ] as const
 
+/** APB Studio's workspace: the datasets in the sidebar on the left, the view tabs on top of the view. */
+function workspace (sidebar: TemplateResult, viewTabs: TemplateResult, body: TemplateResult): TemplateResult {
+  return html`<section class="view workspace-panel">
+    <aside class="workspace-sidebar">${sidebar}</aside>
+    <section class="workspace-content">${viewTabs}<div class="insight-panel">${body}</div></section>
+  </section>`
+}
+
 /**
- * The views on top; the datasets on the left: checkboxes for the all-methods view, one dataset for the others.
- * Route: [view, dataset].
+ * The datasets on the left: checkboxes for the all-methods view, one dataset for the others; the views on top.
+ * Route: [view, dataset], for the all-methods view [all] (every dataset checked) or [all, checked datasets joined by
+ * commas].
  */
 export function resultsPage (
   benchmark: Benchmark, styles: Styles, parts: string[], go: (parts: string[]) => void
 ): TemplateResult {
   const view = VIEWS.find(([key]) => key === parts[0])?.[0] ?? ALL
+  if (view === ALL) {
+    const rows = pooled(benchmark.scores)
+    const scored = benchmark.datasets.filter(row => rows.some(score => score.dataset === row.dataset))
+    const names = scored.map(row => row.dataset)
+    const checked = parts[1] === undefined ? names : parts[1].split(',').filter(name => names.includes(name))
+    const first = checked[0] ?? names[0]
+    return workspace(
+      html`<dataset-list mode="multi" .datasets=${scored} .selected=${checked}
+        @datasets-change=${(event: CustomEvent<string[]>) =>
+          go(event.detail.length === names.length ? [ALL] : [ALL, event.detail.join(',')])}></dataset-list>`,
+      tabs(VIEWS, view, key => go(key === ALL ? [ALL] : [key, first])),
+      allMethodsView(rows, styles, names, checked)
+    )
+  }
   const dataset = benchmark.datasets.find(row => row.dataset === parts[1]) ?? benchmark.datasets[0]
-  const viewTabs = tabs(VIEWS, view, key => go(key === ALL ? [ALL, dataset.dataset] : [key, dataset.dataset]))
-  if (view === ALL) return html`${viewTabs}${allMethodsView(benchmark, styles)}`
   const contrasts = new Set(benchmark.scores.filter(row => row.dataset === dataset.dataset && row.contrast !== 'all')
     .map(row => row.contrast)).size
   const pooledText = contrasts === 1 ? 'one contrast' : `all ${contrasts} contrasts pooled`
@@ -316,14 +366,13 @@ export function resultsPage (
     data: () => dataView(benchmark, dataset),
     scores: () => scoresView(benchmark, dataset, pooledText),
     pareto: () => paretoView(benchmark, styles, dataset, pooledText),
-    added: () => addedView(benchmark, dataset),
     roc: () => rocView(benchmark, styles, dataset, pooledText),
     calibration: () => calibrationView(benchmark, styles, dataset, pooledText)
   }[view]()
-  return html`${viewTabs}
-    <div class="with-datasets">
-      <dataset-list mode="single" .datasets=${benchmark.datasets} .selected=${[dataset.dataset]}
-        @datasets-change=${(event: CustomEvent<string[]>) => go([view, event.detail[0]])}></dataset-list>
-      <div class="dataset-view"><h2>${dataset.dataset}</h2>${body}</div>
-    </div>`
+  return workspace(
+    html`<dataset-list mode="single" .datasets=${benchmark.datasets} .selected=${[dataset.dataset]}
+      @datasets-change=${(event: CustomEvent<string[]>) => go([view, event.detail[0]])}></dataset-list>`,
+    tabs(VIEWS, view, key => go(key === ALL ? [ALL] : [key, dataset.dataset])),
+    html`<h2>${dataset.dataset}</h2>${body}`
+  )
 }

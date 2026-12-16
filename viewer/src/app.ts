@@ -1,7 +1,8 @@
 import './app.css'
 import './components.js'
-import { LitElement, html } from 'lit'
-import type { TemplateResult } from 'lit'
+import './shared/attribution.js'
+import { LitElement, html, nothing } from './shared/lit.js'
+import type { TemplateResult } from './shared/lit.js'
 import { loadBenchmark } from './data.js'
 import type { Benchmark } from './data.js'
 import { historyPage } from './pages/history.js'
@@ -71,18 +72,23 @@ export class BenchApp extends LitElement {
   render (): TemplateResult {
     const { benchmark, styles } = this
     return html`
-      <header class="masthead">
-        <h1>prolfqua benchmark</h1>
-        <nav class="pages">${PAGES.map(([key, label]) => html`
-          <a href=${formatRoute({ page: key, parts: [] })} class=${key === this.route.page ? 'active' : ''}>${label}</a>`)}
-        </nav>
-        <span class="status">${benchmark ? `prolfquabenchmark ${benchmark.run.prolfquabenchmark} · tables ${benchmark.run.written}` : ''}</span>
+      <header class="bar">
+        <h1 class="brand">prolfqua benchmark</h1>
+        <span class="status" role="status">${benchmark
+          ? `prolfquabenchmark ${benchmark.run.prolfquabenchmark} · tables ${benchmark.run.written}`
+          : this.error ? '' : 'Reading the benchmark tables…'}</span>
       </header>
-      <main>
-        ${this.error
-          ? html`<p class="error">Could not read the benchmark tables: ${this.error}</p>`
-          : benchmark && styles ? this.page(benchmark, styles) : html`<p>Reading the benchmark tables…</p>`}
-      </main>`
+      <nav class="tabs main-tabs" role="tablist" aria-label="Pages">${PAGES.map(([key, label]) => html`
+        <button type="button" role="tab" aria-selected=${String(key === this.route.page)}
+          @click=${() => this.go(key)}>${label}</button>`)}
+      </nav>
+      ${this.error
+        ? html`<p class="lead error">Could not read the benchmark tables: ${this.error}</p>`
+        : benchmark && styles
+          ? this.route.page === 'results'
+            ? this.page(benchmark, styles)
+            : html`<section class="view page">${this.page(benchmark, styles)}</section>`
+          : nothing}`
   }
 }
 

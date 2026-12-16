@@ -1,11 +1,11 @@
-import { LitElement, html } from 'lit'
-import type { TemplateResult } from 'lit'
+import { LitElement, html, nothing } from './shared/lit.js'
+import type { TemplateResult } from './shared/lit.js'
 import type { DatasetRow } from './data.js'
 
 /**
- * The datasets as a table to choose from, beside a view: `mode` "single" selects the clicked dataset, "multi" toggles
- * a checkbox per dataset (the header checkbox all or none). Every change is sent as a `datasets-change` event with the
- * selected datasets in table order.
+ * The datasets to choose from in the sidebar, as APB Studio's facets: `mode` "single" a radio button per dataset,
+ * "multi" a checkbox per dataset with All and None. Every change is sent as a `datasets-change` event with the selected
+ * datasets in list order.
  */
 export class DatasetList extends LitElement {
   static properties = {
@@ -33,27 +33,27 @@ export class DatasetList extends LitElement {
 
   render (): TemplateResult {
     const multi = this.mode === 'multi'
-    const all = this.datasets.length > 0 && this.selected.length === this.datasets.length
-    const some = this.selected.length > 0 && !all
     return html`
-      <table class="dataset-list ${this.mode}">
-        <thead><tr>
-          ${multi
-            ? html`<th><input type="checkbox" title="all or none" .checked=${all} .indeterminate=${some}
-                @change=${() => this.change(all ? [] : this.datasets.map(row => row.dataset))}></th>`
-            : html``}
-          <th>dataset</th><th>changed</th><th>unchanged</th>
-        </tr></thead>
-        <tbody>${this.datasets.map(row => {
-          const chosen = this.selected.includes(row.dataset)
-          return html`<tr class=${chosen ? 'selected' : ''}
-              @click=${() => multi ? this.toggle(row.dataset) : this.change([row.dataset])}>
-            ${multi ? html`<td><input type="checkbox" .checked=${chosen} @click=${(event: Event) => event.stopPropagation()}
-              @change=${() => this.toggle(row.dataset)}></td>` : html``}
-            <td>${row.dataset}</td><td>${row.positive}</td><td>${row.negative}</td>
-          </tr>`
-        })}</tbody>
-      </table>`
+      <h2>Datasets</h2>
+      <fieldset class="facet">
+        <legend>${multi ? 'Summed over' : 'Shown'}</legend>
+        ${this.datasets.map(row => html`
+          <label class="facet-choice">
+            <input type=${multi ? 'checkbox' : 'radio'} name="dataset" .checked=${this.selected.includes(row.dataset)}
+              @change=${() => multi ? this.toggle(row.dataset) : this.change([row.dataset])}>
+            <span class="facet-value">${row.dataset}
+              <span class="facet-detail">${row.positive} changed, ${row.negative} unchanged</span></span>
+          </label>`)}
+      </fieldset>
+      ${multi
+        ? html`<div class="sidebar-actions">
+            <span class="selection-count">${this.selected.length} of ${this.datasets.length} datasets</span>
+            <span>
+              <button type="button" @click=${() => this.change(this.datasets.map(row => row.dataset))}>All</button>
+              <button type="button" @click=${() => this.change([])}>None</button>
+            </span>
+          </div>`
+        : nothing}`
   }
 }
 

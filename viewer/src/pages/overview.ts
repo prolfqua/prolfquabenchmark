@@ -1,5 +1,5 @@
-import { html } from 'lit'
-import type { TemplateResult } from 'lit'
+import { html } from '../shared/lit.js'
+import type { TemplateResult } from '../shared/lit.js'
 import type { Benchmark } from '../data.js'
 
 export function overviewPage (benchmark: Benchmark): TemplateResult {

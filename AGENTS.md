@@ -34,7 +34,7 @@ make build-web           # viewer: viewer/dist with its tables, the whole site
 
 ## Viewer
 
-- `viewer/` (TypeScript, Vite, Lit, Plotly, Tabulator, hyparquet; the stack of APB Studio's viewers) shows the pages of the `Benchmark_results` and `Score_history` vignettes
+- `viewer/` (TypeScript, Vite, Lit, Plotly, Tabulator, hyparquet; the stack and look of APB Studio's viewers: `src/shared/` and `app.css` follow its `viewer/src`) shows the pages of the `Benchmark_results` and `Score_history` vignettes
 - It reads only the Parquet tables of rule `viewer_tables` (`workflow/scripts/viewer_tables.py`, polars) in `results/viewer/data` (gitignored) and computes no scores; derived results it shows (coverage groups, ranks, Pareto fronts, history hits) are columns of those tables
 - Method colours, shapes and line types come from `method_styles()` (table `method_styles`), so a method looks as in the vignettes
 

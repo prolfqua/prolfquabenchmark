@@ -1,5 +1,5 @@
 import type { MethodStyle } from './data.js'
-import type { Dash } from './plotly.js'
+import type { Dash } from './shared/plotly.js'
 
 // A method looks the same as in the R figures: colour, point shape and line type from prolfquabenchmark's
 // method_styles() (table method_styles), translated from ggplot2 to Plotly.

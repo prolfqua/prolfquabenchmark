@@ -1,12 +1,13 @@
-import { html } from 'lit'
-import type { TemplateResult } from 'lit'
-import type { CellComponent, ColumnDefinition } from '../tabulator.js'
+import { html } from '../shared/lit.js'
+import type { TemplateResult } from '../shared/lit.js'
+import type { CellComponent, ColumnDefinition } from '../shared/tabulator.js'
 import { round1 } from '../tables.js'
 
-/** A row of tab buttons; `select` gets the key of the clicked one. */
+/** A row of sub-tabs, as APB Studio's; `select` gets the key of the clicked one. */
 export function tabs (items: readonly (readonly [string, string])[], active: string, select: (key: string) => void): TemplateResult {
-  return html`<nav class="tabs">${items.map(([key, label]) => html`
-    <button class=${key === active ? 'active' : ''} @click=${() => select(key)}>${label}</button>`)}</nav>`
+  return html`<nav class="tabs subtabs" role="tablist">${items.map(([key, label]) => html`
+    <button type="button" role="tab" aria-selected=${String(key === active)} @click=${() => select(key)}>${label}</button>`)}
+  </nav>`
 }
 
 /** A dataset name that may break at its underscores. */
