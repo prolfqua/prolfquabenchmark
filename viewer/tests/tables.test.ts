@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { plainNumbers } from '../src/data.js'
-import { fdp, field, median, pivot, round1 } from '../src/tables.js'
+import type { ScoreRow } from '../src/data.js'
+import { fdp, field, median, pivot, round1, totalsOver } from '../src/tables.js'
 import { formatRoute, parseRoute } from '../src/routes.js'
 
 test('FDP is FP over all calls, null without calls', () => {
@@ -34,4 +35,14 @@ test('routes round-trip through the hash; an unknown page is the overview', () =
   assert.equal(formatRoute({ page: 'summary', parts: ['1', 'fdr5'] }), '#summary/1/fdr5')
   assert.deepEqual(parseRoute('#nonsense'), { page: 'overview', parts: [] })
   assert.deepEqual(parseRoute(''), { page: 'overview', parts: [] })
+})
+
+test('totals over the chosen datasets: TP and FP summed where the method ran; methods that ran on none left out', () => {
+  const row = (model_name: string, dataset: string, TP_FDR_5: number, FP_FDR_5: number) =>
+    ({ model_name, dataset, TP_FDR_5, FP_FDR_5 }) as unknown as ScoreRow
+  const rows = [row('lm', 'A', 10, 1), row('lm', 'B', 20, 3), row('proDA', 'B', 5, 0), row('limma', 'C', 7, 7)]
+  assert.deepEqual(totalsOver(rows, ['lm', 'proDA', 'limma'], ['A', 'B']), [
+    { method: 'lm', tp: 30, fp: 4, ran: 2 },
+    { method: 'proDA', tp: 5, fp: 0, ran: 1 }
+  ])
 })

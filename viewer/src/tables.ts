@@ -52,3 +52,22 @@ export function scoredDatasets (datasets: { dataset: string }[], scores: ScoreRo
   const scored = new Set(scores.map(row => row.dataset))
   return datasets.map(row => row.dataset).filter(dataset => scored.has(dataset))
 }
+
+export interface MethodTotal { method: string; tp: number; fp: number; ran: number }
+
+/**
+ * TP and FP at FDR 5% of each method in `methods`, summed over the `datasets` it ran on; methods that ran on none are
+ * left out.
+ */
+export function totalsOver (rows: ScoreRow[], methods: string[], datasets: string[]): MethodTotal[] {
+  const chosen = new Set(datasets)
+  return methods.map(method => {
+    const ran = rows.filter(row => row.model_name === method && chosen.has(row.dataset))
+    return {
+      method,
+      tp: ran.reduce((sum, row) => sum + row.TP_FDR_5, 0),
+      fp: ran.reduce((sum, row) => sum + row.FP_FDR_5, 0),
+      ran: ran.length
+    }
+  }).filter(total => total.ran > 0)
+}

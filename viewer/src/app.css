@@ -56,3 +56,7 @@ table.key-value td { padding: 0.2rem 0; }
 
 /* wide tables scroll inside their box instead of widening the page */
 bench-table .tabulator { max-width: 100%; }
+
+/* a table to choose datasets beside the figure computed for them */
+.selection-figure { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1rem; align-items: start; }
+.selection-figure bench-table, .selection-figure bench-plot { margin: 0; }
