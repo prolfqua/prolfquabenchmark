@@ -18,6 +18,7 @@ make sync-web            # viewer: npm ci in viewer/
 make test-web            # viewer: tsc and tests
 make serve-web           # viewer: dev server on results/viewer/data
 make build-web           # viewer: viewer/dist with its tables, the whole site
+make deploy-web          # viewer: build, then replace the gh-pages branch (GitHub Pages) with one commit of viewer/dist
 make lint                # lintr on workflow/
 make format              # Air on workflow/
 ```

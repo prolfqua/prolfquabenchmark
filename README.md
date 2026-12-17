@@ -4,7 +4,7 @@
 
 Benchmark of differential expression methods for label-free proteomics (the **prolfqua** models, **proDA** and **msqrob2**) on spike-in datasets: IonStar (E. coli in human), CPTAC (UPS1 in yeast) and the ProteoBench modules (human, yeast, E. coli), with the scores of every later prolfqua change that affects models.
 
-A Snakemake pipeline fits every method to every dataset; a TypeScript viewer computes the scores from the methods' contrasts and shows them.
+A Snakemake pipeline fits every method to every dataset; a TypeScript viewer computes the scores from the methods' contrasts and shows them: <https://prolfqua.github.io/prolfquabenchmark/>.
 
 ## Pipeline
 
@@ -30,6 +30,7 @@ make sync-web           # install the viewer's npm packages
 make test-web           # type-check and test
 make serve-web          # serve it on results/viewer/data
 make build-web          # viewer/dist: the whole site, with its tables
+make deploy-web         # build, then publish viewer/dist on GitHub Pages (branch gh-pages)
 ```
 
 The source of the prolfqua article (`paper.Rmd`) and its supplement moved to [prolfquarticle2023](https://github.com/prolfqua/prolfquarticle2023).
