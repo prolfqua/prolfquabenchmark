@@ -201,16 +201,14 @@ function samePairsPlot (benchmark: Benchmark, styles: Styles, dataset: DatasetVi
 
 type AddedRow = Benchmark['addedPairs'][number]
 
-/** The pairs each larger front set adds, then the calls at FDR 5% of every method on them. */
+/** The pairs of the smallest front set and those each larger set adds, then the calls at FDR 5% of every method on them. */
 function addedView (benchmark: Benchmark, dataset: DatasetView): TemplateResult {
   const rows = benchmark.addedPairs.filter(row => row.dataset === dataset.dataset)
-  if (rows.length === 0) {
-    return html`<p class="caption">No added pairs on ${dataset.dataset}: its Pareto front (ranking by scaled.p_value)
-      has one method, so there is no larger front set.</p>`
-  }
   const keyOf = (row: AddedRow) => `${row.from_method} → ${row.to_method}`
-  // one row per step, in the order of the larger set; its counts of added pairs are the same for every method
+  // one row per step, in the order of the larger set; its counts of added pairs are the same for every method; the
+  // first step, from the empty set, adds the pairs of the smallest front set
   const steps = [...new Map(rows.map(row => [keyOf(row), row])).values()].sort((a, b) => a.to_contrasts - b.to_contrasts)
+  const [first, ...later] = steps
   const stepName = (step: AddedRow) =>
     `${step.from_method} (${step.from_contrasts}) → ${step.to_method} (${step.to_contrasts})`
   const positives = (step: AddedRow) => step.TP + step.FN
@@ -222,15 +220,15 @@ function addedView (benchmark: Benchmark, dataset: DatasetView): TemplateResult 
     `${dataset.positive} nor ${dataset.negative} (another species, several or none)`
 
   // first bar: the scored pairs of the smallest front set, its contrasts computed; then one bar per step
-  const start = steps.length
-    ? benchmark.scores.find(row => row.dataset === dataset.dataset && row.model_name === steps[0].from_method &&
-      row.contrast === 'all' && row.score === 'scaled.p_value')
-    : undefined
   const bars = [
-    ...(start
-      ? [{ label: `${start.model_name} (${start.n_total})`, changed: start.n_TP, unchanged: start.n_TN, unscored: 0, dropped: 0 }]
-      : []),
-    ...steps.map(step => ({
+    {
+      label: `${first.to_method} (${first.to_contrasts})`,
+      changed: positives(first),
+      unchanged: negatives(first),
+      unscored: 0,
+      dropped: 0
+    },
+    ...later.map(step => ({
       label: `→ ${step.to_method} (${step.to_contrasts})`,
       changed: positives(step),
       unchanged: negatives(step),
@@ -261,12 +259,14 @@ function addedView (benchmark: Benchmark, dataset: DatasetView): TemplateResult 
     legend: { orientation: 'h', y: 1.02, yanchor: 'bottom', x: 0 }
   }
 
-  const titles = steps.map(step => `${stepName(step)}<br>+${step.added} pairs: ${positives(step) + negatives(step)} ` +
+  const titles = steps.map(step => (step === first
+    ? `${step.to_method} (${step.to_contrasts}), the smallest front set<br>${step.added} pairs: `
+    : `${stepName(step)}<br>+${step.added} pairs: `) + `${positives(step) + negatives(step)} ` +
     `scored (${positives(step)} ${dataset.positive}, ${negatives(step)} ${dataset.negative}), ${notScored(step)} not scored` +
     (step.dropped > 0 ? `; ${step.dropped} dropped` : ''))
   const heights = steps.map(step => 18 * rows.filter(row => keyOf(row) === keyOf(step)).length + 20)
   const grid = facetGrid(titles, 1, heights, { x: 0.04, y: 70 })
-  axisTitles(grid, `pairs added: ${dataset.negative} to the left, ${dataset.positive} to the right`, '')
+  axisTitles(grid, `pairs: ${dataset.negative} to the left, ${dataset.positive} to the right`, '')
   const traces: Data[] = []
   // called next to zero, not called outside: TP and FN to the right, FP and TN to the left
   const calls = [
@@ -290,7 +290,7 @@ function addedView (benchmark: Benchmark, dataset: DatasetView): TemplateResult 
     <bench-plot .traces=${summary} .layout=${summaryLayout}
       caption=${`The protein and contrast pairs of the Pareto-front methods on ${dataset.dataset} (ranking by scaled.p_value, tab Pareto front), ordered by contrasts computed. First bar: the contrasts computed by the smallest front set, its scored ${dataset.positive} (changed) and ${dataset.negative} (unchanged) pairs. Then one bar per step to the next larger front set: right of zero the pairs it adds, left of zero the pairs of the smaller set it does not compute (dropped). Not scored (grey): pairs of ${unscoredRule}. The methods fit these proteins, but their pairs count neither in contrasts computed nor in any score; so a step adds more pairs than the difference in contrasts computed, which is its scored pairs minus the scored pairs it drops.`}></bench-plot>
     <bench-plot .traces=${traces} .layout=${layout}
-      caption=${`What the methods do with the scored pairs each step adds, on ${dataset.dataset}; the not-scored pairs (${unscoredRule}) are left out. One panel per step, rows: the methods that compute every pair of the larger set, ordered by true positives. Right of zero the added ${dataset.positive} pairs, called at an FDR of 5% (TP) or not (FN); left of zero the added ${dataset.negative} pairs, called (FP) or not (TN). FDR as each method reports it.`}></bench-plot>`
+      caption=${`What the methods do with the scored pairs of the smallest front set (first panel) and with those each step adds (one panel per step), on ${dataset.dataset}; the not-scored pairs (${unscoredRule}) are left out. Rows: the methods that compute every pair of the panel's set, ordered by true positives. Right of zero the ${dataset.positive} pairs, called at an FDR of 5% (TP) or not (FN); left of zero the ${dataset.negative} pairs, called (FP) or not (TN). FDR as each method reports it.`}></bench-plot>`
 }
 
 function rocView (benchmark: Benchmark, styles: Styles, dataset: DatasetView, pooledText: string): TemplateResult {

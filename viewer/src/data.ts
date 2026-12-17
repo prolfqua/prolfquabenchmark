@@ -78,9 +78,10 @@ export interface SamePairsRow {
   pAUC_5: number
   pAUC_10: number
 }
+/** from_method null: the first step, from the empty set to the smallest front set */
 export interface AddedPairsRow {
   dataset: string
-  from_method: string
+  from_method: string | null
   from_contrasts: number
   to_method: string
   to_contrasts: number

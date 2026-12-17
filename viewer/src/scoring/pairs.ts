@@ -76,9 +76,10 @@ export function samePairs (data: DatasetData, scores: ScoreRow[], masks: Map<Met
 }
 
 /**
- * Ranking by scaled p-value, the front methods ordered by the contrasts they compute give a chain of pair sets; per
- * step, every method that computes all pairs of the larger set is scored on the pairs this set adds: true and false
- * positives and negatives at an FDR of `fdr`, as the method reports it.
+ * Ranking by scaled p-value, the front methods ordered by the contrasts they compute give a chain of pair sets, starting
+ * from the empty set, so the first step adds the pairs of the smallest front set (`from_method` null); per step, every
+ * method that computes all pairs of the larger set is scored on the pairs this set adds: true and false positives and
+ * negatives at an FDR of `fdr`, as the method reports it.
  */
 export function addedPairs (
   data: DatasetData,
@@ -88,13 +89,14 @@ export function addedPairs (
 ): AddedPairsRow[] {
   const chain = front(points(data, scores, 'scaled.p_value')).sort((a, b) => a.contrasts - b.contrasts)
   const rows: AddedPairsRow[] = []
-  for (let i = 0; i + 1 < chain.length; i++) {
-    const from = chain[i].method.pairs['scaled.p_value']
-    const to = chain[i + 1].method.pairs['scaled.p_value']
+  chain.forEach((step, i) => {
+    const previous = i > 0 ? chain[i - 1] : null
+    const to = step.method.pairs['scaled.p_value']
+    const from = previous ? previous.method.pairs['scaled.p_value'] : new Uint8Array(to.length)
     const added = to.map((flag, pair) => flag && !from[pair] ? 1 : 0)
     const nAdded = added.reduce((sum, flag) => sum + flag, 0)
     const dropped = from.reduce((sum, flag, pair) => sum + (flag && !to[pair] ? 1 : 0), 0)
-    for (const method of data.methods.filter(m => covers(data, 'scaled.p_value', m, chain[i + 1].method))) {
+    for (const method of data.methods.filter(m => covers(data, 'scaled.p_value', m, step.method))) {
       const counts = { TP: 0, FN: 0, FP: 0, TN: 0 }
       const mask = masks.get(method)!
       method.pair.forEach((pair, row) => {
@@ -105,16 +107,16 @@ export function addedPairs (
       })
       rows.push({
         dataset: data.truth.dataset,
-        from_method: chain[i].method.method,
-        from_contrasts: chain[i].contrasts,
-        to_method: chain[i + 1].method.method,
-        to_contrasts: chain[i + 1].contrasts,
+        from_method: previous ? previous.method.method : null,
+        from_contrasts: previous ? previous.contrasts : 0,
+        to_method: step.method.method,
+        to_contrasts: step.contrasts,
         added: nAdded,
         dropped,
         method: method.method,
         ...counts
       })
     }
-  }
+  })
   return rows
 }

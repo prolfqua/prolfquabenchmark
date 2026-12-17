@@ -73,8 +73,20 @@ for (const peptides of [1, 2]) {
         row => `${row.method} ${row.curve} ${row.score} ${row.x}`, 'curves')
       assertRows(scored.samePairs, await readTable<SamePairsRow>(`${expected}same_pairs.parquet`),
         row => `${row.score} ${row.front_method} ${row.method}`, 'same pairs')
-      assertRows(scored.addedPairs, await readTable<AddedPairsRow>(`${expected}added_pairs.parquet`),
+      // R's added pairs have no first step (from the empty set to the smallest front set)
+      assertRows(scored.addedPairs.filter(row => row.from_method !== null),
+        await readTable<AddedPairsRow>(`${expected}added_pairs.parquet`),
         row => `${row.from_method} ${row.to_method} ${row.method}`, 'added pairs')
+      // the first step's pairs are those the smallest front set computes: its scored positives and negatives
+      const first = scored.addedPairs.filter(row => row.from_method === null)
+      const smallest = scored.scores.find(row => row.model_name === first[0].to_method && row.contrast === 'all' &&
+        row.score === 'scaled.p_value')!
+      assert.ok(first.some(row => row.method === smallest.model_name))
+      for (const row of first) {
+        assert.equal(row.dropped, 0)
+        assert.equal(row.TP + row.FN, smallest.n_TP)
+        assert.equal(row.FP + row.TN, smallest.n_TN)
+      }
       const [observed] = await readTable<{ n_observed: number }>(`${expected}n_observed.parquet`)
       assert.equal(scored.nObserved, observed.n_observed)
     })
