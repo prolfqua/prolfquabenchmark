@@ -1,7 +1,7 @@
 [project]
-name = "prolfquabenchmark-workflow"
-version = "0.1.0"
-description = "Snakemake pipeline that runs the prolfquabenchmark benchmarks"
+name = "prolfquabenchmark"
+version = "0.5.0"
+description = "Benchmark of the prolfqua models, proDA and msqrob2: Snakemake pipeline and TypeScript viewer"
 requires-python = ">=3.11"
 dependencies = [
     "snakemake>=8.0",

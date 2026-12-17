@@ -81,8 +81,8 @@ read_prepared <- function(dir, input) {
   prolfqua::LFQData$new(arrow::read_parquet(file.path(dir, paste0(input, ".parquet"))), config)
 }
 
-# Writes the contrasts of one dataset and method as a result directory (contrasts.parquet, metadata.yaml), the format
-# prolfquabenchmark::read_contrast_results() reads; `data` has prolfqua's column names (estimate, statistic, p.value,
+# Writes the contrasts of one dataset and method as a result directory (contrasts.parquet, metadata.yaml), which rule
+# viewer_tables collects for the viewer; `data` has prolfqua's column names (estimate, statistic, p.value,
 # FDR, avgInt, protein_Id) or the standard ones. The proteins' organism and number of peptides
 # (<prepared_dir>/proteins_annotation.parquet) are joined for the ground truth.
 write_result <- function(data, out_dir, spec, dataset, method, software_version, prepared_dir) {

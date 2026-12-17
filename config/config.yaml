@@ -20,7 +20,7 @@ contrasts:
 # proteotypic and organism: var fields, proteotypic null for no proteotypic filter on that dataset
 # qvalue: column and threshold of LFQData$filter_qvalue(), null for no q-value filter
 # normalization: the transform_lfqdata() method
-# preprocessing: the steps from the APB2 result to what the methods fit, shown in vignettes/Benchmark_results.qmd
+# preprocessing: the steps from the APB2 result to what the methods fit, shown by the viewer (Benchresults, Data)
 # ground_truth: patterns on the protein's organism (the one species of its observed features); proteins without one
 # species or with fewer than min_peptides peptides are not scored
 inputs_dir: results/zenodo_benchmark/inputs
@@ -424,13 +424,13 @@ methods:
     level: protein
     description: "msqrob2 msqrob on the proteins the prolfqua protein models fit, no detection model"
 
-# Simulated missingness (workflow/scripts/simulate_missingness.R, vignettes/Missingness_simulation.qmd): these methods
+# Simulated missingness (workflow/scripts/simulate_missingness.R, viewer page Simulations): these methods
 # on 3000 simulated proteins in 2 x 4 samples, under each missingness scenario of the script, `seeds` simulations each
 simulation:
   methods: [prolfqua_lm_impute, prolfqua_lm_impute_detection, prolfqua_lm_impute_detection_p0_sample, prolfqua_lm_impute_tobit, prolfqua_lm_impute_posterior, prolfqua_limpa]
   seeds: 5
 
-# Calibration (workflow/scripts/simulate_calibration.R, vignettes/Calibration_simulation.qmd): each scenario targets
+# Calibration (workflow/scripts/simulate_calibration.R, viewer page Simulations): each scenario targets
 # one problem of the prolfqua 1.17.1 review and runs its methods on `n_proteins` simulated proteins, `seeds` times.
 # Methods here are facade specs of their own (`aggregate`: peptides to proteins first; `normalize`: after topN), so
 # they do not join the real-data benchmark.

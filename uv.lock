@@ -621,8 +621,8 @@ wheels = [
 ]
 
 [[package]]
-name = "prolfquabenchmark-workflow"
-version = "0.1.0"
+name = "prolfquabenchmark"
+version = "0.5.0"
 source = { virtual = "." }
 dependencies = [
     { name = "polars" },

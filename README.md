@@ -2,34 +2,34 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18775961.svg)](https://doi.org/10.5281/zenodo.18775961)
 
-Benchmark of differential expression methods for label-free proteomics — the **prolfqua** models, **proDA** and **msqrob2** — on spike-in datasets: IonStar (E. coli in human), CPTAC (UPS1 in yeast) and the ProteoBench modules (human, yeast, E. coli), with the scores of every later prolfqua change that affects models.
+Benchmark of differential expression methods for label-free proteomics (the **prolfqua** models, **proDA** and **msqrob2**) on spike-in datasets: IonStar (E. coli in human), CPTAC (UPS1 in yeast) and the ProteoBench modules (human, yeast, E. coli), with the scores of every later prolfqua change that affects models.
 
-Rendered results: **https://prolfqua.github.io/prolfquabenchmark/**
+A Snakemake pipeline fits every method to every dataset; a TypeScript viewer computes the scores from the methods' contrasts and shows them.
 
-- [Benchmark results](https://prolfqua.github.io/prolfquabenchmark/vignettes/Benchmark_results.html): current scores, ROC and FDP-vs-FDR curves per dataset and method
-- [Benchmark scores across prolfqua releases](https://prolfqua.github.io/prolfquabenchmark/vignettes/Score_history.html): TP and FDP at FDR 5%, 10% and 25% per prolfqua change, step timings per version
-
-## The benchmark pipeline
-
-A Snakemake pipeline in this repository runs the benchmark; the vignettes only show its results.
+## Pipeline
 
 - `config/config.yaml`: the datasets (their APB2 result and how to read it, the inputs they provide, filters, normalization, contrasts, ground truth) and the methods (tool, the inputs they need, level); every method runs on every dataset that provides its inputs
-- `workflow/Snakefile`, `workflow/scripts/`: prepare each dataset once, fit every method, score, export to `inst/extdata`
-- Uses the installed R packages (prolfqua, prolfquapp with apbCatalogR, and the Suggests of `DESCRIPTION`); Snakemake comes from the uv environment of `pyproject.toml`
+- `workflow/Snakefile`, `workflow/scripts/`: prepare each dataset once, fit every method, run the simulations, write the viewer's tables to `results/viewer/data`
+- R: the installed packages that `DESCRIPTION` declares (prolfqua, prolfquapp with apbCatalogR, proDA, msqrob2, ...); Python: the uv environment of `pyproject.toml`
+- `tables/`: the score history across prolfqua versions, the prolfqua changes that can move a score, and the calibration baseline of prolfqua 1.18.0
 
 ```bash
-make install            # the pipeline loads the installed prolfquabenchmark
-make benchmark J=4      # run the pipeline, export inst/extdata/benchmark_*.tsv
+make benchmark J=4      # run the pipeline
 make benchmark-dry      # list the jobs
-make score-history      # append the scores and step timings of the installed prolfqua to the history
+make score-history      # append the scores and step timings of the installed prolfqua to tables/score_history.tsv
 ```
 
-A method is added in `config/config.yaml` (a prolfqua facade needs no new code); a dataset needs its APB2 result in the inputs folder and an entry in `config/config.yaml`; `workflow/scripts/prepare.R` prepares every dataset.
+A method is added in `config/config.yaml` (a prolfqua facade needs no new code); a dataset needs its APB2 result in the inputs folder and an entry in `config/config.yaml`.
+
+## Viewer
+
+`viewer/` (TypeScript, Vite, Lit, Plotly, Tabulator, hyparquet) reads the pipeline's tables and computes every score in the browser: AUC and partial AUC, true and false positives at an FDR of 5%, 10% and 25%, ROC and FDP curves, Pareto fronts, methods on the same protein and contrast pairs. Switches choose the proteins scored: at least 1 or 2 peptides, contaminants scored or not.
+
+```bash
+make sync-web           # install the viewer's npm packages
+make test-web           # type-check and test
+make serve-web          # serve it on results/viewer/data
+make build-web          # viewer/dist: the whole site, with its tables
+```
 
 The source of the prolfqua article (`paper.Rmd`) and its supplement moved to [prolfquarticle2023](https://github.com/prolfqua/prolfquarticle2023).
-
-## Installation
-
-```r
-remotes::install_github("prolfqua/prolfquabenchmark", dependencies = TRUE)
-```

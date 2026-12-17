@@ -1,65 +1,33 @@
 Package: prolfquabenchmark
-Type: Package
-Title: Benchmarking proDA, msqrob2 and prolfqua
-Version: 0.5.0
-Authors@R: c(person("Witold", "Wolski",
-        email = c("wew@fgcz.ethz.ch", "wewolski@gmail.com"),
-        role = c("aut", "cre"),
-        comment = c(ORCID = "0000-0002-6468-120X")))
-Description: We benchmark the proDA, msqrob2 and prolfqua packages on spike-in datasets (IonStar, CPTAC, ProteoBench),
-    read as APB2 results.
+Title: Dependency Manifest of the prolfqua Benchmark Pipeline
+Version: 0.0.0
+Authors@R: person("Witold", "Wolski", email = "wew@fgcz.ethz.ch", role = c("aut", "cre"),
+    comment = c(ORCID = "0000-0002-6468-120X"))
+Description: The R packages the scripts of the benchmark pipeline (workflow/) load, directly or through the prolfqua
+    facades of config/config.yaml. Not an R package: the project's version is in pyproject.toml.
 License: MIT + file LICENSE
 Encoding: UTF-8
-VignetteBuilder: knitr, quarto
-URL: https://github.com/prolfqua/prolfquabenchmark, https://prolfqua.github.io/prolfquabenchmark/
-BugReports: https://github.com/prolfqua/prolfquabenchmark/issues
-LazyData: true
 Imports:
     arrow,
     dplyr,
-    ggplot2,
-    ggpubr,
-    ggridges,
-    prolfqua (>= 1.33.4),
-    purrr,
-    R6,
-    rlang,
-    tibble,
-    tidyr,
-    tidyselect,
-    yaml
-Suggests:
-    altdoc,
-    bookdown,
-    conflicted,
-    covr,
-    devtools,
-    DT,
-    ggrepel,
-    gridExtra,
-    htmltools,
-    knitr,
-    limma,
-    lintr,
+    limpa,
     lme4,
     lmerTest,
     msqrob2,
-    plotly,
     proDA,
+    prolfqua (>= 1.33.5),
     prolfquapp (>= 2.14.0),
-    pROC,
     QFeatures,
-    quarto,
-    rcmdcheck,
-    rmarkdown,
-    roxygen2,
+    Rfit,
     SummarizedExperiment,
-    testthat (>= 3.0.0),
+    tibble,
+    tidyr,
     vsn,
-    withr
+    withr,
+    yaml
+Suggests:
+    cyclocomp,
+    lintr
 Remotes:
     fgcz/prolfqua@main,
     prolfqua/prolfquapp
-Roxygen: list(r6 = TRUE)
-biocViews: MassSpectrometry, Proteomics, Metabolomics, ExperimentHubSoftware
-Config/roxygen2/version: 8.1.1

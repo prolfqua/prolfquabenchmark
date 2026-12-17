@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # Times the core prolfqua steps on the IonStar MaxQuant peptides (read_dataset(), as prepared for the benchmark) with
-# the installed prolfqua, for the score history (vignette `Score_history`). Median elapsed seconds over 3 repetitions of
+# the installed prolfqua, for the score history (viewer, Score history). Median elapsed seconds over 3 repetitions of
 #   transform     the dataset's normalization (config `normalization`)
 #   aggregate     median polish from peptides to proteins
 #   fit_lm        build_model(), one lm per protein

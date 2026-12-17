@@ -1,8 +1,8 @@
 import type { MethodStyle } from './data.js'
 import type { Dash } from './shared/plotly.js'
 
-// A method looks the same as in the R figures: colour, point shape and line type from prolfquabenchmark's
-// method_styles() (table method_styles), translated from ggplot2 to Plotly.
+// A method looks the same as in prolfqua's figures: colour, point shape and line type from
+// workflow/scripts/method_styles.R (table method_styles; ggplot2 shapes and line types), translated to Plotly.
 
 const SYMBOLS: Record<number, string> = {
   0: 'square-open',

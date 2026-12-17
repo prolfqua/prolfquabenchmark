@@ -7,9 +7,9 @@ compared group (results/observed/). Tables of the run: datasets (labels and patt
 config), methods (tool version, level, input, fit time), method_styles, preprocessing, prolfqua_changes, the true
 and false positives and step timings of the score history; the simulations: the p-values, jobs and missing cells of
 the missingness simulation (results/simulation/), and the calibration counts of the current prolfqua next to those of
-<extdata>/calibration_baseline.tsv.
+<tables>/calibration_baseline.tsv.
 
-    python workflow/scripts/viewer_tables.py <config> <extdata> <out_dir> <prolfquabenchmark version>
+    python workflow/scripts/viewer_tables.py <config> <tables> <out_dir> <prolfquabenchmark version>
 """
 
 import json
@@ -155,7 +155,7 @@ def history_timings(history: pl.DataFrame) -> pl.DataFrame:
     )
 
 
-def main(config_file: Path, extdata: Path, out_dir: Path, version: str) -> None:
+def main(config_file: Path, tables_dir: Path, out_dir: Path, version: str) -> None:
     config = yaml.safe_load(config_file.read_text())
     run = jobs(config)
     for folder in ("contrasts", "proteins", "observed"):
@@ -168,7 +168,7 @@ def main(config_file: Path, extdata: Path, out_dir: Path, version: str) -> None:
             pl.read_parquet(RESULTS / folder / f"{dataset}.parquet").write_parquet(
                 out_dir / folder / f"{dataset}.parquet"
             )
-    history = read_tsv(extdata / "score_history.tsv")
+    history = read_tsv(tables_dir / "score_history.tsv")
     tables = {
         "datasets": datasets_table(config),
         "methods": methods_table(config, run),
@@ -176,7 +176,7 @@ def main(config_file: Path, extdata: Path, out_dir: Path, version: str) -> None:
         "preprocessing": pl.DataFrame(
             [{"dataset": name, "step": step} for name, spec in config["datasets"].items() for step in spec["preprocessing"]]
         ),
-        "prolfqua_changes": read_tsv(extdata / "prolfqua_changes.tsv"),
+        "prolfqua_changes": read_tsv(tables_dir / "prolfqua_changes.tsv"),
         "history_hits": history_hits(history),
         "history_timings": history_timings(history),
         "missingness_p_values": pl.read_parquet(RESULTS / "simulation" / "missingness_p_values.parquet").with_columns(
@@ -185,7 +185,7 @@ def main(config_file: Path, extdata: Path, out_dir: Path, version: str) -> None:
         "missingness_jobs": pl.read_parquet(RESULTS / "simulation" / "missingness_jobs.parquet"),
         "missingness_cells": pl.read_parquet(RESULTS / "simulation" / "missingness_cells.parquet"),
         "calibration": calibration(
-            read_tsv(RESULTS / "simulation" / "calibration_scores.tsv"), read_tsv(extdata / "calibration_baseline.tsv")
+            read_tsv(RESULTS / "simulation" / "calibration_scores.tsv"), read_tsv(tables_dir / "calibration_baseline.tsv")
         ),
     }
     for name, table in tables.items():
