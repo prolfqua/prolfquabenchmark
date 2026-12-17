@@ -5,7 +5,8 @@ export const PAGES = [
   ['summary', 'Summary'],
   ['results', 'Benchresults'],
   ['methods', 'Methods'],
-  ['history', 'Score history']
+  ['history', 'Score history'],
+  ['simulations', 'Simulations']
 ] as const
 
 export type Page = typeof PAGES[number][0]

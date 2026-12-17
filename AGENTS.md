@@ -37,6 +37,7 @@ make build-web           # viewer: viewer/dist with its tables, the whole site
 - `viewer/` (TypeScript, Vite, Lit, Plotly, Tabulator, hyparquet; the stack and look of APB Studio's viewers: `src/shared/` and `app.css` follow its `viewer/src`) shows the pages of the `Benchmark_results` and `Score_history` vignettes
 - It reads the Parquet tables of rule `viewer_tables` (`workflow/scripts/viewer_tables.py`, polars) in `results/viewer/data` (gitignored) and computes every score (`viewer/src/scoring`) from each dataset's contrasts, proteins and observed pairs, under the switches in its header bar (peptides per protein, contaminants scored); `viewer/tests/scoring.test.ts` holds it to the R reference scores of Plasma_DIANN under each switch setting
 - The score history uses the same scoring, run by Node (`viewer/scripts/score-history.ts`, rule `score_history`)
+- Simulations page: the missingness simulation's p-values (rule `simulate_missingness`), scored by `viewer/src/scoring/simulation.ts`, and the calibration counts (rule `simulate_calibration`) next to `inst/extdata/calibration_baseline.tsv` (prolfqua 1.18.0)
 - Method colours, shapes and line types come from `workflow/scripts/method_styles.R` (prolfqua's facade styles; table `method_styles`)
 
 - Add a method: an entry under `methods` in `config/config.yaml` with the `input` it needs; it runs on every dataset whose `inputs` contain all of them; a prolfqua facade needs no new script; prolfqua methods are named `prolfqua_<facade>`

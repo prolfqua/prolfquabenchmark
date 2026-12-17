@@ -1,10 +1,13 @@
 # Simulated missingness: the methods of `simulation` in the config on simulated proteins, under intensity-dependent
 # loss (MNAR), random loss (MCAR), and MNAR with one to three samples that lose more, at low intensity or at random.
-#   Rscript workflow/scripts/simulate_missingness.R <config> <threads> <scores.tsv> <missingness.tsv>
-# scores.tsv: pAUC at 5% and 10% FPR per scenario (with its description), seed and method; missingness.tsv: the
-# missing cells of seed 1, proteins ranked by their mean abundance (1 = lowest), for the heatmaps.
+# The viewer scores the p-values (viewer/src/scoring/simulation.ts).
+#   Rscript workflow/scripts/simulate_missingness.R <config> <threads> <p_values.parquet> <jobs.parquet> <cells.parquet>
+# p_values: per scenario, seed and method the p-value of every simulated protein (NA without one) and whether it
+# differs (positive), the proteins in simulation order; jobs: per scenario (with its description), seed and method
+# the share of missing values and of proteins with a p-value; cells: the missing cells of seed 1, proteins ranked by
+# their mean abundance (1 = lowest), for the heatmaps.
 source("workflow/scripts/common.R")
-args <- script_args(c("config", "threads", "scores", "missingness"))
+args <- script_args(c("config", "threads", "p_values", "jobs", "cells"))
 config <- yaml::read_yaml(args$config)
 methods <- config$simulation$methods
 
@@ -115,16 +118,6 @@ analysis_config <- function() {
   config
 }
 
-# Proteins ranked by -log10(p): partial areas under the ROC curve; proteins without a p-value rank last
-pauc <- function(p_value, positive) {
-  score <- -log10(p_value)
-  score[is.na(score)] <- -Inf
-  positive <- positive[order(score, decreasing = TRUE)]
-  tpr <- c(0, cumsum(positive) / sum(positive))
-  fpr <- c(0, cumsum(!positive) / sum(!positive))
-  c(pAUC_5 = prolfquabenchmark::ms_bench_auc(fpr, tpr, 0.05), pAUC_10 = prolfquabenchmark::ms_bench_auc(fpr, tpr, 0.1))
-}
-
 run_job <- function(job) {
   cells <- simulate_abundance(job$seed)
   cells$missing <- draw_missing(cells, job$scenario, job$seed * 100 + job$index)
@@ -132,7 +125,7 @@ run_job <- function(job) {
   observed$nr_children <- 1
   lfq <- prolfqua::build_lfqdata(observed, analysis_config())
   truth <- dplyr::distinct(cells, .data$protein_Id, .data$fc)
-  scores <- lapply(methods, function(method) {
+  fits <- lapply(methods, function(method) {
     spec <- config$methods[[method]]
     result <- prolfqua::build_contrast_analysis(
       lfq,
@@ -141,14 +134,22 @@ run_job <- function(job) {
       method = c(list(name = spec$facade), spec$args)
     )$get_contrasts()
     result <- dplyr::left_join(truth, result[c("protein_Id", "p.value")], by = "protein_Id")
-    data.frame(
-      scenario = job$scenario$name,
-      description = job$scenario$description,
-      seed = job$seed,
-      method = method,
-      missing = mean(cells$missing),
-      with_p_value = mean(!is.na(result$p.value)),
-      t(pauc(result$p.value, result$fc != 0))
+    list(
+      p_values = data.frame(
+        scenario = job$scenario$name,
+        seed = job$seed,
+        method = method,
+        positive = result$fc != 0,
+        p_value = result$p.value
+      ),
+      job = data.frame(
+        scenario = job$scenario$name,
+        description = job$scenario$description,
+        seed = job$seed,
+        method = method,
+        missing = mean(cells$missing),
+        with_p_value = mean(!is.na(result$p.value))
+      )
     )
   })
   missing_cells <- NULL
@@ -157,7 +158,11 @@ run_job <- function(job) {
     rank <- rank(proteins$mu)[match(cells$protein_Id, proteins$protein_Id)]
     missing_cells <- data.frame(scenario = job$scenario$name, sample = cells$sample, rank = rank)[cells$missing, ]
   }
-  list(scores = dplyr::bind_rows(scores), missing_cells = missing_cells)
+  list(
+    p_values = dplyr::bind_rows(lapply(fits, `[[`, "p_values")),
+    jobs = dplyr::bind_rows(lapply(fits, `[[`, "job")),
+    missing_cells = missing_cells
+  )
 }
 
 jobs <- unlist(
@@ -171,14 +176,13 @@ failed <- vapply(results, inherits, logical(1), "try-error")
 if (any(failed)) {
   stop(results[failed][[1]])
 }
-scores <- dplyr::bind_rows(lapply(results, `[[`, "scores"))
-scores$scenario <- factor(scores$scenario, levels = vapply(scenarios, `[[`, character(1), "name"))
-scores <- scores[order(scores$scenario, scores$seed, match(scores$method, methods)), ]
-utils::write.table(scores, args$scores, sep = "\t", quote = FALSE, row.names = FALSE)
-utils::write.table(
-  dplyr::bind_rows(lapply(results, `[[`, "missing_cells")),
-  args$missingness,
-  sep = "\t",
-  quote = FALSE,
-  row.names = FALSE
-)
+# jobs in scenario, seed and method order; the p-values of each job keep the simulation order of the proteins
+scenario_order <- function(data) {
+  order(match(data$scenario, vapply(scenarios, `[[`, character(1), "name")), data$seed, match(data$method, methods))
+}
+jobs_table <- dplyr::bind_rows(lapply(results, `[[`, "jobs"))
+arrow::write_parquet(jobs_table[scenario_order(jobs_table), ], args$jobs)
+p_values <- dplyr::bind_rows(lapply(results, `[[`, "p_values"))
+p_values <- p_values[scenario_order(p_values), ]
+arrow::write_parquet(p_values, args$p_values)
+arrow::write_parquet(dplyr::bind_rows(lapply(results, `[[`, "missing_cells")), args$cells)

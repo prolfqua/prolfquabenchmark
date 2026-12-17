@@ -21,7 +21,8 @@ export function overviewPage (benchmark: Benchmark): TemplateResult {
     <p>
       <b>Summary</b> compares the methods across datasets, <b>Benchresults</b> has the true positives and false
       discovery proportions of all methods, then one view per dataset, <b>Methods</b> lists the methods and defines the
-      scores, and <b>Score history</b> follows the prolfqua models across releases.
+      scores, <b>Score history</b> follows the prolfqua models across releases, and <b>Simulations</b> scores lm_impute and
+      limpa under simulated missingness and checks the calibration of the prolfqua models on simulated data.
     </p>
     <bench-table
       caption=${`The ${datasets.length} datasets: the input, the species of the changed and unchanged proteins, and the protein and contrast pairs with an observed value in at least one compared group among the proteins scored under the switches.`}

@@ -2,6 +2,7 @@ import { parquetReadObjects } from 'hyparquet'
 import { compressors } from 'hyparquet-compressors'
 import type { ContrastRow, ObservedRow } from './scoring/dataset.js'
 import type { ProteinRow, Switches } from './scoring/ground-truth.js'
+import type { SimulatedPValue, SimulationJob } from './scoring/simulation.js'
 
 // The tables the pipeline writes for the viewer (workflow/scripts/viewer_tables.py), one Parquet file each, and the
 // scores the viewer computes from them (src/scoring).
@@ -122,6 +123,26 @@ export interface HistoryTiming {
   seconds: number
 }
 export interface ChangeRow { version: string; anchor: string; change: string; methods: string }
+/** A missing cell of the first missingness simulation: the protein's rank by mean abundance (1 = lowest). */
+export interface MissingCell { scenario: string; sample: string; rank: number }
+/** Calibration counts of one scenario, seed, method and stratum of protein x contrast, and the prolfqua version. */
+export interface CalibrationRow {
+  scenario: string
+  description: string
+  seed: number
+  method: string
+  stratum: string
+  n: number
+  n_tested: number
+  n_null: number
+  null_p05: number
+  null_p01: number
+  n_ci: number
+  ci_covered: number
+  calls: number
+  false_calls: number
+  prolfqua: string
+}
 export interface Run { prolfquabenchmark: string; written: string; tables: string[] }
 
 /** The tables of the run that do not depend on the switches. */
@@ -195,4 +216,20 @@ export async function loadProteins (base: URL, dataset: string): Promise<{ prote
 /** The contrasts of every method fitted to a dataset (0.5 to 8 MB). */
 export async function loadContrasts (base: URL, dataset: string): Promise<ContrastRow[]> {
   return await table<ContrastRow>(base, `contrasts/${dataset}`)
+}
+
+/** The tables of the simulations (the missingness p-values: about 6 MB). */
+export async function loadSimulations (base: URL): Promise<{
+  pValues: SimulatedPValue[]
+  jobs: SimulationJob[]
+  cells: MissingCell[]
+  calibration: CalibrationRow[]
+}> {
+  const [pValues, jobs, cells, calibration] = await Promise.all([
+    table<SimulatedPValue>(base, 'missingness_p_values'),
+    table<SimulationJob>(base, 'missingness_jobs'),
+    table<MissingCell>(base, 'missingness_cells'),
+    table<CalibrationRow>(base, 'calibration')
+  ])
+  return { pValues, jobs, cells, calibration }
 }

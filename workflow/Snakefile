@@ -61,8 +61,6 @@ rule all:
     input:
         SCORES,
         "inst/extdata/benchmark_scores.tsv",
-        "inst/extdata/simulation_scores.tsv",
-        "inst/extdata/calibration_scores.tsv",
         VIEWER_DATA,
 
 
@@ -218,6 +216,9 @@ rule viewer_tables:
         proteins=[f"{RESULTS}/proteins/{dataset}.parquet" for dataset in DATASETS],
         observed=[f"{RESULTS}/observed/{dataset}.parquet" for dataset in DATASETS],
         method_styles=f"{RESULTS}/method_styles.tsv",
+        simulation=[f"{RESULTS}/simulation/missingness_{name}.parquet" for name in ("p_values", "jobs", "cells")],
+        calibration=f"{RESULTS}/simulation/calibration_scores.tsv",
+        calibration_baseline="inst/extdata/calibration_baseline.tsv",
         history="inst/extdata/score_history.tsv",
         changes="inst/extdata/prolfqua_changes.tsv",
     output:
@@ -230,35 +231,36 @@ rule viewer_tables:
         "python {input.script} {input.config} inst/extdata {output} {params.version} > {log} 2>&1"
 
 
-# The methods of `simulation` in the config on simulated missingness; read by vignettes/Missingness_simulation.qmd
+# The methods of `simulation` in the config on simulated missingness: their p-values, which the viewer scores
 rule simulate_missingness:
     input:
         script="workflow/scripts/simulate_missingness.R",
         common="workflow/scripts/common.R",
         config=CONFIG_FILE,
     output:
-        scores="inst/extdata/simulation_scores.tsv",
-        missingness="inst/extdata/simulation_missingness.tsv",
+        p_values=f"{RESULTS}/simulation/missingness_p_values.parquet",
+        jobs=f"{RESULTS}/simulation/missingness_jobs.parquet",
+        cells=f"{RESULTS}/simulation/missingness_cells.parquet",
     params:
-        packages=lambda w: {name: PACKAGES[name] for name in ["prolfqua", "prolfquabenchmark"]},
+        packages=lambda w: {"prolfqua": PACKAGES["prolfqua"]},
     threads: 4
     log:
         "logs/simulate_missingness.log",
     shell:
-        "Rscript {input.script} {input.config} {threads} {output.scores} {output.missingness} > {log} 2>&1"
+        "Rscript {input.script} {input.config} {threads} {output.p_values} {output.jobs} {output.cells} > {log} 2>&1"
 
 
 # The scenarios of `calibration` in the config: null rejection, interval coverage and false calls on simulated data;
-# read by vignettes/Calibration_simulation.qmd next to inst/extdata/calibration_baseline.tsv (prolfqua 1.18.0)
+# shown by the viewer next to inst/extdata/calibration_baseline.tsv (prolfqua 1.18.0)
 rule simulate_calibration:
     input:
         script="workflow/scripts/simulate_calibration.R",
         common="workflow/scripts/common.R",
         config=CONFIG_FILE,
     output:
-        scores="inst/extdata/calibration_scores.tsv",
+        scores=f"{RESULTS}/simulation/calibration_scores.tsv",
     params:
-        packages=lambda w: {name: PACKAGES[name] for name in ["prolfqua", "prolfquabenchmark"]},
+        packages=lambda w: {"prolfqua": PACKAGES["prolfqua"]},
     threads: 4
     log:
         "logs/simulate_calibration.log",

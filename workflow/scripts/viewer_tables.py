@@ -4,8 +4,10 @@ Per dataset (folders contrasts/, proteins/, observed/): the contrasts of every m
 methods in config order and each method's rows in the order of its fit (ties rank by that order); its proteins
 (organism, number of peptides, contaminant flag; results/proteins/) and the protein and contrast pairs observed in a
 compared group (results/observed/). Tables of the run: datasets (labels and patterns of the ground truth, from the
-config), methods (tool version, level, input, fit time), method_styles, preprocessing, prolfqua_changes, and the true
-and false positives and step timings of the score history.
+config), methods (tool version, level, input, fit time), method_styles, preprocessing, prolfqua_changes, the true
+and false positives and step timings of the score history; the simulations: the p-values, jobs and missing cells of
+the missingness simulation (results/simulation/), and the calibration counts of the current prolfqua next to those of
+<extdata>/calibration_baseline.tsv.
 
     python workflow/scripts/viewer_tables.py <config> <extdata> <out_dir> <prolfquabenchmark version>
 """
@@ -22,7 +24,13 @@ RESULTS = Path("results")
 EXTERNAL = r"^(msqrob2|proDA)"
 CONTRAST_COLUMNS = ["protein_id", "contrast", "log_fc", "t_statistic", "p_value", "p_value_adjusted"]
 # string columns that look like numbers
-STRINGS = {"tool_version": pl.String, "prolfqua_version": pl.String, "version": pl.String, "date": pl.String}
+STRINGS = {
+    "tool_version": pl.String,
+    "prolfqua_version": pl.String,
+    "prolfqua": pl.String,
+    "version": pl.String,
+    "date": pl.String,
+}
 
 
 def read_tsv(path: Path) -> pl.DataFrame:
@@ -99,6 +107,13 @@ def datasets_table(config: dict) -> pl.DataFrame:
     )
 
 
+def calibration(current: pl.DataFrame, baseline: pl.DataFrame) -> pl.DataFrame:
+    """The calibration counts of the current prolfqua and, unless it is the baseline's version, of the baseline."""
+    if set(current["prolfqua"]) == set(baseline["prolfqua"]):
+        return current
+    return pl.concat([baseline, current])
+
+
 def version_key(version: str) -> tuple[int, ...]:
     return tuple(int(part) for part in version.split("."))
 
@@ -164,9 +179,17 @@ def main(config_file: Path, extdata: Path, out_dir: Path, version: str) -> None:
         "prolfqua_changes": read_tsv(extdata / "prolfqua_changes.tsv"),
         "history_hits": history_hits(history),
         "history_timings": history_timings(history),
+        "missingness_p_values": pl.read_parquet(RESULTS / "simulation" / "missingness_p_values.parquet").with_columns(
+            pl.col("scenario", "method").cast(pl.Categorical)
+        ),
+        "missingness_jobs": pl.read_parquet(RESULTS / "simulation" / "missingness_jobs.parquet"),
+        "missingness_cells": pl.read_parquet(RESULTS / "simulation" / "missingness_cells.parquet"),
+        "calibration": calibration(
+            read_tsv(RESULTS / "simulation" / "calibration_scores.tsv"), read_tsv(extdata / "calibration_baseline.tsv")
+        ),
     }
     for name, table in tables.items():
-        table.write_parquet(out_dir / f"{name}.parquet")
+        table.write_parquet(out_dir / f"{name}.parquet", compression="zstd")
     summary = {
         "prolfquabenchmark": version,
         "written": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),

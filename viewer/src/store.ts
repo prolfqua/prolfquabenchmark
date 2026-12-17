@@ -1,11 +1,16 @@
-import { loadContrasts, loadProteins } from './data.js'
-import type { Benchmark, DatasetView, Tables } from './data.js'
+import { loadContrasts, loadProteins, loadSimulations } from './data.js'
+import type { Benchmark, CalibrationRow, DatasetView, MissingCell, Tables } from './data.js'
 import { prepareDataset } from './scoring/dataset.js'
 import type { DatasetData, ObservedRow } from './scoring/dataset.js'
 import { labelProteins } from './scoring/ground-truth.js'
 import type { Label, ProteinRow, Switches } from './scoring/ground-truth.js'
 import { coverage, observedPairs, scoreDataset, summaryRank } from './scoring/summary.js'
 import type { DatasetScores } from './scoring/summary.js'
+import { simulationScores } from './scoring/simulation.js'
+import type { SimulationScore } from './scoring/simulation.js'
+
+/** The simulations as the viewer shows them: the scored missingness jobs, its missing cells, the calibration counts. */
+export interface Simulations { scores: SimulationScore[]; cells: MissingCell[]; calibration: CalibrationRow[] }
 
 // The datasets the viewer has read and scored: each dataset's tables are read when first needed, its contrasts
 // prepared once, its scores computed once per setting of the switches.
@@ -20,7 +25,16 @@ export class BenchmarkStore {
   private readonly scored = new Map<string, DatasetScores>()
   private readonly observed = new Map<string, number>()
 
+  private simulationTables?: Promise<Simulations>
+
   constructor (private readonly base: URL, readonly tables: Tables) {}
+
+  /** The simulation tables, read and scored once. */
+  simulations (): Promise<Simulations> {
+    this.simulationTables ??= loadSimulations(this.base).then(({ pValues, jobs, cells, calibration }) =>
+      ({ scores: simulationScores(pValues, jobs), cells, calibration }))
+    return this.simulationTables
+  }
 
   private truth (dataset: string) {
     const truth = this.tables.datasets.find(row => row.dataset === dataset)

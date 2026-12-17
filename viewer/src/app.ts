@@ -9,11 +9,13 @@ import { historyPage } from './pages/history.js'
 import { methodsPage } from './pages/methods.js'
 import { overviewPage } from './pages/overview.js'
 import { resultsDatasets, resultsPage } from './pages/results.js'
+import { simulationsPage } from './pages/simulations.js'
 import { summaryPage } from './pages/summary.js'
 import { PAGES, formatRoute, parseRoute } from './routes.js'
 import type { Page, Route } from './routes.js'
 import type { Switches } from './scoring/ground-truth.js'
 import { BenchmarkStore } from './store.js'
+import type { Simulations } from './store.js'
 import { Styles } from './style.js'
 
 // The benchmark viewer: reads the tables of one pipeline run (data/, rule viewer_tables), scores the datasets a page
@@ -21,6 +23,7 @@ import { Styles } from './style.js'
 export class BenchApp extends LitElement {
   static properties = {
     benchmark: { attribute: false },
+    simulations: { attribute: false },
     route: { attribute: false },
     switches: { attribute: false },
     status: { type: String },
@@ -31,6 +34,8 @@ export class BenchApp extends LitElement {
   styles?: Styles
   /** the benchmark of the current route and switches; undefined while it is read and scored */
   benchmark?: Benchmark
+  /** the simulation tables, read when the Simulations page is first shown */
+  simulations?: Simulations
   switches?: Switches
   route: Route = parseRoute(location.hash)
   status = 'Reading the benchmark tables…'
@@ -82,6 +87,15 @@ export class BenchApp extends LitElement {
   private async refresh (): Promise<void> {
     const { store, switches } = this
     if (!store || !switches) return
+    if (this.route.page === 'simulations' && !this.simulations) {
+      this.status = 'Reading and scoring the simulations…'
+      try {
+        this.simulations = await store.simulations()
+      } catch (error) {
+        this.error = error instanceof Error ? error.message : String(error)
+        return
+      }
+    }
     const needed = this.needed(store)
     const ready = store.benchmark(needed, switches)
     if (ready) {
@@ -123,6 +137,7 @@ export class BenchApp extends LitElement {
       case 'results': return resultsPage(benchmark, styles, parts, go)
       case 'methods': return methodsPage(benchmark, styles)
       case 'history': return historyPage(benchmark, styles, parts, go)
+      case 'simulations': return this.simulations ? simulationsPage(this.simulations, styles, parts, go) : html``
     }
   }
 

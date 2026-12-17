@@ -5,6 +5,7 @@
 - Rule `viewer_tables` writes per dataset the contrasts of every method, its proteins (organism, peptides, contaminant flag; new rule `protein_tables`) and the protein and contrast pairs observed in a compared group, instead of the score tables; method styles come from the new rule `method_styles`.
 - `make score-history` scores with the viewer's code, run by Node (`make sync-web` first). The score history rows of prolfqua 1.33.5 are rerun on the benchmark without the proteotypic filter.
 - The config's preprocessing steps no longer list the proteotypic filter, which is off.
+- Viewer, new page Simulations with the views Missingness and Calibration, the content of the vignettes `Missingness_simulation` and `Calibration_simulation`, which are removed. The missingness simulation writes its p-values (`results/simulation/`), which the viewer scores; its scores equal those the R script computed. The calibration counts are a viewer table next to `calibration_baseline.tsv`; `simulation_scores.tsv`, `simulation_missingness.tsv` and `calibration_scores.tsv` are no longer in `inst/extdata`.
 
 # prolfquabenchmark 0.4.1
 
