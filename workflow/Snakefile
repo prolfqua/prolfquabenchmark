@@ -76,6 +76,8 @@ rule prepare:
     params:
         packages=lambda w: {name: PACKAGES[name] for name in ["prolfqua", "prolfquapp"]},
         spec=lambda w: DATASETS[w.dataset],
+        # the proteotypic filter as it applies to this dataset, so the switch reruns only the datasets it touches
+        proteotypic=lambda w: DATASETS[w.dataset]["apb"].get("proteotypic") if config["filter_proteotypic"] else None,
     log:
         f"{LOGS}/prepare_{{dataset}}.log",
     shell:

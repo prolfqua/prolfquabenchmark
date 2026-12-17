@@ -17,13 +17,15 @@ contrasts:
 # input_file: where the APB2 result in <inputs_dir>/<dataset>/result.parquet comes from
 # apb: how workflow/scripts/prepare.R reads that result with prolfquapp::LFQData_from_apb(): level, hierarchy,
 # response, factors and nr_children by catalog key, or by the result's own name with v: (X: the primary layer);
-# proteotypic and organism: var fields, proteotypic null for no proteotypic filter
+# proteotypic and organism: var fields, proteotypic null for no proteotypic filter on that dataset
 # qvalue: column and threshold of LFQData$filter_qvalue(), null for no q-value filter
 # normalization: the transform_lfqdata() method
 # preprocessing: the steps from the APB2 result to what the methods fit, shown in vignettes/Benchmark_results.qmd
 # ground_truth: patterns on the protein's organism (the one species of its observed features); proteins without one
 # species or with fewer than min_peptides peptides are not scored
 inputs_dir: results/zenodo_benchmark/inputs
+# filter_proteotypic: switch for LFQData$filter_proteotypic() on every dataset whose apb names a proteotypic field
+filter_proteotypic: false
 datasets:
   IonStar_MaxQuant:
     inputs: [peptides, proteins]
