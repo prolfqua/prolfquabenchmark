@@ -28,9 +28,12 @@ jobs:
         with:
           use-public-rspm: true
 
-      - name: Install lintr
-        run: install.packages(c("lintr", "cyclocomp"))
-        shell: Rscript {0}
+      # the packages the scripts load (DESCRIPTION), so object_usage_linter sees their exports
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: deps::.
+          extra-packages: any::lintr, any::cyclocomp
+          needs: lint
 
       - name: Lint
         run: lintr::lint_dir("workflow")
