@@ -1,10 +1,13 @@
-"""Write the tables the viewer reads, as Parquet, into <out_dir>.
+"""Write the tables the viewer reads, as Parquet, into <out_dir>; the viewer computes every score from them.
 
-The benchmark tables come from <extdata> (written by export.R and update_score_history.R); this script adds what the
-viewer shows but does not compute: the coverage groups of the summary, the rank by mean pAUC_10 within each group, the
-Pareto front of each dataset and ranking score, and the true and false positives of the score history.
+Per dataset (folders contrasts/, proteins/, observed/): the contrasts of every method fitted to it, one table, the
+methods in config order and each method's rows in the order of its fit (ties rank by that order); its proteins
+(organism, number of peptides, contaminant flag; results/proteins/) and the protein and contrast pairs observed in a
+compared group (results/observed/). Tables of the run: datasets (labels and patterns of the ground truth, from the
+config), methods (tool version, level, input, fit time), method_styles, preprocessing, prolfqua_changes, and the true
+and false positives and step timings of the score history.
 
-    python workflow/scripts/viewer_tables.py <extdata> <out_dir> <prolfquabenchmark version>
+    python workflow/scripts/viewer_tables.py <config> <extdata> <out_dir> <prolfquabenchmark version>
 """
 
 import json
@@ -13,23 +16,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import polars as pl
+import yaml
 
-# A method computes every protein and contrast pair if, on every dataset it ran on, it computes at least this share
-# of the pairs with an observed value in at least one of the two compared groups
-ALL_CONTRASTS_COVERAGE = 0.995
-GROUPS = ("All contrasts (impute)", "Any contrasts")
+RESULTS = Path("results")
 EXTERNAL = r"^(msqrob2|proDA)"
-COPIED = {
-    "scores": "benchmark_scores.tsv",
-    "curves": "benchmark_curves.tsv",
-    "methods": "benchmark_methods.tsv",
-    "method_styles": "benchmark_method_styles.tsv",
-    "datasets": "benchmark_datasets.tsv",
-    "preprocessing": "benchmark_preprocessing.tsv",
-    "same_pairs": "benchmark_same_pairs.tsv",
-    "added_pairs": "benchmark_added_pairs.tsv",
-    "prolfqua_changes": "prolfqua_changes.tsv",
-}
+CONTRAST_COLUMNS = ["protein_id", "contrast", "log_fc", "t_statistic", "p_value", "p_value_adjusted"]
 # string columns that look like numbers
 STRINGS = {"tool_version": pl.String, "prolfqua_version": pl.String, "version": pl.String, "date": pl.String}
 
@@ -42,61 +33,70 @@ def read_tsv(path: Path) -> pl.DataFrame:
     )
 
 
-def pooled(scores: pl.DataFrame) -> pl.DataFrame:
-    """All contrasts of a dataset pooled, ranking by the p-value signed by the fold change."""
-    return scores.filter((pl.col("contrast") == "all") & (pl.col("score") == "scaled.p_value"))
+def jobs(config: dict) -> list[tuple[str, str]]:
+    """Every method on every dataset that provides all of its inputs, as the Snakefile runs them."""
+    return [
+        (dataset, method)
+        for method, spec in config["methods"].items()
+        for dataset, dataset_spec in config["datasets"].items()
+        if set(spec["input"]) <= set(dataset_spec["inputs"])
+    ]
 
 
-def coverage(scores: pl.DataFrame, datasets: pl.DataFrame) -> pl.DataFrame:
-    """Whether each method computes every protein and contrast pair with an observed value, on every dataset."""
-    return (
-        pooled(scores)
-        .join(datasets.select("dataset", "n_observed"), on="dataset")
-        .group_by("model_name")
-        .agg((pl.col("n_total") / pl.col("n_observed") >= ALL_CONTRASTS_COVERAGE).all().alias("all_contrasts"))
-        .sort("model_name")
-    )
-
-
-def summary_rank(scores: pl.DataFrame, groups: pl.DataFrame) -> pl.DataFrame:
-    """pAUC_10 mean over the datasets each method ran on, and its rank within each group of methods."""
-    means = pooled(scores).group_by("model_name").agg(pl.col("pAUC_10").mean().alias("mean_pAUC_10"))
-    members = {
-        GROUPS[0]: groups.filter(pl.col("all_contrasts"))["model_name"],
-        GROUPS[1]: groups["model_name"],
-    }
+def contrasts(dataset: str, methods: list[str]) -> pl.DataFrame:
+    """The contrasts of every method of a dataset, in config order; protein, contrast and method dictionary-coded."""
     return pl.concat(
-        means.filter(pl.col("model_name").is_in(methods.implode()))
-        .with_columns(
-            group=pl.lit(group),
-            rank=pl.col("mean_pAUC_10").rank(method="min", descending=True).cast(pl.Int64),
-        )
-        .sort("rank", "model_name")
-        for group, methods in members.items()
-    ).select("group", "rank", method="model_name", mean_pAUC_10="mean_pAUC_10")
+        pl.read_parquet(RESULTS / "contrasts" / dataset / method / "contrasts.parquet")
+        .select(CONTRAST_COLUMNS)
+        .with_columns(method=pl.lit(method))
+        for method in methods
+    ).select(
+        pl.col("protein_id", "contrast", "method").cast(pl.Categorical),
+        pl.col("log_fc", "t_statistic", "p_value", "p_value_adjusted").cast(pl.Float64),
+    )
 
 
-def pareto(scores: pl.DataFrame) -> pl.DataFrame:
-    """pAUC_5 and contrasts computed of every method; on_front: no other method has both higher."""
-    points = scores.filter(pl.col("contrast") == "all").select(
-        "dataset", "score", method="model_name", pAUC_5="pAUC_5", contrasts="n_total"
-    )
-    other = points.select("dataset", "score", x="pAUC_5", y="contrasts")
-    beaten = (
-        points.join(other, on=["dataset", "score"])
-        .filter(
-            (pl.col("x") >= pl.col("pAUC_5"))
-            & (pl.col("y") >= pl.col("contrasts"))
-            & ((pl.col("x") > pl.col("pAUC_5")) | (pl.col("y") > pl.col("contrasts")))
+def methods_table(config: dict, run: list[tuple[str, str]]) -> pl.DataFrame:
+    rows = []
+    for dataset, method in run:
+        metadata = yaml.safe_load((RESULTS / "contrasts" / dataset / method / "metadata.yaml").read_text())
+        fit = pl.read_csv(RESULTS / "benchmarks" / dataset / f"{method}.tsv", separator="\t", null_values=["NA", "-"])
+        rows.append(
+            {
+                "dataset": dataset,
+                "method": method,
+                "tool": config["methods"][method]["tool"],
+                "tool_version": metadata["software_version"],
+                "level": metadata["level"],
+                "input": metadata["input"],
+                "description": metadata["method_description"],
+                "fit_seconds": round(float(fit["s"][0]), 1),
+                "fit_max_rss_mb": None if fit["max_rss"][0] is None else round(float(fit["max_rss"][0])),
+            }
         )
-        .select("dataset", "score", "method")
-        .unique()
+    return pl.DataFrame(rows, schema_overrides={"fit_max_rss_mb": pl.Float64})
+
+
+def datasets_table(config: dict) -> pl.DataFrame:
+    """The ground truth of each dataset: positive and negative label and organism pattern, the pattern of the positives
+    expected to decrease, and the peptides a protein needs to be scored by default."""
+    return pl.DataFrame(
+        [
+            {
+                "dataset": name,
+                "input_file": spec["input_file"],
+                "description": spec["description"],
+                "positive": spec["ground_truth"]["positive"]["label"],
+                "positive_pattern": spec["ground_truth"]["positive"]["pattern"],
+                "positive_down": spec["ground_truth"]["positive"].get("down"),
+                "negative": spec["ground_truth"]["negative"]["label"],
+                "negative_pattern": spec["ground_truth"]["negative"]["pattern"],
+                "min_peptides": spec["ground_truth"].get("min_peptides", 0),
+            }
+            for name, spec in config["datasets"].items()
+        ],
+        schema_overrides={"positive_down": pl.String},
     )
-    return points.join(beaten, on=["dataset", "score", "method"], how="anti").select(
-        "dataset", "score", "method", on_front=pl.lit(True)
-    ).join(points, on=["dataset", "score", "method"], how="right").with_columns(
-        pl.col("on_front").fill_null(False)
-    ).select("dataset", "score", "method", "pAUC_5", "contrasts", "on_front").sort("dataset", "score", "method")
 
 
 def version_key(version: str) -> tuple[int, ...]:
@@ -140,27 +140,41 @@ def history_timings(history: pl.DataFrame) -> pl.DataFrame:
     )
 
 
-def main(extdata: Path, out_dir: Path, version: str) -> None:
-    out_dir.mkdir(parents=True, exist_ok=True)
-    tables = {name: read_tsv(extdata / file) for name, file in COPIED.items()}
+def main(config_file: Path, extdata: Path, out_dir: Path, version: str) -> None:
+    config = yaml.safe_load(config_file.read_text())
+    run = jobs(config)
+    for folder in ("contrasts", "proteins", "observed"):
+        (out_dir / folder).mkdir(parents=True, exist_ok=True)
+    for dataset in config["datasets"]:
+        contrasts(dataset, [m for d, m in run if d == dataset]).write_parquet(
+            out_dir / "contrasts" / f"{dataset}.parquet", compression="zstd"
+        )
+        for folder in ("proteins", "observed"):
+            pl.read_parquet(RESULTS / folder / f"{dataset}.parquet").write_parquet(
+                out_dir / folder / f"{dataset}.parquet"
+            )
     history = read_tsv(extdata / "score_history.tsv")
-    groups = coverage(tables["scores"], tables["datasets"])
-    tables |= {
-        "coverage": groups,
-        "summary_rank": summary_rank(tables["scores"], groups),
-        "pareto": pareto(tables["scores"]),
+    tables = {
+        "datasets": datasets_table(config),
+        "methods": methods_table(config, run),
+        "method_styles": read_tsv(RESULTS / "method_styles.tsv"),
+        "preprocessing": pl.DataFrame(
+            [{"dataset": name, "step": step} for name, spec in config["datasets"].items() for step in spec["preprocessing"]]
+        ),
+        "prolfqua_changes": read_tsv(extdata / "prolfqua_changes.tsv"),
         "history_hits": history_hits(history),
         "history_timings": history_timings(history),
     }
     for name, table in tables.items():
         table.write_parquet(out_dir / f"{name}.parquet")
-    run = {
+    summary = {
         "prolfquabenchmark": version,
         "written": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "datasets": list(config["datasets"]),
         "tables": sorted(tables),
     }
-    (out_dir / "run.json").write_text(json.dumps(run, indent=2) + "\n")
+    (out_dir / "run.json").write_text(json.dumps(summary, indent=2) + "\n")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
+    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4])

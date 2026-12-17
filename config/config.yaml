@@ -24,7 +24,8 @@ contrasts:
 # ground_truth: patterns on the protein's organism (the one species of its observed features); proteins without one
 # species or with fewer than min_peptides peptides are not scored
 inputs_dir: results/zenodo_benchmark/inputs
-# filter_proteotypic: switch for LFQData$filter_proteotypic() on every dataset whose apb names a proteotypic field
+# filter_proteotypic: switch for LFQData$filter_proteotypic() on every dataset whose apb names a proteotypic field;
+# when on, list the step in those datasets' preprocessing
 filter_proteotypic: false
 datasets:
   IonStar_MaxQuant:
@@ -43,7 +44,6 @@ datasets:
     normalization: robscale_lowcv
     preprocessing: &peptide_preprocessing
       - "Decoys removed; contaminants kept"
-      - "Proteotypic peptides (apb-fasta: the peptide matches one protein of the FASTA)"
       - "Intensities below 4 removed, and the features left without any value"
       - "log2, robust scaling on the low-CV features observed in every sample"
       - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"
@@ -120,7 +120,6 @@ datasets:
     normalization: vsn
     preprocessing:
       - "Decoys removed; contaminants kept"
-      - "Proteotypic peptides (MaxQuant: the peptide is in one protein group; no FASTA)"
       - "Intensities below 4 removed, and the features left without any value"
       - "vsn (variance-stabilizing transformation)"
       - "prolfqua protein models: peptides median-polished to proteins, weighted by the number of peptides"

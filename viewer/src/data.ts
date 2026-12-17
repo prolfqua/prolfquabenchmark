@@ -1,7 +1,10 @@
 import { parquetReadObjects } from 'hyparquet'
 import { compressors } from 'hyparquet-compressors'
+import type { ContrastRow, ObservedRow } from './scoring/dataset.js'
+import type { ProteinRow, Switches } from './scoring/ground-truth.js'
 
-// The tables the pipeline writes for the viewer (workflow/scripts/viewer_tables.py), one Parquet file each.
+// The tables the pipeline writes for the viewer (workflow/scripts/viewer_tables.py), one Parquet file each, and the
+// scores the viewer computes from them (src/scoring).
 
 export interface ScoreRow {
   model_name: string
@@ -29,7 +32,8 @@ export interface ScoreRow {
   level: string
   tool_version: string
 }
-export interface CurveRow { dataset: string; method: string; curve: string; score: string; x: number; y: number }
+/** y: null before the first point of the curve */
+export interface CurveRow { dataset: string; method: string; curve: string; score: string; x: number; y: number | null }
 export interface MethodRow {
   dataset: string
   method: string
@@ -42,14 +46,25 @@ export interface MethodRow {
   fit_max_rss_mb: number | null
 }
 export interface MethodStyle { method: string; family: string; colour: string; shape: number; linetype: string }
+/** A dataset and its ground truth: labels and organism patterns of the changed and unchanged proteins. */
 export interface DatasetRow {
   dataset: string
   input_file: string
   description: string
   positive: string
+  positive_pattern: string
+  /** pattern of the positives expected to decrease */
+  positive_down: string | null
   negative: string
-  /** proteins with fewer peptides are fitted but not scored */
+  negative_pattern: string
+  /** the peptides a protein needs to be scored by default (config) */
   min_peptides: number
+}
+/** A dataset as scored under the switches: `min_peptides` and `contaminants` are theirs. */
+export interface DatasetView extends DatasetRow {
+  /** contaminants scored */
+  contaminants: boolean
+  /** protein and contrast pairs with an observed value in a compared group, among the scored proteins */
   n_observed: number
 }
 export interface PreprocessingRow { dataset: string; step: string }
@@ -109,22 +124,29 @@ export interface HistoryTiming {
 export interface ChangeRow { version: string; anchor: string; change: string; methods: string }
 export interface Run { prolfquabenchmark: string; written: string; tables: string[] }
 
-export interface Benchmark {
+/** The tables of the run that do not depend on the switches. */
+export interface Tables {
   run: Run
-  scores: ScoreRow[]
-  curves: CurveRow[]
   methods: MethodRow[]
   methodStyles: MethodStyle[]
   datasets: DatasetRow[]
   preprocessing: PreprocessingRow[]
+  historyHits: HistoryHit[]
+  historyTimings: HistoryTiming[]
+  changes: ChangeRow[]
+}
+
+/** What the pages show: the tables and the scores of the datasets scored so far, under `switches`. */
+export interface Benchmark extends Omit<Tables, 'datasets'> {
+  switches: Switches
+  datasets: DatasetView[]
+  scores: ScoreRow[]
+  curves: CurveRow[]
   samePairs: SamePairsRow[]
   addedPairs: AddedPairsRow[]
   coverage: CoverageRow[]
   summaryRank: RankRow[]
   pareto: ParetoRow[]
-  historyHits: HistoryHit[]
-  historyTimings: HistoryTiming[]
-  changes: ChangeRow[]
 }
 
 /** Parquet INT64 columns arrive as bigint; the tables hold counts, which fit a number. */
@@ -146,43 +168,31 @@ async function table<T> (base: URL, name: string): Promise<T[]> {
   return rows.map(row => plainNumbers(row) as T)
 }
 
-/** Every table of the run in `base` (the folder of run.json). */
-export async function loadBenchmark (base: URL): Promise<Benchmark> {
+/** The tables of the run in `base` (the folder of run.json). */
+export async function loadTables (base: URL): Promise<Tables> {
   const run = await (await fetchOk(new URL('run.json', base))).json() as Run
-  const [
-    scores, curves, methods, methodStyles, datasets, preprocessing, samePairs, addedPairs, coverage, summaryRank,
-    pareto, historyHits, historyTimings, changes
-  ] = await Promise.all([
-    table<ScoreRow>(base, 'scores'),
-    table<CurveRow>(base, 'curves'),
+  const [methods, methodStyles, datasets, preprocessing, historyHits, historyTimings, changes] = await Promise.all([
     table<MethodRow>(base, 'methods'),
     table<MethodStyle>(base, 'method_styles'),
     table<DatasetRow>(base, 'datasets'),
     table<PreprocessingRow>(base, 'preprocessing'),
-    table<SamePairsRow>(base, 'same_pairs'),
-    table<AddedPairsRow>(base, 'added_pairs'),
-    table<CoverageRow>(base, 'coverage'),
-    table<RankRow>(base, 'summary_rank'),
-    table<ParetoRow>(base, 'pareto'),
     table<HistoryHit>(base, 'history_hits'),
     table<HistoryTiming>(base, 'history_timings'),
     table<ChangeRow>(base, 'prolfqua_changes')
   ])
-  return {
-    run,
-    scores,
-    curves,
-    methods,
-    methodStyles,
-    datasets,
-    preprocessing,
-    samePairs,
-    addedPairs,
-    coverage,
-    summaryRank,
-    pareto,
-    historyHits,
-    historyTimings,
-    changes
-  }
+  return { run, methods, methodStyles, datasets, preprocessing, historyHits, historyTimings, changes }
+}
+
+/** A dataset's proteins and observed pairs (small tables). */
+export async function loadProteins (base: URL, dataset: string): Promise<{ proteins: ProteinRow[]; observed: ObservedRow[] }> {
+  const [proteins, observed] = await Promise.all([
+    table<ProteinRow>(base, `proteins/${dataset}`),
+    table<ObservedRow>(base, `observed/${dataset}`)
+  ])
+  return { proteins, observed }
+}
+
+/** The contrasts of every method fitted to a dataset (0.5 to 8 MB). */
+export async function loadContrasts (base: URL, dataset: string): Promise<ContrastRow[]> {
+  return await table<ContrastRow>(base, `contrasts/${dataset}`)
 }

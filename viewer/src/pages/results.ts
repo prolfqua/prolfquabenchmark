@@ -1,6 +1,6 @@
 import { html } from '../shared/lit.js'
 import type { TemplateResult } from '../shared/lit.js'
-import type { Benchmark, DatasetRow, ScoreRow } from '../data.js'
+import type { Benchmark, DatasetView, ScoreRow } from '../data.js'
 import { axisTitles, facetGrid } from '../facets.js'
 import { paddedRange, placeLabels } from '../labels.js'
 import type { Data, Layout, Shape } from '../shared/plotly.js'
@@ -47,7 +47,7 @@ function allMethodsView (rows: ScoreRow[], styles: Styles, datasets: string[], c
     caption=${`True positives at an FDR of 5% and, in parentheses, the false discovery proportion FDP = FP / (TP + FP) of every method on every dataset, all contrasts of a dataset pooled; empty where the dataset does not provide the method's input; prolfqua methods without their prolfqua_ prefix. Top row, all datasets: the true and false positives summed over the datasets the method ran on, with their number where it ran on fewer than ${datasets.length}, and the FDP of those sums. FDR as reported by each method; an FDP above 5% means more false discoveries than the FDR allows.`}></bench-table>`
 }
 
-function dataView (benchmark: Benchmark, dataset: DatasetRow): TemplateResult {
+function dataView (benchmark: Benchmark, dataset: DatasetView): TemplateResult {
   const steps = benchmark.preprocessing.filter(row => row.dataset === dataset.dataset)
   const methods = benchmark.methods.filter(row => row.dataset === dataset.dataset)
   return html`
@@ -65,7 +65,7 @@ function dataView (benchmark: Benchmark, dataset: DatasetRow): TemplateResult {
       .rows=${methods}></bench-table>`
 }
 
-function scoresView (benchmark: Benchmark, dataset: DatasetRow, pooledText: string): TemplateResult {
+function scoresView (benchmark: Benchmark, dataset: DatasetView, pooledText: string): TemplateResult {
   const rows = benchmark.scores.filter(row => row.dataset === dataset.dataset && row.contrast === 'all')
   const byModel = pivot(rows, row => row.model_name, row => row.score, row => row)
   const tableRows = [...byModel].map(([model, scores]) => ({
@@ -99,7 +99,7 @@ const PARETO_TABS = [
 
 /** Three sub-tabs: the Pareto front, what each front step adds, the methods on the same contrasts. */
 function paretoView (
-  benchmark: Benchmark, styles: Styles, dataset: DatasetRow, pooledText: string, part: string | undefined,
+  benchmark: Benchmark, styles: Styles, dataset: DatasetView, pooledText: string, part: string | undefined,
   select: (key: string) => void
 ): TemplateResult {
   const active = PARETO_TABS.find(([key]) => key === part)?.[0] ?? 'front'
@@ -112,7 +112,7 @@ function paretoView (
 }
 
 /** pAUC_5 against contrasts computed, with the Pareto front. */
-function frontPlot (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, pooledText: string): TemplateResult {
+function frontPlot (benchmark: Benchmark, styles: Styles, dataset: DatasetView, pooledText: string): TemplateResult {
   const points = benchmark.pareto.filter(row => row.dataset === dataset.dataset)
   const grid = facetGrid([...RANKING_SCORES], 1, FRONT_HEIGHT)
   axisTitles(grid, 'pAUC_5 (all contrasts pooled)', 'contrasts computed')
@@ -154,7 +154,7 @@ function frontPlot (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, p
 }
 
 /** Per front set, the methods that compute all of its contrasts, scored on these contrasts only: one row per method. */
-function samePairsPlot (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, pooledText: string): TemplateResult {
+function samePairsPlot (benchmark: Benchmark, styles: Styles, dataset: DatasetView, pooledText: string): TemplateResult {
   const rows = benchmark.samePairs.filter(row => row.dataset === dataset.dataset && row.score === 'scaled.p_value')
   if (rows.length === 0) return html`<p class="caption">No same-contrast scores on ${dataset.dataset}.</p>`
   const panels = [...new Map(rows.map(row => [`${row.front_method}: ${row.contrasts} contrasts`, row]))]
@@ -202,7 +202,7 @@ function samePairsPlot (benchmark: Benchmark, styles: Styles, dataset: DatasetRo
 type AddedRow = Benchmark['addedPairs'][number]
 
 /** The pairs each larger front set adds, then the calls at FDR 5% of every method on them. */
-function addedView (benchmark: Benchmark, dataset: DatasetRow): TemplateResult {
+function addedView (benchmark: Benchmark, dataset: DatasetView): TemplateResult {
   const rows = benchmark.addedPairs.filter(row => row.dataset === dataset.dataset)
   if (rows.length === 0) {
     return html`<p class="caption">No added pairs on ${dataset.dataset}: its Pareto front (ranking by scaled.p_value)
@@ -216,7 +216,9 @@ function addedView (benchmark: Benchmark, dataset: DatasetRow): TemplateResult {
   const positives = (step: AddedRow) => step.TP + step.FN
   const negatives = (step: AddedRow) => step.FP + step.TN
   const notScored = (step: AddedRow) => step.added - positives(step) - negatives(step)
-  const unscoredRule = `proteins with fewer than ${dataset.min_peptides} peptides, or whose species is neither ` +
+  const peptides = `${dataset.min_peptides} peptide${dataset.min_peptides === 1 ? '' : 's'}`
+  const unscoredRule = `proteins with fewer than ${peptides}, ` +
+    `${dataset.contaminants ? '' : 'contaminants, '}or whose species is neither ` +
     `${dataset.positive} nor ${dataset.negative} (another species, several or none)`
 
   // first bar: the scored pairs of the smallest front set, its contrasts computed; then one bar per step
@@ -240,7 +242,8 @@ function addedView (benchmark: Benchmark, dataset: DatasetRow): TemplateResult {
   const parts: [string, string, (bar: Bar) => number, string][] = [
     [`${dataset.positive} (changed)`, '#1b9e77', bar => bar.changed, 'scored'],
     [`${dataset.negative} (unchanged)`, FRONT, bar => bar.unchanged, 'scored'],
-    [`not scored: fewer than ${dataset.min_peptides} peptides, or species neither ${dataset.positive} nor ${dataset.negative}`,
+    [`not scored: fewer than ${peptides}, ${dataset.contaminants ? '' : 'contaminants, '}` +
+      `or species neither ${dataset.positive} nor ${dataset.negative}`,
       '#bbbbbb', bar => bar.unscored, unscoredRule],
     ['dropped', '#555555', bar => -bar.dropped, 'pairs of the smaller set that the larger one does not compute']
   ]
@@ -290,7 +293,7 @@ function addedView (benchmark: Benchmark, dataset: DatasetRow): TemplateResult {
       caption=${`What the methods do with the scored pairs each step adds, on ${dataset.dataset}; the not-scored pairs (${unscoredRule}) are left out. One panel per step, rows: the methods that compute every pair of the larger set, ordered by true positives. Right of zero the added ${dataset.positive} pairs, called at an FDR of 5% (TP) or not (FN); left of zero the added ${dataset.negative} pairs, called (FP) or not (TN). FDR as each method reports it.`}></bench-plot>`
 }
 
-function rocView (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, pooledText: string): TemplateResult {
+function rocView (benchmark: Benchmark, styles: Styles, dataset: DatasetView, pooledText: string): TemplateResult {
   const curves = benchmark.curves.filter(row => row.dataset === dataset.dataset && row.curve === 'ROC')
   const grid = facetGrid([...RANKING_SCORES], 3, 460)
   axisTitles(grid, 'false positive rate', 'true positive rate')
@@ -313,7 +316,7 @@ function rocView (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, poo
     caption=${`ROC curves on ${dataset.dataset}, ${pooledText}. y: fraction of ${dataset.positive} proteins (changed) ranked above a threshold, the true positive rate; x: fraction of ${dataset.negative} proteins (unchanged) above it, the false positive rate, shown up to 0.2. One curve per method; panels rank by fold change, scaled p-value and t statistic.`}></bench-plot>`
 }
 
-function calibrationView (benchmark: Benchmark, styles: Styles, dataset: DatasetRow, pooledText: string): TemplateResult {
+function calibrationView (benchmark: Benchmark, styles: Styles, dataset: DatasetView, pooledText: string): TemplateResult {
   const curves = benchmark.curves.filter(row => row.dataset === dataset.dataset && row.curve === 'FDP')
   const traces: Data[] = styles.sort(curves.map(row => row.method)).map(method => {
     const line = curves.filter(row => row.method === method)
@@ -342,6 +345,13 @@ const VIEWS = [
   ['roc', 'ROC'],
   ['calibration', 'Calibration']
 ] as const
+
+/** The datasets a results route shows: all for the all-methods view, else its one dataset (the first by default). */
+export function resultsDatasets (parts: string[], datasets: string[]): string[] {
+  const view = VIEWS.find(([key]) => key === parts[0])?.[0] ?? ALL
+  if (view === ALL) return datasets
+  return [datasets.includes(parts[1]) ? parts[1] : datasets[0]]
+}
 
 /** APB Studio's workspace: the datasets in the sidebar on the left, the view tabs on top of the view. */
 function workspace (sidebar: TemplateResult, viewTabs: TemplateResult, body: TemplateResult): TemplateResult {

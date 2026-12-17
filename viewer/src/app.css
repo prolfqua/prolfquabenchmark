@@ -42,6 +42,16 @@ code { font-size: 12px; }
 
 .brand { flex: 1 1 auto; margin: 0; font-size: 14px; font-weight: 650; }
 
+.switches {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.switches label { display: inline-flex; gap: 6px; align-items: center; }
+.switches select { font: inherit; }
+
 .bar .status {
   flex: 0 1 auto;
   color: var(--muted);

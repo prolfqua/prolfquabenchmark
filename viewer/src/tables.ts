@@ -1,6 +1,6 @@
 import type { ScoreRow } from './data.js'
 
-// Reshaping for display: the viewer filters, pivots and formats the tables; it computes no scores.
+// Reshaping for display: the pages filter, pivot and format the scores (src/scoring computes them).
 
 export const RANKING_SCORES = ['log_fc', 'scaled.p_value', 't_statistic'] as const
 

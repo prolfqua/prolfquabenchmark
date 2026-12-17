@@ -170,12 +170,54 @@ rule export:
         "Rscript {input.script} {input.config} inst/extdata {input.scores} > {log} 2>&1"
 
 
-# The tables of the viewer (viewer/), as Parquet: the exported benchmark tables and the score history, plus the
-# coverage groups, ranks, Pareto fronts and history hits the viewer shows
+# The proteins of a dataset (organism, number of peptides, contaminant flag) and its protein and contrast pairs observed
+# in a compared group, which the viewer scores with
+rule protein_tables:
+    input:
+        script="workflow/scripts/protein_tables.R",
+        common="workflow/scripts/common.R",
+        prepared=f"{PREPARED}/{{dataset}}",
+    output:
+        proteins=f"{RESULTS}/proteins/{{dataset}}.parquet",
+        observed=f"{RESULTS}/observed/{{dataset}}.parquet",
+    params:
+        packages=lambda w: {"prolfqua": PACKAGES["prolfqua"]},
+        contrasts=lambda w: config["contrasts"][DATASETS[w.dataset]["contrasts"]],
+    log:
+        f"{LOGS}/protein_tables_{{dataset}}.log",
+    shell:
+        f"Rscript {{input.script}} {CONFIG_FILE} {{wildcards.dataset}} {{input.prepared}} {{output.proteins}} "
+        "{output.observed} > {log} 2>&1"
+
+
+# Colour, point shape and line type of every method (from prolfqua's facade styles)
+rule method_styles:
+    input:
+        script="workflow/scripts/method_styles.R",
+        common="workflow/scripts/common.R",
+    output:
+        f"{RESULTS}/method_styles.tsv",
+    params:
+        packages=lambda w: {"prolfqua": PACKAGES["prolfqua"]},
+        methods=list(METHODS),
+    log:
+        f"{LOGS}/method_styles.log",
+    shell:
+        f"Rscript {{input.script}} {CONFIG_FILE} {{output}} > {{log}} 2>&1"
+
+
+# The tables of the viewer (viewer/), as Parquet: per dataset the contrasts of every method, its proteins and observed
+# pairs, which the viewer scores; the datasets, methods, styles and preprocessing; the score history
 rule viewer_tables:
     input:
         script="workflow/scripts/viewer_tables.py",
-        tables=rules.export.output,
+        config=CONFIG_FILE,
+        contrasts=[f"{RESULTS}/contrasts/{dataset}/{method}/contrasts.parquet" for dataset, method in JOBS],
+        metadata=[f"{RESULTS}/contrasts/{dataset}/{method}/metadata.yaml" for dataset, method in JOBS],
+        fit_times=[f"{RESULTS}/benchmarks/{dataset}/{method}.tsv" for dataset, method in JOBS],
+        proteins=[f"{RESULTS}/proteins/{dataset}.parquet" for dataset in DATASETS],
+        observed=[f"{RESULTS}/observed/{dataset}.parquet" for dataset in DATASETS],
+        method_styles=f"{RESULTS}/method_styles.tsv",
         history="inst/extdata/score_history.tsv",
         changes="inst/extdata/prolfqua_changes.tsv",
     output:
@@ -185,7 +227,7 @@ rule viewer_tables:
     log:
         f"{LOGS}/viewer_tables.log",
     shell:
-        "python {input.script} inst/extdata {output} {params.version} > {log} 2>&1"
+        "python {input.script} {input.config} inst/extdata {output} {params.version} > {log} 2>&1"
 
 
 # The methods of `simulation` in the config on simulated missingness; read by vignettes/Missingness_simulation.qmd
@@ -241,13 +283,14 @@ rule time_steps:
         f"Rscript {{input.script}} {CONFIG_FILE} {RESULTS}/timing > {{log}} 2>&1"
 
 
-# Appends the scores and step timings of the installed prolfqua to inst/extdata/score_history.tsv, dated today;
-# refuses a recorded version unless run with --config replace=true (make score-history REPLACE=1)
+# Appends the scores (the viewer's scoring, viewer/src/scoring, at the config's switches) and step timings of the
+# installed prolfqua to inst/extdata/score_history.tsv, dated today; refuses a recorded version unless run with
+# --config replace=true (make score-history REPLACE=1). Needs the viewer's npm packages (make sync-web).
 rule score_history:
     input:
-        script="workflow/scripts/update_score_history.R",
-        common="workflow/scripts/common.R",
-        scores=SCORES,
+        script="viewer/scripts/score-history.ts",
+        scoring=expand("viewer/src/scoring/{name}.ts", name=glob_wildcards("viewer/src/scoring/{name}.ts").name),
+        tables=VIEWER_DATA,
         timing=f"{RESULTS}/timing/history_rows.tsv",
     output:
         touch(f"{RESULTS}/history/prolfqua_{PROLFQUA_VERSION}.done"),
@@ -257,5 +300,5 @@ rule score_history:
     log:
         f"{LOGS}/score_history.log",
     shell:
-        "Rscript {input.script} inst/extdata/score_history.tsv {input.timing} {params.replace} {params.version} "
-        "today {input.scores} > {log} 2>&1"
+        "viewer/node_modules/.bin/tsx {input.script} {input.tables} inst/extdata/score_history.tsv {input.timing} "
+        "{params.replace} {params.version} today > {log} 2>&1"

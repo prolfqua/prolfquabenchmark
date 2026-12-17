@@ -1,3 +1,11 @@
+# prolfquabenchmark 0.5.0
+
+- The viewer computes every score from the methods' contrasts (`viewer/src/scoring`): AUC, pAUC, AP, true and false positives at FDR 5%, 10% and 25%, ROC and FDP curves, the Pareto fronts, same and added pairs, coverage groups and ranks. Its scores equal those of the R code on all 216 fits.
+- Viewer, switches in the header bar: proteins scored with at least 1 or 2 peptides (the config's 2 by default), contaminants scored or left out; Overview, Summary and Benchresults show the scores of that setting. A dataset's tables are read when a page first shows it; All methods and Summary read all 12 (49 MB).
+- Rule `viewer_tables` writes per dataset the contrasts of every method, its proteins (organism, peptides, contaminant flag; new rule `protein_tables`) and the protein and contrast pairs observed in a compared group, instead of the score tables; method styles come from the new rule `method_styles`.
+- `make score-history` scores with the viewer's code, run by Node (`make sync-web` first). The score history rows of prolfqua 1.33.5 are rerun on the benchmark without the proteotypic filter.
+- The config's preprocessing steps no longer list the proteotypic filter, which is off.
+
 # prolfquabenchmark 0.4.1
 
 - New TypeScript viewer (`viewer/`; Vite, Lit, Plotly, Tabulator, the stack of APB Studio's viewers): Overview, Summary, Benchresults with one view per dataset (Data, Scores, Pareto front and added pairs, ROC, Calibration), Methods and Score history, the pages of the `Benchmark_results` and `Score_history` vignettes. It reads Parquet tables only and computes no scores; `make serve-web` serves it, `make build-web` builds it with its tables into `viewer/dist`.
