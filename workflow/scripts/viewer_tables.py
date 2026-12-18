@@ -1,7 +1,8 @@
 """Write the tables the viewer reads, as Parquet, into <out_dir>; the viewer computes every score from them.
 
-Per dataset (folders contrasts/, proteins/, observed/): the contrasts of every method fitted to it, one table, the
-methods in config order and each method's rows in the order of its fit (ties rank by that order); its proteins
+One flat folder, as a version of the Zenodo results record holds it (zenodo_results.py). Per dataset
+(contrasts_<dataset>, proteins_<dataset>, observed_<dataset>): the contrasts of every method fitted to it, one table,
+the methods in config order and each method's rows in the order of its fit (ties rank by that order); its proteins
 (organism, number of peptides, contaminant flag; results/proteins/) and the protein and contrast pairs observed in a
 compared group (results/observed/). Tables of the run: datasets (labels and patterns of the ground truth, from the
 config), methods (tool version, level, input, fit time), method_styles, preprocessing, prolfqua_changes, the true
@@ -158,15 +159,14 @@ def history_timings(history: pl.DataFrame) -> pl.DataFrame:
 def main(config_file: Path, tables_dir: Path, out_dir: Path, version: str) -> None:
     config = yaml.safe_load(config_file.read_text())
     run = jobs(config)
-    for folder in ("contrasts", "proteins", "observed"):
-        (out_dir / folder).mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     for dataset in config["datasets"]:
         contrasts(dataset, [m for d, m in run if d == dataset]).write_parquet(
-            out_dir / "contrasts" / f"{dataset}.parquet", compression="zstd"
+            out_dir / f"contrasts_{dataset}.parquet", compression="zstd"
         )
         for folder in ("proteins", "observed"):
             pl.read_parquet(RESULTS / folder / f"{dataset}.parquet").write_parquet(
-                out_dir / folder / f"{dataset}.parquet"
+                out_dir / f"{folder}_{dataset}.parquet"
             )
     history = read_tsv(tables_dir / "score_history.tsv")
     tables = {

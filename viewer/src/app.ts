@@ -3,8 +3,8 @@ import './components.js'
 import './shared/attribution.js'
 import { LitElement, html, nothing } from './shared/lit.js'
 import type { TemplateResult } from './shared/lit.js'
-import { loadTables } from './data.js'
-import type { Benchmark } from './data.js'
+import { loadTables, localSource, zenodoSource } from './data.js'
+import type { Benchmark, Source } from './data.js'
 import { historyPage } from './pages/history.js'
 import { methodsPage } from './pages/methods.js'
 import { overviewPage } from './pages/overview.js'
@@ -17,9 +17,11 @@ import type { Switches } from './scoring/ground-truth.js'
 import { BenchmarkStore } from './store.js'
 import type { Simulations } from './store.js'
 import { Styles } from './style.js'
+import zenodo from '../zenodo.json'
 
-// The benchmark viewer: reads the tables of one pipeline run (data/, rule viewer_tables), scores the datasets a page
-// shows under the switches in the header bar, and shows them; the page and its view are in the URL hash.
+// The benchmark viewer: reads the tables of one pipeline run (rule viewer_tables), scores the datasets a page shows
+// under the switches in the header bar, and shows them; the page and its view are in the URL hash. The site reads the
+// latest version of the Zenodo results record (viewer/zenodo.json), the dev server results/viewer/data.
 export class BenchApp extends LitElement {
   static properties = {
     benchmark: { attribute: false },
@@ -31,6 +33,7 @@ export class BenchApp extends LitElement {
   }
 
   store?: BenchmarkStore
+  source?: Source
   styles?: Styles
   /** the benchmark of the current route and switches; undefined while it is read and scored */
   benchmark?: Benchmark
@@ -62,10 +65,14 @@ export class BenchApp extends LitElement {
 
   private async load (): Promise<void> {
     try {
-      const tables = await loadTables(new URL('data/', document.baseURI))
+      const source = import.meta.env.DEV
+        ? localSource(new URL('data/', document.baseURI))
+        : await zenodoSource(zenodo.concept)
+      const tables = await loadTables(source)
       const minimum = [...new Set(tables.datasets.map(row => row.min_peptides))]
       if (minimum.length !== 1) throw new Error(`the datasets need different numbers of peptides: ${minimum.join(', ')}`)
-      this.store = new BenchmarkStore(new URL('data/', document.baseURI), tables)
+      this.store = new BenchmarkStore(source, tables)
+      this.source = source
       this.styles = new Styles(tables.methodStyles)
       this.switches = { peptides: minimum[0], contaminants: true }
       await this.refresh()
@@ -158,8 +165,13 @@ export class BenchApp extends LitElement {
   }
 
   render (): TemplateResult {
-    const { benchmark, styles, store, switches } = this
-    const provenance = store ? `prolfquabenchmark ${store.tables.run.prolfquabenchmark} · tables ${store.tables.run.written}` : ''
+    const { benchmark, styles, store, switches, source } = this
+    const record = source?.record
+    const provenance = store
+      ? html`prolfquabenchmark ${store.tables.run.prolfquabenchmark} · tables ${store.tables.run.written}${record
+        ? html` · <a href=${record.link}>Zenodo ${record.doi}</a>`
+        : ' · local tables'}`
+      : ''
     return html`
       <header class="bar">
         <h1 class="brand">prolfqua benchmark</h1>

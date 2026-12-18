@@ -4,8 +4,9 @@ import type { ContrastRow, ObservedRow } from './scoring/dataset.js'
 import type { ProteinRow, Switches } from './scoring/ground-truth.js'
 import type { SimulatedPValue, SimulationJob } from './scoring/simulation.js'
 
-// The tables the pipeline writes for the viewer (workflow/scripts/viewer_tables.py), one Parquet file each, and the
-// scores the viewer computes from them (src/scoring).
+// The tables the pipeline writes for the viewer (workflow/scripts/viewer_tables.py), one Parquet file each, read from
+// the latest version of the Zenodo results record or, on the dev server, from results/viewer/data; and the scores the
+// viewer computes from them (src/scoring).
 
 export interface ScoreRow {
   model_name: string
@@ -186,57 +187,93 @@ export function plainNumbers (row: Record<string, unknown>): Record<string, unkn
 
 async function fetchOk (url: URL): Promise<Response> {
   const response = await fetch(url, { cache: 'no-cache' })
-  if (!response.ok) throw new Error(`${url.pathname}: HTTP ${response.status}`)
+  if (!response.ok) throw new Error(`${url.href}: HTTP ${response.status}`)
   return response
 }
 
-async function table<T> (base: URL, name: string): Promise<T[]> {
-  const response = await fetchOk(new URL(`${name}.parquet`, base))
+/** Where the files of a run are: `url` gives a file's URL; `record`, the Zenodo version they come from, if any. */
+export interface Source {
+  url: (file: string) => URL
+  record?: { doi: string; link: string; version: string }
+}
+
+/** The files in `base`: results/viewer/data, as the dev server serves it. */
+export function localSource (base: URL): Source {
+  return { url: file => new URL(file, base) }
+}
+
+interface ZenodoRecord {
+  doi: string
+  metadata: { version: string }
+  links: { self_html: string }
+  files: { key: string; links: { self: string } }[]
+}
+
+/** The files of the latest published version of the Zenodo record with concept record id `concept`. */
+export async function zenodoSource (concept: string): Promise<Source> {
+  const latest = new URL(`https://zenodo.org/api/records/${concept}/versions/latest`)
+  const record = await (await fetchOk(latest)).json() as ZenodoRecord
+  const files = new Map(record.files.map(file => [file.key, file.links.self]))
+  return {
+    url: file => {
+      const link = files.get(file)
+      if (link === undefined) throw new Error(`${record.links.self_html} has no file ${file}`)
+      return new URL(link)
+    },
+    record: { doi: record.doi, link: record.links.self_html, version: record.metadata.version }
+  }
+}
+
+async function table<T> (source: Source, name: string): Promise<T[]> {
+  const response = await fetchOk(source.url(`${name}.parquet`))
   const rows = await parquetReadObjects({ file: await response.arrayBuffer(), compressors })
   return rows.map(row => plainNumbers(row) as T)
 }
 
-/** The tables of the run in `base` (the folder of run.json). */
-export async function loadTables (base: URL): Promise<Tables> {
-  const run = await (await fetchOk(new URL('run.json', base))).json() as Run
+/** The tables of the run that do not depend on the switches. */
+export async function loadTables (source: Source): Promise<Tables> {
+  const run = await (await fetchOk(source.url('run.json'))).json() as Run
   const [methods, methodStyles, datasets, preprocessing, historyHits, historyTimings, changes] = await Promise.all([
-    table<MethodRow>(base, 'methods'),
-    table<MethodStyle>(base, 'method_styles'),
-    table<DatasetRow>(base, 'datasets'),
-    table<PreprocessingRow>(base, 'preprocessing'),
-    table<HistoryHit>(base, 'history_hits'),
-    table<HistoryTiming>(base, 'history_timings'),
-    table<ChangeRow>(base, 'prolfqua_changes')
+    table<MethodRow>(source, 'methods'),
+    table<MethodStyle>(source, 'method_styles'),
+    table<DatasetRow>(source, 'datasets'),
+    table<PreprocessingRow>(source, 'preprocessing'),
+    table<HistoryHit>(source, 'history_hits'),
+    table<HistoryTiming>(source, 'history_timings'),
+    table<ChangeRow>(source, 'prolfqua_changes')
   ])
   return { run, methods, methodStyles, datasets, preprocessing, historyHits, historyTimings, changes }
 }
 
 /** A dataset's proteins and observed pairs (small tables). */
-export async function loadProteins (base: URL, dataset: string): Promise<{ proteins: ProteinRow[]; observed: ObservedRow[] }> {
+export async function loadProteins (
+  source: Source,
+  dataset: string
+): Promise<{ proteins: ProteinRow[]; observed: ObservedRow[] }> {
   const [proteins, observed] = await Promise.all([
-    table<ProteinRow>(base, `proteins/${dataset}`),
-    table<ObservedRow>(base, `observed/${dataset}`)
+    table<ProteinRow>(source, `proteins_${dataset}`),
+    table<ObservedRow>(source, `observed_${dataset}`)
   ])
   return { proteins, observed }
 }
 
 /** The contrasts of every method fitted to a dataset (0.5 to 8 MB). */
-export async function loadContrasts (base: URL, dataset: string): Promise<ContrastRow[]> {
-  return await table<ContrastRow>(base, `contrasts/${dataset}`)
+export async function loadContrasts (source: Source, dataset: string): Promise<ContrastRow[]> {
+  return await table<ContrastRow>(source, `contrasts_${dataset}`)
 }
 
 /** The tables of the simulations (the missingness p-values: about 6 MB). */
-export async function loadSimulations (base: URL): Promise<{
+export async function loadSimulations (source: Source): Promise<{
   pValues: SimulatedPValue[]
   jobs: SimulationJob[]
   cells: MissingCell[]
   calibration: CalibrationRow[]
 }> {
   const [pValues, jobs, cells, calibration] = await Promise.all([
-    table<SimulatedPValue>(base, 'missingness_p_values'),
-    table<SimulationJob>(base, 'missingness_jobs'),
-    table<MissingCell>(base, 'missingness_cells'),
-    table<CalibrationRow>(base, 'calibration')
+    table<SimulatedPValue>(source, 'missingness_p_values'),
+    table<SimulationJob>(source, 'missingness_jobs'),
+    table<MissingCell>(source, 'missingness_cells'),
+    table<CalibrationRow>(source, 'calibration')
   ])
   return { pValues, jobs, cells, calibration }
 }

@@ -25,12 +25,16 @@ A method is added in `config/config.yaml` (a prolfqua facade needs no new code);
 
 `viewer/` (TypeScript, Vite, Lit, Plotly, Tabulator, hyparquet) reads the pipeline's tables and computes every score in the browser: AUC and partial AUC, true and false positives at an FDR of 5%, 10% and 25%, ROC and FDP curves, Pareto fronts, methods on the same protein and contrast pairs. Switches choose the proteins scored: at least 1 or 2 peptides, contaminants scored or not.
 
+The site reads the tables from the latest version of the Zenodo results record, [10.5281/zenodo.25397177](https://doi.org/10.5281/zenodo.25397177); each approved run is one version. `make zenodo-draft` uploads `results/viewer/data` as a draft version, `make zenodo-publish` publishes it once the run is checked (with `make serve-web`, on the local tables).
+
 ```bash
 make sync-web           # install the viewer's npm packages
 make test-web           # type-check and test
 make serve-web          # serve it on results/viewer/data
-make build-web          # viewer/dist: the whole site, with its tables
+make build-web          # viewer/dist: the site; it reads the latest Zenodo version
 make deploy-web         # build, then publish viewer/dist on GitHub Pages (branch gh-pages)
+make zenodo-draft       # results/viewer/data as a draft version of the Zenodo results record
+make zenodo-publish     # publish that draft: the site shows it
 ```
 
 The source of the prolfqua article (`paper.Rmd`) and its supplement moved to [prolfquarticle2023](https://github.com/prolfqua/prolfquarticle2023).

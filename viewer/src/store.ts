@@ -1,5 +1,5 @@
 import { loadContrasts, loadProteins, loadSimulations } from './data.js'
-import type { Benchmark, CalibrationRow, DatasetView, MissingCell, Tables } from './data.js'
+import type { Benchmark, CalibrationRow, DatasetView, MissingCell, Source, Tables } from './data.js'
 import { prepareDataset } from './scoring/dataset.js'
 import type { DatasetData, ObservedRow } from './scoring/dataset.js'
 import { labelProteins } from './scoring/ground-truth.js'
@@ -27,11 +27,11 @@ export class BenchmarkStore {
 
   private simulationTables?: Promise<Simulations>
 
-  constructor (private readonly base: URL, readonly tables: Tables) {}
+  constructor (private readonly source: Source, readonly tables: Tables) {}
 
   /** The simulation tables, read and scored once. */
   simulations (): Promise<Simulations> {
-    this.simulationTables ??= loadSimulations(this.base).then(({ pValues, jobs, cells, calibration }) =>
+    this.simulationTables ??= loadSimulations(this.source).then(({ pValues, jobs, cells, calibration }) =>
       ({ scores: simulationScores(pValues, jobs), cells, calibration }))
     return this.simulationTables
   }
@@ -45,7 +45,7 @@ export class BenchmarkStore {
   private proteinTables (dataset: string): Promise<ProteinTables> {
     let tables = this.proteins.get(dataset)
     if (!tables) {
-      tables = loadProteins(this.base, dataset)
+      tables = loadProteins(this.source, dataset)
         .then(read => ({ ...read, labels: labelProteins(read.proteins, this.truth(dataset)) }))
       this.proteins.set(dataset, tables)
     }
@@ -55,7 +55,7 @@ export class BenchmarkStore {
   private dataset (dataset: string): Promise<DatasetData> {
     let data = this.prepared.get(dataset)
     if (!data) {
-      data = Promise.all([loadContrasts(this.base, dataset), this.proteinTables(dataset)])
+      data = Promise.all([loadContrasts(this.source, dataset), this.proteinTables(dataset)])
         .then(([contrasts, { proteins, observed }]) => prepareDataset(this.truth(dataset), contrasts, proteins, observed))
       this.prepared.set(dataset, data)
     }

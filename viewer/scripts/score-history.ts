@@ -25,7 +25,7 @@ const datasets = await readTable<DatasetTruth>(join(dataDir, 'datasets.parquet')
 const methods = await readTable<MethodRow>(join(dataDir, 'methods.parquet'))
 const scores: ScoreRow[] = []
 for (const truth of datasets) {
-  const table = <T>(folder: string) => readTable<T>(join(dataDir, folder, `${truth.dataset}.parquet`))
+  const table = <T>(prefix: string) => readTable<T>(join(dataDir, `${prefix}_${truth.dataset}.parquet`))
   const data = prepareDataset(
     truth, await table<ContrastRow>('contrasts'), await table<ProteinRow>('proteins'), await table<ObservedRow>('observed')
   )

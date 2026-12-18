@@ -17,8 +17,10 @@ make score-history       # append scores and step timings of the installed prolf
 make sync-web            # viewer: npm ci in viewer/
 make test-web            # viewer: tsc and tests
 make serve-web           # viewer: dev server on results/viewer/data
-make build-web           # viewer: viewer/dist with its tables, the whole site
+make build-web           # viewer: viewer/dist, the site (the app; it reads the tables from Zenodo)
 make deploy-web          # viewer: build, then replace the gh-pages branch (GitHub Pages) with one commit of viewer/dist
+make zenodo-draft        # results/viewer/data as a draft version of the Zenodo results record
+make zenodo-publish      # publish that draft (ask first: it cannot be undone); the site then reads it
 make lint                # lintr on workflow/
 make format              # Air on workflow/
 ```
@@ -26,7 +28,8 @@ make format              # Air on workflow/
 ## Viewer
 
 - `viewer/` (TypeScript, Vite, Lit, Plotly, Tabulator, hyparquet; the stack and look of APB Studio's viewers: `src/shared/` and `app.css` follow its `viewer/src`)
-- It reads the Parquet tables of rule `viewer_tables` (`workflow/scripts/viewer_tables.py`, polars) in `results/viewer/data` (gitignored) and computes every score (`viewer/src/scoring`) from each dataset's contrasts, proteins and observed pairs, under the switches in its header bar (peptides per protein, contaminants scored); `viewer/tests/scoring.test.ts` holds it to R reference scores of Plasma_DIANN under each switch setting (computed by the former R scoring code, kept as fixtures)
+- It reads the Parquet tables of rule `viewer_tables` (`workflow/scripts/viewer_tables.py`, polars), one flat folder `results/viewer/data` (gitignored), and computes every score (`viewer/src/scoring`) from each dataset's contrasts, proteins and observed pairs, under the switches in its header bar (peptides per protein, contaminants scored); `viewer/tests/scoring.test.ts` holds it to R reference scores of Plasma_DIANN under each switch setting (computed by the former R scoring code, kept as fixtures)
+- Where the tables come from: the dev server (`make serve-web`) reads `results/viewer/data`; the built site reads the latest published version of the Zenodo results record, whose concept record id is in `viewer/zenodo.json` (`workflow/scripts/zenodo_results.py`). Each approved run is one version: `make zenodo-draft`, the user checks the run on the dev server, then `make zenodo-publish`. No tables in git, gh-pages included
 - The score history uses the same scoring, run by Node (`viewer/scripts/score-history.ts`, rule `score_history`)
 - Simulations page: the missingness simulation's p-values (rule `simulate_missingness`), scored by `viewer/src/scoring/simulation.ts`, and the calibration counts (rule `simulate_calibration`) next to `tables/calibration_baseline.tsv` (prolfqua 1.18.0)
 - Method colours, shapes and line types come from `workflow/scripts/method_styles.R` (prolfqua's facade styles; table `method_styles`)

@@ -33,11 +33,11 @@ function sitePages (): Plugin {
   }
 }
 
-// The tables come from the pipeline (rule viewer_tables) in results/viewer/data: served as data/ while developing and
-// copied into dist/data by the build, so dist/ is the whole site.
-export default defineConfig({
+// The dev server serves the pipeline's tables (rule viewer_tables, results/viewer/data) as data/; the built site reads
+// them from the latest version of the Zenodo results record, so dist/ holds the app only.
+export default defineConfig(({ command }) => ({
   base: './',
-  publicDir: resolve(import.meta.dirname, '../results/viewer'),
+  publicDir: command === 'serve' ? resolve(import.meta.dirname, '../results/viewer') : false,
   build: { outDir: 'dist', assetsInlineLimit: 0 },
   plugins: [sitePages()]
-})
+}))
