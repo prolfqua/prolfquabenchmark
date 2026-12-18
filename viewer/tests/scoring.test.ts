@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readTable } from '../scripts/node-tables.js'
-import type { AddedPairsRow, CurveRow, MethodRow, SamePairsRow, ScoreRow } from '../src/data.js'
+import type { CurveRow, MethodRow, SamePairsRow, ScoreRow } from '../src/data.js'
 import { area, grid, roundR } from '../src/scoring/confusion.js'
 import { prepareDataset } from '../src/scoring/dataset.js'
 import type { ContrastRow, ObservedRow } from '../src/scoring/dataset.js'
@@ -13,8 +13,26 @@ import { scoreDataset } from '../src/scoring/summary.js'
 // against those prolfquabenchmark's R code computed from the same contrasts (fixtures/Plasma_DIANN/expected), under
 // each combination of the switches.
 
+/** A row of R's added pairs: a step and one method's calls on the pairs it adds. */
+interface AddedPairsRow {
+  dataset: string
+  from_method: string
+  from_contrasts: number
+  to_method: string
+  to_contrasts: number
+  added: number
+  dropped: number
+  method: string
+  TP: number
+  FN: number
+  FP: number
+  TN: number
+}
+
 const FIXTURE = new URL('fixtures/Plasma_DIANN/', import.meta.url).pathname
 const NUMERIC_TOLERANCE = 1e-9
+const added = (step: { positive: number; negative: number; not_scored: number }) =>
+  step.positive + step.negative + step.not_scored
 
 test('trapezoid areas, R rounding and grids as in R', () => {
   // the point at the threshold is left out, as in ms_bench_auc()
@@ -73,19 +91,28 @@ for (const peptides of [1, 2]) {
         row => `${row.method} ${row.curve} ${row.score} ${row.x}`, 'curves')
       assertRows(scored.samePairs, await readTable<SamePairsRow>(`${expected}same_pairs.parquet`),
         row => `${row.score} ${row.front_method} ${row.method}`, 'same pairs')
-      // R's added pairs have no first step (from the empty set to the smallest front set)
-      assertRows(scored.addedPairs.filter(row => row.from_method !== null),
-        await readTable<AddedPairsRow>(`${expected}added_pairs.parquet`),
-        row => `${row.from_method} ${row.to_method} ${row.method}`, 'added pairs')
-      // the first step's pairs are those the smallest front set computes: its scored positives and negatives
-      const first = scored.addedPairs.filter(row => row.from_method === null)
-      const smallest = scored.scores.find(row => row.model_name === first[0].to_method && row.contrast === 'all' &&
+      // R's added pairs: a row per step and method, without the first step (from the empty set to the smallest front set)
+      const [first, ...later] = scored.addedPairs
+      assertRows(later.flatMap(({ calls, positive, negative, not_scored, ...step }) => calls.map(row => ({
+        ...step, added: positive + negative + not_scored, ...row
+      }))), await readTable<AddedPairsRow>(`${expected}added_pairs.parquet`),
+      row => `${row.from_method} ${row.to_method} ${row.method}`, 'added pairs')
+      // the first step adds every pair the smallest front set computes: its scored positives and negatives, and the rest
+      const smallest = data.methods.find(method => method.method === first.to_method)!
+      const pooled = scored.scores.find(row => row.model_name === first.to_method && row.contrast === 'all' &&
         row.score === 'scaled.p_value')!
-      assert.ok(first.some(row => row.method === smallest.model_name))
-      for (const row of first) {
-        assert.equal(row.dropped, 0)
-        assert.equal(row.TP + row.FN, smallest.n_TP)
-        assert.equal(row.FP + row.TN, smallest.n_TN)
+      assert.equal(first.from_method, null)
+      assert.equal(first.dropped, 0)
+      assert.equal(first.positive, pooled.n_TP)
+      assert.equal(first.negative, pooled.n_TN)
+      assert.equal(added(first), smallest.pairs['scaled.p_value'].reduce((sum, flag) => sum + flag, 0))
+      assert.ok(first.calls.some(row => row.method === first.to_method))
+      // every method of a step calls or not each scored pair it adds
+      for (const step of scored.addedPairs) {
+        for (const row of step.calls) {
+          assert.equal(row.TP + row.FN, step.positive, `${step.to_method} ${row.method}`)
+          assert.equal(row.FP + row.TN, step.negative, `${step.to_method} ${row.method}`)
+        }
       }
       const [observed] = await readTable<{ n_observed: number }>(`${expected}n_observed.parquet`)
       assert.equal(scored.nObserved, observed.n_observed)

@@ -78,20 +78,26 @@ export interface SamePairsRow {
   pAUC_5: number
   pAUC_10: number
 }
-/** from_method null: the first step, from the empty set to the smallest front set */
-export interface AddedPairsRow {
+/** What a method calls at an FDR of 5% on the scored pairs of a step. */
+export interface MethodCalls { method: string; TP: number; FN: number; FP: number; TN: number }
+/**
+ * A step of the chain of Pareto-front pair sets: the pairs the larger set adds to the smaller one (from_method null:
+ * the first step, from the empty set to the smallest front set).
+ */
+export interface AddedPairsStep {
   dataset: string
   from_method: string | null
   from_contrasts: number
   to_method: string
   to_contrasts: number
-  added: number
+  /** the pairs added, by their protein: scored as changed (positive) or unchanged (negative), or not scored */
+  positive: number
+  negative: number
+  not_scored: number
+  /** pairs of the smaller set the larger one does not compute */
   dropped: number
-  method: string
-  TP: number
-  FN: number
-  FP: number
-  TN: number
+  /** per method that computes every pair of the larger set */
+  calls: MethodCalls[]
 }
 export interface CoverageRow { model_name: string; all_contrasts: boolean }
 export interface RankRow { group: string; rank: number; method: string; mean_pAUC_10: number }
@@ -165,7 +171,7 @@ export interface Benchmark extends Omit<Tables, 'datasets'> {
   scores: ScoreRow[]
   curves: CurveRow[]
   samePairs: SamePairsRow[]
-  addedPairs: AddedPairsRow[]
+  addedPairs: AddedPairsStep[]
   coverage: CoverageRow[]
   summaryRank: RankRow[]
   pareto: ParetoRow[]

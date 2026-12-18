@@ -199,59 +199,35 @@ function samePairsPlot (benchmark: Benchmark, styles: Styles, dataset: DatasetVi
     caption=${`Ranking accuracy on the same contrasts on ${dataset.dataset}, ranking by scaled p-value. Each panel is one set of contrasts: those computed by a method on the Pareto front (red circle and dotted line), with their number in the panel title. Rows: the methods that compute all these contrasts, the same or more, scored on these contrasts only (pAUC_5, ${pooledText}), the best on top; each panel has its own x axis. A method right of the dotted line ranks these contrasts better: the front method's position then comes from computing fewer, easier contrasts rather than from ranking them better.`}></bench-plot>`
 }
 
-type AddedRow = Benchmark['addedPairs'][number]
+type AddedStep = Benchmark['addedPairs'][number]
 
 /** The pairs of the smallest front set and those each larger set adds, then the calls at FDR 5% of every method on them. */
 function addedView (benchmark: Benchmark, dataset: DatasetView): TemplateResult {
-  const rows = benchmark.addedPairs.filter(row => row.dataset === dataset.dataset)
-  const keyOf = (row: AddedRow) => `${row.from_method} → ${row.to_method}`
-  // one row per step, in the order of the larger set; its counts of added pairs are the same for every method; the
-  // first step, from the empty set, adds the pairs of the smallest front set
-  const steps = [...new Map(rows.map(row => [keyOf(row), row])).values()].sort((a, b) => a.to_contrasts - b.to_contrasts)
-  const [first, ...later] = steps
-  const stepName = (step: AddedRow) =>
-    `${step.from_method} (${step.from_contrasts}) → ${step.to_method} (${step.to_contrasts})`
-  const positives = (step: AddedRow) => step.TP + step.FN
-  const negatives = (step: AddedRow) => step.FP + step.TN
-  const notScored = (step: AddedRow) => step.added - positives(step) - negatives(step)
+  // in the order of the chain: the first step, from the empty set, adds the pairs of the smallest front set
+  const steps = benchmark.addedPairs.filter(step => step.dataset === dataset.dataset)
+  const added = (step: AddedStep) => step.positive + step.negative + step.not_scored
+  const barName = (step: AddedStep) => `${step.from_method === null ? '' : '→ '}${step.to_method} (${step.to_contrasts})`
   const peptides = `${dataset.min_peptides} peptide${dataset.min_peptides === 1 ? '' : 's'}`
   const unscoredRule = `proteins with fewer than ${peptides}, ` +
     `${dataset.contaminants ? '' : 'contaminants, '}or whose species is neither ` +
     `${dataset.positive} nor ${dataset.negative} (another species, several or none)`
 
-  // first bar: the scored pairs of the smallest front set, its contrasts computed; then one bar per step
-  const bars = [
-    {
-      label: `${first.to_method} (${first.to_contrasts})`,
-      changed: positives(first),
-      unchanged: negatives(first),
-      unscored: 0,
-      dropped: 0
-    },
-    ...later.map(step => ({
-      label: `→ ${step.to_method} (${step.to_contrasts})`,
-      changed: positives(step),
-      unchanged: negatives(step),
-      unscored: notScored(step),
-      dropped: step.dropped
-    }))
-  ]
-  type Bar = typeof bars[number]
-  const parts: [string, string, (bar: Bar) => number, string][] = [
-    [`${dataset.positive} (changed)`, '#1b9e77', bar => bar.changed, 'scored'],
-    [`${dataset.negative} (unchanged)`, FRONT, bar => bar.unchanged, 'scored'],
+  // one bar per step
+  const parts: [string, string, (step: AddedStep) => number, string][] = [
+    [`${dataset.positive} (changed)`, '#1b9e77', step => step.positive, 'scored'],
+    [`${dataset.negative} (unchanged)`, FRONT, step => step.negative, 'scored'],
     [`not scored: fewer than ${peptides}, ${dataset.contaminants ? '' : 'contaminants, '}` +
       `or species neither ${dataset.positive} nor ${dataset.negative}`,
-      '#bbbbbb', bar => bar.unscored, unscoredRule],
-    ['dropped', '#555555', bar => -bar.dropped, 'pairs of the smaller set that the larger one does not compute']
+      '#bbbbbb', step => step.not_scored, unscoredRule],
+    ['dropped', '#555555', step => -step.dropped, 'pairs of the smaller set that the larger one does not compute']
   ]
   const summary: Data[] = parts.map(([label, color, value, meaning]) => ({
-    type: 'bar', orientation: 'h', y: bars.map(bar => bar.label), x: bars.map(value), name: label, marker: { color },
-    customdata: bars.map(bar => Math.abs(value(bar))),
+    type: 'bar', orientation: 'h', y: steps.map(barName), x: steps.map(value), name: label, marker: { color },
+    customdata: steps.map(step => Math.abs(value(step))),
     hovertemplate: `%{y}<br>${label.split(':')[0]}: %{customdata} pairs<br>${meaning}<extra></extra>`
   }))
   const summaryLayout: Partial<Layout> = {
-    height: 130 + 36 * bars.length,
+    height: 130 + 36 * steps.length,
     barmode: 'relative',
     margin: { t: 60, b: 60, l: 70, r: 20 },
     yaxis: { autorange: 'reversed', automargin: true },
@@ -259,36 +235,37 @@ function addedView (benchmark: Benchmark, dataset: DatasetView): TemplateResult 
     legend: { orientation: 'h', y: 1.02, yanchor: 'bottom', x: 0 }
   }
 
-  const titles = steps.map(step => (step === first
-    ? `${step.to_method} (${step.to_contrasts}), the smallest front set<br>${step.added} pairs: `
-    : `${stepName(step)}<br>+${step.added} pairs: `) + `${positives(step) + negatives(step)} ` +
-    `scored (${positives(step)} ${dataset.positive}, ${negatives(step)} ${dataset.negative}), ${notScored(step)} not scored` +
-    (step.dropped > 0 ? `; ${step.dropped} dropped` : ''))
-  const heights = steps.map(step => 18 * rows.filter(row => keyOf(row) === keyOf(step)).length + 20)
+  // one panel per step
+  const titles = steps.map(step => (step.from_method === null
+    ? `${step.to_method} (${step.to_contrasts}), the smallest front set<br>${added(step)} pairs: `
+    : `${step.from_method} (${step.from_contrasts}) → ${step.to_method} (${step.to_contrasts})<br>+${added(step)} pairs: `) +
+    `${step.positive + step.negative} scored (${step.positive} ${dataset.positive}, ${step.negative} ${dataset.negative}), ` +
+    `${step.not_scored} not scored` + (step.dropped > 0 ? `; ${step.dropped} dropped` : ''))
+  const heights = steps.map(step => 18 * step.calls.length + 20)
   const grid = facetGrid(titles, 1, heights, { x: 0.04, y: 70 })
   axisTitles(grid, `pairs: ${dataset.negative} to the left, ${dataset.positive} to the right`, '')
   const traces: Data[] = []
   // called next to zero, not called outside: TP and FN to the right, FP and TN to the left
-  const calls = [
+  const callParts = [
     ['TP', `${dataset.positive} called (TP)`, '#1b9e77', 1],
     ['FN', `${dataset.positive} not called (FN)`, '#b8e0d2', 1],
     ['FP', `${dataset.negative} called (FP)`, FRONT, -1],
     ['TN', `${dataset.negative} not called (TN)`, '#f5c6c5', -1]
   ] as const
   grid.facets.forEach((facet, i) => {
-    const step = rows.filter(row => keyOf(row) === keyOf(steps[i])).sort((a, b) => a.TP - b.TP)
-    for (const [call, label, color, sign] of calls) {
+    const calls = [...steps[i].calls].sort((a, b) => a.TP - b.TP)
+    for (const [call, label, color, sign] of callParts) {
       traces.push({
-        type: 'bar', orientation: 'h', y: step.map(row => row.method), x: step.map(row => sign * row[call]),
+        type: 'bar', orientation: 'h', y: calls.map(row => row.method), x: calls.map(row => sign * row[call]),
         xaxis: facet.x, yaxis: facet.y, name: label, legendgroup: call, showlegend: i === 0, marker: { color },
-        customdata: step.map(row => row[call]), hovertemplate: `%{y}<br>${call} %{customdata}<extra></extra>`
+        customdata: calls.map(row => row[call]), hovertemplate: `%{y}<br>${call} %{customdata}<extra></extra>`
       })
     }
   })
   const layout: Partial<Layout> = { ...grid.layout, barmode: 'relative', legend: { orientation: 'h', y: 1.02, yanchor: 'bottom' } }
   return html`
     <bench-plot .traces=${summary} .layout=${summaryLayout}
-      caption=${`The protein and contrast pairs of the Pareto-front methods on ${dataset.dataset} (ranking by scaled.p_value, tab Pareto front), ordered by contrasts computed. First bar: the contrasts computed by the smallest front set, its scored ${dataset.positive} (changed) and ${dataset.negative} (unchanged) pairs. Then one bar per step to the next larger front set: right of zero the pairs it adds, left of zero the pairs of the smaller set it does not compute (dropped). Not scored (grey): pairs of ${unscoredRule}. The methods fit these proteins, but their pairs count neither in contrasts computed nor in any score; so a step adds more pairs than the difference in contrasts computed, which is its scored pairs minus the scored pairs it drops.`}></bench-plot>
+      caption=${`The protein and contrast pairs of the Pareto-front methods on ${dataset.dataset} (ranking by scaled.p_value, tab Pareto front), ordered by contrasts computed. First bar: the pairs of the smallest front set. Then one bar per step to the next larger front set: right of zero the pairs it adds, left of zero the pairs of the smaller set it does not compute (dropped). Scored pairs: ${dataset.positive} (changed) and ${dataset.negative} (unchanged); a set's scored pairs are its contrasts computed. Not scored (grey): pairs of ${unscoredRule}. The methods fit these proteins, but their pairs count neither in contrasts computed nor in any score; so a step adds more pairs than the difference in contrasts computed, which is its scored pairs minus the scored pairs it drops.`}></bench-plot>
     <bench-plot .traces=${traces} .layout=${layout}
       caption=${`What the methods do with the scored pairs of the smallest front set (first panel) and with those each step adds (one panel per step), on ${dataset.dataset}; the not-scored pairs (${unscoredRule}) are left out. Rows: the methods that compute every pair of the panel's set, ordered by true positives. Right of zero the ${dataset.positive} pairs, called at an FDR of 5% (TP) or not (FN); left of zero the ${dataset.negative} pairs, called (FP) or not (TN). FDR as each method reports it.`}></bench-plot>`
 }

@@ -1,4 +1,4 @@
-import type { AddedPairsRow, SamePairsRow, ScoreRow } from '../data.js'
+import type { AddedPairsStep, SamePairsRow, ScoreRow } from '../data.js'
 import { area, confusion, fpr, roundR, tpr } from './confusion.js'
 import { RANKINGS } from './dataset.js'
 import type { DatasetData, MethodData, Ranking } from './dataset.js'
@@ -77,46 +77,51 @@ export function samePairs (data: DatasetData, scores: ScoreRow[], masks: Map<Met
 
 /**
  * Ranking by scaled p-value, the front methods ordered by the contrasts they compute give a chain of pair sets, starting
- * from the empty set, so the first step adds the pairs of the smallest front set (`from_method` null); per step, every
- * method that computes all pairs of the larger set is scored on the pairs this set adds: true and false positives and
- * negatives at an FDR of `fdr`, as the method reports it.
+ * from the empty set, so the first step adds the pairs of the smallest front set (`from_method` null). Per step: the
+ * pairs it adds by their protein (changed, unchanged, not scored) and those it drops, and the calls at an FDR of `fdr`,
+ * as each method reports it, of every method that computes all pairs of the larger set on the scored pairs added.
  */
 export function addedPairs (
   data: DatasetData,
   scores: ScoreRow[],
   masks: Map<MethodData, Uint8Array>,
   fdr = 0.05
-): AddedPairsRow[] {
+): AddedPairsStep[] {
   const chain = front(points(data, scores, 'scaled.p_value')).sort((a, b) => a.contrasts - b.contrasts)
-  const rows: AddedPairsRow[] = []
-  chain.forEach((step, i) => {
+  return chain.map((step, i) => {
     const previous = i > 0 ? chain[i - 1] : null
     const to = step.method.pairs['scaled.p_value']
     const from = previous ? previous.method.pairs['scaled.p_value'] : new Uint8Array(to.length)
     const added = to.map((flag, pair) => flag && !from[pair] ? 1 : 0)
-    const nAdded = added.reduce((sum, flag) => sum + flag, 0)
-    const dropped = from.reduce((sum, flag, pair) => sum + (flag && !to[pair] ? 1 : 0), 0)
-    for (const method of data.methods.filter(m => covers(data, 'scaled.p_value', m, step.method))) {
+    // each added pair is a row of the larger set's method; whether a pair is scored depends on its protein only
+    const truth = { positive: 0, negative: 0, not_scored: 0 }
+    const mask = masks.get(step.method)!
+    step.method.pair.forEach((pair, row) => {
+      if (!added[pair]) return
+      if (!mask[row]) truth.not_scored++
+      else if (step.method.label[row]!.positive) truth.positive++
+      else truth.negative++
+    })
+    const calls = data.methods.filter(m => covers(data, 'scaled.p_value', m, step.method)).map(method => {
       const counts = { TP: 0, FN: 0, FP: 0, TN: 0 }
-      const mask = masks.get(method)!
+      const scored = masks.get(method)!
       method.pair.forEach((pair, row) => {
-        if (!added[pair] || !mask[row]) return
+        if (!added[pair] || !scored[row]) return
         const call = called(method.values.p_value_adjusted[row], fdr)
         if (method.label[row]!.positive) counts[call ? 'TP' : 'FN']++
         else counts[call ? 'FP' : 'TN']++
       })
-      rows.push({
-        dataset: data.truth.dataset,
-        from_method: previous ? previous.method.method : null,
-        from_contrasts: previous ? previous.contrasts : 0,
-        to_method: step.method.method,
-        to_contrasts: step.contrasts,
-        added: nAdded,
-        dropped,
-        method: method.method,
-        ...counts
-      })
+      return { method: method.method, ...counts }
+    })
+    return {
+      dataset: data.truth.dataset,
+      from_method: previous ? previous.method.method : null,
+      from_contrasts: previous ? previous.contrasts : 0,
+      to_method: step.method.method,
+      to_contrasts: step.contrasts,
+      ...truth,
+      dropped: from.reduce((sum, flag, pair) => sum + (flag && !to[pair] ? 1 : 0), 0),
+      calls
     }
   })
-  return rows
 }

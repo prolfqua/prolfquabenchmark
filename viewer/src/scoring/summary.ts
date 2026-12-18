@@ -1,4 +1,4 @@
-import type { CoverageRow, CurveRow, MethodRow, ParetoRow, RankRow, SamePairsRow, AddedPairsRow, ScoreRow } from '../data.js'
+import type { CoverageRow, CurveRow, MethodRow, ParetoRow, RankRow, SamePairsRow, AddedPairsStep, ScoreRow } from '../data.js'
 import { RANKINGS } from './dataset.js'
 import type { DatasetData, ObservedRow } from './dataset.js'
 import { isScored } from './ground-truth.js'
@@ -20,7 +20,7 @@ export interface DatasetScores {
   scores: ScoreRow[]
   curves: CurveRow[]
   samePairs: SamePairsRow[]
-  addedPairs: AddedPairsRow[]
+  addedPairs: AddedPairsStep[]
   pareto: ParetoRow[]
   /** observed protein and contrast pairs of the scored proteins */
   nObserved: number
