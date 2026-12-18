@@ -1,0 +1,31 @@
+{
+  "prolfquabenchmark": "0.5.0",
+  "written": "2026-12-17 13:10 UTC",
+  "datasets": [
+    "IonStar_MaxQuant",
+    "IonStar_MaxQuant_protein",
+    "IonStar_FragPipe_protein",
+    "CPTAC_MaxQuant",
+    "SingleCell_DIANN",
+    "Astral_DIANN",
+    "Astral_Spectronaut",
+    "QExactive_FragPipe",
+    "QExactive_FragPipe_MBR",
+    "QExactive_MaxQuant",
+    "diaPASEF_Spectronaut",
+    "Plasma_DIANN"
+  ],
+  "tables": [
+    "calibration",
+    "datasets",
+    "history_hits",
+    "history_timings",
+    "method_styles",
+    "methods",
+    "missingness_cells",
+    "missingness_jobs",
+    "missingness_p_values",
+    "preprocessing",
+    "prolfqua_changes"
+  ]
+}
