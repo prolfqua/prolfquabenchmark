@@ -15,7 +15,7 @@ Imports:
     lmerTest,
     msqrob2,
     proDA,
-    prolfqua (>= 1.33.5),
+    prolfqua (>= 1.35.0),
     prolfquapp (>= 2.14.0),
     QFeatures,
     Rfit,

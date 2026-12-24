@@ -124,8 +124,6 @@ lfq_config <- function(peptide, paired) {
   cfg
 }
 
-exp2 <- function(x) 2^x
-
 # The input a method needs: proteins, peptides (nested methods), or peptides aggregated by the method's
 # `aggregate` (topN on intensities, then log2; median polish on log2) and optionally vsn-normalized
 method_input <- function(spec, lfq) {
@@ -134,7 +132,7 @@ method_input <- function(spec, lfq) {
     return(lfq)
   }
   if (aggregate == "topN") {
-    raw <- prolfqua::transform_response(lfq, exp2, transformed = FALSE)
+    raw <- prolfqua::transform_response(lfq, "exp2", transformed = FALSE)
     proteins <- raw$get_aggregator("topN")$aggregate()
     return(prolfqua::transform_lfqdata(proteins, method = spec$normalize %||% "log2"))
   }
