@@ -30,4 +30,4 @@ Suggests:
     lintr
 Remotes:
     fgcz/prolfqua@main,
-    local::../prolfquapb
+    fgcz/prolfquapb@main

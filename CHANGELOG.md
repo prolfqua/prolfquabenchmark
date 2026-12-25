@@ -1,6 +1,6 @@
 # prolfquabenchmark 0.5.0
 
-- Dataset preparation and step timings now use the APB reader from prolfquapb.
+- Dataset preparation and step timings now use the APB reader from prolfquapb. The dependency manifest installs it from fgcz/prolfquapb.
 
 - Requires prolfqua >= 1.35.0, whose `transform_response()` takes the name of a function; the calibration simulation is unchanged.
 - The site reads its tables from the latest version of the Zenodo results record, [10.5281/zenodo.25397177](https://doi.org/10.5281/zenodo.25397177), one version per approved run: `make zenodo-draft` uploads `results/viewer/data` as a draft, `make zenodo-publish` publishes it; the header links the version shown. The `gh-pages` branch holds the app only (5 MB instead of 60 MB), and no tables are in git. The dev server still reads `results/viewer/data`.
