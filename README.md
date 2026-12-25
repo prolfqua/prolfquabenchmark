@@ -10,7 +10,7 @@ A Snakemake pipeline fits every method to every dataset; a TypeScript viewer com
 
 - `config/config.yaml`: the datasets (their APB2 result and how to read it, the inputs they provide, filters, normalization, contrasts, ground truth) and the methods (tool, the inputs they need, level); every method runs on every dataset that provides its inputs
 - `workflow/Snakefile`, `workflow/scripts/`: prepare each dataset once, fit every method, run the simulations, write the viewer's tables to `results/viewer/data`
-- R: the installed packages that `DESCRIPTION` declares (prolfqua, prolfquapp with apbCatalogR, proDA, msqrob2, ...); Python: the uv environment of `pyproject.toml`
+- R: the installed packages that `DESCRIPTION` declares (prolfqua, prolfquapb with apbCatalogR, proDA, msqrob2, ...); Python: the uv environment of `pyproject.toml`
 - `tables/`: the score history across prolfqua versions, the prolfqua changes that can move a score, and the calibration baseline of prolfqua 1.18.0
 
 ```bash

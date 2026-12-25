@@ -35,7 +35,7 @@ def installed_packages(packages):
 
 TOOL_PACKAGES = {"prolfqua": ["prolfqua"]}
 PACKAGES = installed_packages(
-    sorted({"prolfqua", "prolfquapp"}
+    sorted({"prolfqua", "prolfquapb"}
            | {p for spec in METHODS.values() for p in TOOL_PACKAGES.get(spec["tool"], [spec["tool"]])})
 )
 
@@ -72,7 +72,7 @@ rule prepare:
     output:
         directory(f"{PREPARED}/{{dataset}}"),
     params:
-        packages=lambda w: {name: PACKAGES[name] for name in ["prolfqua", "prolfquapp"]},
+        packages=lambda w: {name: PACKAGES[name] for name in ["prolfqua", "prolfquapb"]},
         spec=lambda w: DATASETS[w.dataset],
         # the proteotypic filter as it applies to this dataset, so the switch reruns only the datasets it touches
         proteotypic=lambda w: DATASETS[w.dataset]["apb"].get("proteotypic") if config["filter_proteotypic"] else None,
@@ -212,7 +212,7 @@ rule time_steps:
     output:
         f"{RESULTS}/timing/history_rows.tsv",
     params:
-        packages=lambda w: {name: PACKAGES[name] for name in ["prolfqua", "prolfquapp"]},
+        packages=lambda w: {name: PACKAGES[name] for name in ["prolfqua", "prolfquapb"]},
     threads: workflow.cores
     log:
         f"{LOGS}/time_steps.log",

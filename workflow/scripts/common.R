@@ -25,7 +25,7 @@ read_spec <- function(config_file, dataset, method) {
 }
 
 # One dataset of the config read from its APB2 result (<inputs_dir>/<dataset>/result.parquet) with
-# prolfquapp::LFQData_from_apb() (config `apb`), with the filters of the config as LFQData steps: decoys removed, the
+# prolfquapb::LFQData_from_apb() (config `apb`), with the filters of the config as LFQData steps: decoys removed, the
 # proteotypic features kept where `apb$proteotypic` names a field and the switch `filter_proteotypic` is on, values
 # above the q-value threshold removed where `qvalue` is set, intensities below 4 removed, and with them the features
 # without any value; precursors summed to peptides (prolfqua's topN aggregation with every precursor). Each step is in
@@ -33,7 +33,7 @@ read_spec <- function(config_file, dataset, method) {
 read_dataset <- function(config, dataset) {
   spec <- config$datasets[[dataset]]
   apb <- spec$apb
-  lfq <- prolfquapp::LFQData_from_apb(
+  lfq <- prolfquapb::LFQData_from_apb(
     file.path(config$inputs_dir, dataset, "result.parquet"),
     level = apb$level,
     hierarchy = unlist(apb$hierarchy),

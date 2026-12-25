@@ -6,7 +6,7 @@ Record every change to the pipeline's or the viewer's code or user-visible behav
 
 ## Purpose
 
-Benchmark of the prolfqua models against proDA and msqrob2 on spike-in datasets (IonStar, CPTAC, ProteoBench), each an APB2 result read through apbCatalogR (`prolfquapp::LFQData_from_apb()`). Not an R package: a Snakemake pipeline (`workflow/Snakefile`, `config/config.yaml`, scripts in `workflow/scripts`) prepares the datasets, fits the methods, runs the simulations and writes the viewer's tables; the TypeScript viewer (`viewer/`) computes every score from them and shows it.
+Benchmark of the prolfqua models against proDA and msqrob2 on spike-in datasets (IonStar, CPTAC, ProteoBench), each an APB2 result read through apbCatalogR (`prolfquapb::LFQData_from_apb()`). Not an R package: a Snakemake pipeline (`workflow/Snakefile`, `config/config.yaml`, scripts in `workflow/scripts`) prepares the datasets, fits the methods, runs the simulations and writes the viewer's tables; the TypeScript viewer (`viewer/`) computes every score from them and shows it.
 
 ## Build & Test
 

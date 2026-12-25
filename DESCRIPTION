@@ -16,7 +16,7 @@ Imports:
     msqrob2,
     proDA,
     prolfqua (>= 1.35.0),
-    prolfquapp (>= 2.14.0),
+    prolfquapb (>= 0.0.1),
     QFeatures,
     Rfit,
     SummarizedExperiment,
@@ -30,4 +30,4 @@ Suggests:
     lintr
 Remotes:
     fgcz/prolfqua@main,
-    prolfqua/prolfquapp
+    local::../prolfquapb

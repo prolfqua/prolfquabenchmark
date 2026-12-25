@@ -15,7 +15,7 @@ contrasts:
 # inputs: what the dataset provides. peptides and proteins: the prepared LFQData (results/prepared/<dataset>), proteins
 # median-polished by prolfqua where the dataset has peptides, else the protein table of the search software
 # input_file: where the APB2 result in <inputs_dir>/<dataset>/result.parquet comes from
-# apb: how workflow/scripts/prepare.R reads that result with prolfquapp::LFQData_from_apb(): level, hierarchy,
+# apb: how workflow/scripts/prepare.R reads that result with prolfquapb::LFQData_from_apb(): level, hierarchy,
 # response, factors and nr_children by catalog key, or by the result's own name with v: (X: the primary layer);
 # proteotypic and organism: var fields, proteotypic null for no proteotypic filter on that dataset
 # qvalue: column and threshold of LFQData$filter_qvalue(), null for no q-value filter
